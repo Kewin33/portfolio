@@ -55,11 +55,11 @@ app.include_router(chess_puzzles.router, prefix="/api/chess", tags=["Chess Puzzl
 app.include_router(survey.router, prefix="/api/survey", tags=["Survey"])
 app.include_router(ai.router, prefix="/api", tags=["AI"])
 
-# Needs PyTorch (requirements-slideshow.txt), far too heavy for the free server.
+# Needs PyTorch (slideshow/requirements.txt), far too heavy for the free server.
 if os.getenv("ENABLE_SLIDESHOW") == "1":
-    from routers import slideshow
+    from slideshow.router import router as slideshow_router
 
-    app.include_router(slideshow.router, prefix="/api", tags=["Slideshow"], dependencies=[Depends(require_helper)])
+    app.include_router(slideshow_router, prefix="/api", tags=["Slideshow"], dependencies=[Depends(require_helper)])
 
 @app.get("/")
 def root():

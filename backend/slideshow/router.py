@@ -13,15 +13,15 @@ from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Response
 from pydantic import BaseModel, Field
 
 from services.drive_service import DriveService
-from services.slideshow_data import get_clip_text_embedding, process_image_batch
-from services.slideshow_ml import (
+from slideshow.data import get_clip_text_embedding, process_image_batch
+from slideshow.ml import (
     calc_class_prob,
     calc_cluster_theme_probs,
     calc_optimal_clusters,
     calc_picture_theme_probs,
     cluster_by_time_and_embedding,
 )
-from services.slideshow_video import SlideshowConfig, generate_slideshow
+from slideshow.video import SlideshowConfig, generate_slideshow
 
 router = APIRouter(prefix="/chess/slideshow", tags=["chess-slideshow"])
 _jobs: dict[str, dict[str, Any]] = {}

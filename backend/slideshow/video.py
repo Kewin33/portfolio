@@ -6,7 +6,7 @@ import tempfile
 from typing import NamedTuple
 
 import numpy as np
-from services.slideshow_music import estimate_bpm
+from slideshow.music import estimate_bpm
 
 
 class SlideshowConfig(NamedTuple):

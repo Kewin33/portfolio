@@ -72,7 +72,7 @@ Nur ohne `FIREBASE_PROJECT_ID`, für lokales Arbeiten: `POST /auth/admin`, `/use
 | GET | `/survey/schemas`, `/survey/schema` | Helfer | Fragebögen |
 | POST | `/survey/schema` | Admin | speichern |
 
-Die Slideshow läuft nur mit `ENABLE_SLIDESHOW=1` und den Paketen aus `requirements-slideshow.txt`.
+Die Slideshow läuft nur mit `ENABLE_SLIDESHOW=1` und den Paketen aus `backend/slideshow/requirements.txt`.
 
 ## Umgebungsvariablen
 
