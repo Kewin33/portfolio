@@ -19,8 +19,8 @@ export default function Footer() {
   const t = useTranslations('Footer');
   const season = useSeason();
   const path = usePathname();
-  // The hero has its own last line. The board and embedded tools fill the page.
-  if (path === '/' || path === '/home' || moduleForPath(MODULES, path)) return null;
+  // The board and embedded tools fill the page.
+  if (path === '/home' || moduleForPath(MODULES, path)) return null;
 
   return (
     <footer className="border-t border-slate-200 px-4 dark:border-slate-800 sm:px-6 md:px-10">

@@ -12,14 +12,13 @@ export default function Breadcrumb() {
   const t = useTranslations('Breadcrumb');
   const { nav } = useNav();
 
-  if (path === '/') return <span className="truncate font-semibold">Alexander Chen</span>;
 
   const trail = trailTo(path, nav).map((n) => ({ label: n.label[locale], href: n.href }));
   if (trail.length === 0) {
     const last = path.split('/').filter(Boolean).pop() ?? '';
     trail.push({ label: t.has(last) ? t(last) : last.charAt(0).toUpperCase() + last.slice(1), href: path });
   }
-  const crumbs = [{ label: nav[0].label[locale], href: '/' }, ...trail];
+  const crumbs = path === '/home' ? trail : [{ label: 'Home', href: '/home' }, ...trail];
 
   return (
     <nav aria-label={t('ariaLabel')} className="flex min-w-0 items-center text-sm text-slate-600 dark:text-slate-300">

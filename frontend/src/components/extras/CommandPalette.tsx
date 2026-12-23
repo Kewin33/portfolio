@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from 'radix-ui';
-import { CornerDownLeft, Download, Languages, Lock, Mail, MessageCircle, Moon, Search, SquareTerminal, type LucideIcon } from 'lucide-react';
+import { CornerDownLeft, Download, Languages, Lock, Mail, MessageCircle, Moon, Search, Footprints, SquareTerminal, type LucideIcon } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/routing';
 import { useNav } from '@/components/core/SiteContext';
@@ -11,6 +11,7 @@ import type { Locale } from '@/lib/content';
 import { CV_FILES } from '@/lib/cv';
 import { togglePage } from '@/lib/encrypt';
 import { flatten } from '@/lib/navigation';
+import { STILL } from '@/components/kiwin/KiwinWalker';
 import { listen, send } from '@/lib/signals';
 import { toggleTheme } from '@/lib/theme';
 
@@ -63,6 +64,7 @@ export default function CommandPalette() {
     { id: 'language', icon: Languages, run: () => router.replace(path, { locale: locale === 'de' ? 'en' : 'de' }) },
     // After the dialog has closed, so that its text is not part of the show.
     { id: 'encrypt', icon: Lock, run: () => setTimeout(togglePage, 250) },
+    { id: 'kiwin', icon: Footprints, run: () => (localStorage.getItem(STILL) ? localStorage.removeItem(STILL) : localStorage.setItem(STILL, '1')) },
     { id: 'terminal', icon: SquareTerminal, run: () => send('terminal') },
   ].map((c) => ({ ...c, label: t(`commands.${c.id}.label`), hint: t(`commands.${c.id}.hint`) }));
 

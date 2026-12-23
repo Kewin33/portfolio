@@ -84,7 +84,7 @@ body {
 /* The board grows out of its button, and each sign has a thin line down to its piece. */
 @keyframes stage-enter { from { transform: scale(0.1); opacity: 0; } }
 .stage-enter { animation: stage-enter 480ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-.board-sign::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: var(--stem, 0); background: #7dd3fc; opacity: 0.6; }
+.board-sign::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: var(--stem, 0); background: #0ea5e9; opacity: 0.6; }
 
 /* Kiwin. Each mood moves one part of him. */
 .kiwin-body, .kiwin-head { transform-box: view-box; }
@@ -92,18 +92,29 @@ body {
 .kiwin-head { transform-origin: 8px 7px; }
 .kiwin-eye { animation: kiwin-blink 4.5s infinite; }
 .group:hover .kiwin-idle .kiwin-head { animation: kiwin-nod 700ms ease-in-out 2; }
+.kiwin-walk .kiwin-leg { animation: kiwin-step 320ms steps(2, jump-none) infinite alternate; }
+.kiwin-walk .kiwin-leg:nth-of-type(2) { animation-direction: alternate-reverse; }
+.kiwin-walk .kiwin-body { animation: kiwin-waddle 320ms ease-in-out infinite alternate; }
 .kiwin-think .kiwin-head { animation: kiwin-peck 900ms ease-in-out infinite; }
 .kiwin-happy .kiwin-body { animation: kiwin-hop 600ms ease-out infinite; }
 .kiwin-lost .kiwin-head { transform: rotate(-14deg); }
 .kiwin-sleep .kiwin-head { transform: rotate(16deg); }
 .kiwin-sleep .kiwin-eye { animation: none; }
 .kiwin-z { animation: kiwin-z 2.4s ease-out infinite; }
+@keyframes kiwin-step { from { transform: none; } to { transform: translateY(-1.2px); } }
+@keyframes kiwin-waddle { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg) translateY(-0.4px); } }
 @keyframes kiwin-breathe { 50% { transform: scaleY(0.965); } }
 @keyframes kiwin-blink { 0%, 95%, 100% { opacity: 1; } 97% { opacity: 0; } }
 @keyframes kiwin-nod { 50% { transform: rotate(12deg); } }
 @keyframes kiwin-peck { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(38deg); } }
 @keyframes kiwin-hop { 40% { transform: translateY(-3px); } 80% { transform: none; } }
 @keyframes kiwin-z { from { opacity: 0; transform: translateY(2px); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(-4px); } }
+
+/* sudo hire alex */
+@keyframes hire-enter { from { transform: translateX(-160%); } to { transform: none; } }
+@keyframes confetti { from { transform: translateY(-20px) rotate(0); opacity: 1; } to { transform: translateY(320px) rotate(540deg); opacity: 0; } }
+.hire-enter { animation: hire-enter 3.4s linear; }
+.confetti { animation: confetti 2.6s ease-in infinite; }
 
 /* Bulbs glow a few times and then stay on. */
 @keyframes season-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.05; } }
@@ -121,6 +132,7 @@ body {
 .dark .story h2, .dark .story h3, .dark .story a { color: #99f6e4; }
 
 @media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after {
     animation-duration: 1ms !important;

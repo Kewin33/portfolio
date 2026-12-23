@@ -6,7 +6,7 @@ import { buildNav, flatten } from '../src/lib/navigation.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const json = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
-const pages = flatten(buildNav([])).filter((n) => !n.draft && !n.access && n.href !== '/');
+const pages = flatten(buildNav([])).filter((n) => !n.draft && !n.access);
 const CONTACT = {
   de: 'Kontakt: E-Mail an qingzhi1002@gmail.com, außerdem GitHub und LinkedIn.',
   en: 'Contact: email qingzhi1002@gmail.com, also GitHub and LinkedIn.',
@@ -17,7 +17,7 @@ for (const locale of ['de', 'en']) {
   const { Home, CV } = await json(`messages/${locale}.json`);
   const { Fhe } = await json(`modules/fhe/messages/${locale}.json`);
   const more = {
-    '/about': [Home.lead, Home.about1, Home.about2, Home.about3, CONTACT[locale]],
+    '/': [Home.lead, Home.about1, Home.about2, CONTACT[locale]],
     '/cv': [CV.profile, `${CV.skillsTitle}: ${CV.skills}.`, `${CV.languagesTitle}: ${CV.languages}.`],
   };
   for (const { href, label, hint } of pages) {

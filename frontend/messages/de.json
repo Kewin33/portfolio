@@ -14,14 +14,17 @@
     "facts": {
       "thesis": "Bachelorarbeit 1,7",
       "scholarship": "Deutschlandstipendium",
-      "maths": "Preis im Bundeswettbewerb Mathematik"
+      "maths": "Preis im Bundeswettbewerb Mathematik",
+      "chess": "Württembergischer U18-Meister im Schach"
     },
     "aboutTitle": "Über mich",
-    "about1": "Ich bin Alex und lebe in München. Am liebsten bringe ich Dinge zusammen, die auf den ersten Blick nicht zusammengehören, zum Beispiel Schach und neuronale Netze oder Philosophie und Informatik.",
-    "about2": "Meistens baue ich Web-Apps und trainiere Modelle, vor allem mit Next.js und PyTorch. Nebenbei arbeite ich als Werkstudent bei Swiss Life und studiere Philosophie an der LMU.",
-    "about3": "Wenn der Rechner aus ist, spiele ich Schach oder Klavier und betreue Jugendfreizeiten. Einige Werkzeuge auf dieser Seite sind genau dafür entstanden.",
+    "about1": "Ich bin Alex und studiere in München. Am liebsten bringe ich Dinge zusammen, die auf den ersten Blick nicht zusammengehören, zum Beispiel Schach und neuronale Netze oder Philosophie und Informatik.",
+    "about2": "Ich baue Web-Apps und trainiere Modelle, vor allem mit Next.js und PyTorch. Nebenbei arbeite ich als Werkstudent bei Swiss Life. Ohne Rechner spiele ich Schach oder Klavier und betreue Jugendfreizeiten.",
     "photoAlt": "Porträt von Alexander Chen",
-    "discover": "Mehr entdecken"
+    "discover": "Mehr entdecken",
+    "toAbout": "Weiter zu Über mich",
+    "projectsTitle": "Projekte",
+    "allProjects": "Alle Projekte"
   },
   "Mate": {
     "white": "Weiß setzt in einem Zug matt.",
@@ -114,23 +117,37 @@
       "terminal": {
         "label": "Terminal öffnen",
         "hint": "Für alle, die lieber tippen"
+      },
+      "kiwin": {
+        "label": "Kiwin anhalten oder loslaufen lassen",
+        "hint": "Er bleibt dann neben seinem Knopf"
       }
-    }
+    },
+    "terminalKey": "Terminal (Strg und ^)"
   },
   "Terminal": {
     "welcome": "Willkommen. Tipp help, wenn du nicht weiterweißt.",
     "input": "Befehl",
     "close": "Terminal schließen",
-    "help": "whoami          wer hier wohnt\nls              alle Seiten\nopen <seite>    Seite öffnen, zum Beispiel open bingo\ncv              Lebenslauf als PDF\nencrypt         Seite verschlüsseln\nknights         besser nicht\nsudo hire alex  gute Idee\nclear, exit     aufräumen, gehen",
+    "help": "ls [ordner]     was hier liegt\ncd <ordner>     in einen Ordner gehen, cd .. geht zurück\ntree            alles auf einmal\npwd             wo du gerade bist\nopen [seite]    Seite öffnen, zum Beispiel open lebenslauf\ncv              Lebenslauf als PDF\nwhoami          wer hier wohnt\nencrypt         Seite verschlüsseln\nknights         besser nicht\nsudo hire alex  gute Idee\nclear, exit     aufräumen, gehen\n\nTab ergänzt, Pfeil hoch holt den letzten Befehl. Strg und ^ öffnen und schließen das Terminal.",
     "whoami": "Alexander Chen. Master Informatik an der TU München, Werkstudent bei Swiss Life,\nWürttembergischer U18-Meister im Schach 2022.",
-    "noPage": "Keine Seite namens {name}. ls zeigt alle.",
+    "noPage": "Hier gibt es kein {name}. ls zeigt, was da ist.",
     "opening": "Öffne {name} …",
-    "hire": "Zugriff gewährt. Schreib an qingzhi1002@gmail.com, Alex freut sich.",
+    "hire": {
+      "one": "Passwort egal, bei guten Ideen",
+      "two": "Motivation geprüft: sehr hoch",
+      "three": "Kaffeevorrat gesichert",
+      "four": "Vertrag wird gebracht",
+      "hired": "ALEX EINGESTELLT!",
+      "text": "Kiwin hat die Krawatte schon um. Fehlt nur noch deine Nachricht.",
+      "mail": "Alex schreiben"
+    },
     "sudo": "Du stehst nicht in der sudoers-Datei. Der Vorfall wird Stockfish gemeldet.\nVersuch es mit: sudo hire alex",
     "rm": "Netter Versuch. Die Datenbank hat ein Backup.",
     "vim": "Du bist jetzt in vim. Kleiner Scherz, hier kommst du wieder raus.",
     "unknown": "{name}: Befehl nicht gefunden. help zeigt alle.",
-    "console": "Schön, dass du hier nachschaust. Der Code liegt auf https://github.com/Kewin33/portfolio\nTipp: Strg K, dann „Terminal“."
+    "console": "Schön, dass du hier nachschaust. Der Code liegt auf https://github.com/Kewin33/portfolio\nTipp: Strg K, dann „Terminal“.",
+    "noFolder": "{name} ist kein Ordner. Mit open {name} öffnest du die Seite."
   },
   "CV": {
     "title": "Lebenslauf",
@@ -396,14 +413,15 @@
     "more": "Weitere",
     "moreHint": "Zeigt die nächsten Seiten",
     "open": "{name} öffnen",
-    "help": "Klick eine Figur mit Schild an oder zieh sie. Jeder Zug führt eine Ebene tiefer.",
+    "help": "Klick eine Figur mit Schild an oder zieh sie. Mit Ziehen daneben drehst du das Brett.",
     "soon": "{name} kommt noch.",
-    "locked": "{name} ist nur für Angemeldete. Der Login steht oben rechts.",
-    "stuck": "Hier geht kein Zug mehr. Mit Home stellst du neu auf.",
+    "stuck": "Hier geht kein Zug mehr. Stell das Brett neu auf.",
     "won": "Schachmatt!",
     "wonText": "Du hast gegen den Zufall gewonnen. Kiwin ist stolz auf dich.",
-    "again": "Neu aufstellen",
     "to2d": "Flaches Brett zeigen",
-    "to3d": "3D-Brett zeigen"
+    "to3d": "3D-Brett zeigen",
+    "homeHint": "Zurück zur ersten Ebene",
+    "backHint": "Eine Ebene höher",
+    "reset": "Neu aufstellen"
   }
 }

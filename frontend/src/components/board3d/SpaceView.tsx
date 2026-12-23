@@ -2,11 +2,18 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useGame } from '@/lib/game/store';
+import { useDark } from '@/lib/theme';
 import { signClass, SignLabel, type ViewProps } from './HomeBoard';
 import { BoardScene } from './scene';
 
 /** The board in 3D. The signs are ordinary buttons that follow their pieces. */
-export default function SpaceView({ signs, targets, onPick, onDrop }: ViewProps) {
+export default function SpaceView(props: ViewProps) {
+  const dark = useDark();
+  // Other colours are another scene. The game itself lives elsewhere and goes on.
+  return <Space key={String(dark)} dark={dark} {...props} />;
+}
+
+function Space({ dark, signs, targets, onPick, onDrop }: ViewProps & { dark: boolean }) {
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const layer = useRef<HTMLDivElement | null>(null);
   const scene = useRef<BoardScene | null>(null);
@@ -45,7 +52,7 @@ export default function SpaceView({ signs, targets, onPick, onDrop }: ViewProps)
 
   useEffect(() => {
     const el = canvas.current!;
-    const board = new BoardScene(el, { pick: (s) => pick(s), drop: (a, b) => drop(a, b), frame: () => frame() });
+    const board = new BoardScene(el, { pick: (s) => pick(s), drop: (a, b) => drop(a, b), frame: () => frame() }, dark);
     scene.current = board;
     const observer = new ResizeObserver(() => board.resize(el.parentElement!.clientWidth, el.parentElement!.clientHeight));
     observer.observe(el.parentElement!);
@@ -55,11 +62,12 @@ export default function SpaceView({ signs, targets, onPick, onDrop }: ViewProps)
       scene.current = null;
       shown.current = -1;
     };
-  }, []);
+  }, [dark]);
 
   useEffect(() => {
     // Only a step forward is played, everything else appears at once.
     const forward = shown.current >= 0 && index === shown.current + 1;
+    if (index === 0) scene.current?.lookFromFront();
     shown.current = index;
     let current = true;
     if (forward) queueMicrotask(() => setSettled(false));

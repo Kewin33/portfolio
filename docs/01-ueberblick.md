@@ -14,7 +14,6 @@ Das Portfolio von Alexander Chen zeigt Projekte, Lebenslauf und Schachwerkzeuge 
 |---|---|---|---|
 | Hero | `/` | öffentlich | Kern |
 | 3D-Schachbrett | `/home` | öffentlich | Kern |
-| Über mich | `/about` | öffentlich | Kern |
 | Lebenslauf | `/cv`, als PDF unter `/cv/Alexander-Chen-Lebenslauf.pdf` | öffentlich | Kern |
 | Projekte | `/projects` | öffentlich | Kern, Projekte eingebettet |
 | Brett, Analyse, Puzzles | `/chess/analysis`, `/chess/puzzles` | öffentlich | Modul `schach` |

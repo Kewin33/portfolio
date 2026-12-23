@@ -16,8 +16,8 @@ flowchart TD
   B --> C[Neue Labels: die Unterseiten]
   C -->|Label mit Unterseiten| B
   C -->|Label Öffnen| D[Seite öffnet sich, Brett schrumpft]
-  C -->|Zurück| E[eine Stellung davor]
-  C -->|Home| A
+  C -->|Zurück| E[Labels der Ebene darüber]
+  C -->|Home| F[Labels der ersten Ebene]
   D -->|Brett-Symbol| C
 ```
 
@@ -43,13 +43,13 @@ Am Anfang können nur Bauern und Springer ziehen, zusammen zehn Figuren. Für h�
 | Springer b1 | Schach | Analysebrett, Puzzles, Matt in einem Zug, Schachfreizeit |
 | Bauer c2 | Lebenslauf | – |
 | Bauer d2 | Projekte | alle Projekte |
-| Bauer e2 | Über mich | – |
+| Bauer e2 | Über mich | führt zur Hero-Seite |
 | Bauer f2 | Studium | noch leer, mit Schloss |
 | Springer g1 | Hobbys | noch leer, mit Schloss |
 | Bauer a2 | Musik | noch leer, mit Schloss |
 | Bauer h2 | Sport | noch leer, mit Schloss |
 
-Damit sind auch die Bereiche wieder sichtbar, die du in der Sidebar vermisst hast. Mit einem Schloss sagt das Brett „kommt noch“, statt auf eine leere Seite zu führen.
+Studium, Hobbys, Musik und Sport siehst **nur du** als angemeldeter Admin. Alle anderen sehen kein Label, das sie nicht benutzen können.
 
 ## Regeln für die Labels
 
@@ -67,14 +67,16 @@ Damit sind auch die Bereiche wieder sichtbar, die du in der Sidebar vermisst has
 
 ## Home und Zurück
 
-**Beide Knöpfe stehen an jeder Stellung**, immer an derselben Stelle.
+Beides sind **Züge mit eigenem Label**. Das Spiel geht dabei weiter, nur die Ebene wechselt.
 
-| Knopf | Wirkung |
+| Label | Wirkung |
 |---|---|
-| **Zurück** | nimmt deinen Zug und die Antwort von Schwarz zurück, auch die Ebene |
-| **Home** | Grundstellung, erste Ebene |
+| **Zurück** | eine Ebene höher |
+| **Home** | erste Ebene |
 
-Daneben steht der Weg, zum Beispiel `Home / Schach / Schachfreizeit`. Das ist die kleine Hilfe gegen das Verlaufen: Man sieht immer, wie tief man ist. Die Zurück-Taste des Browsers macht dasselbe wie der Knopf.
+- Auf der ersten Ebene braucht es beide nicht, auf der zweiten steht nur „Home“, weil es dasselbe wäre.
+- Oben steht der Weg, zum Beispiel `Home / Schach / Schachfreizeit`.
+- Die Zurück-Taste des Browsers nimmt den letzten Zug zurück. „Neu aufstellen“ beginnt von vorn.
 
 ## Eine Seite öffnen
 
@@ -108,9 +110,10 @@ Das große Brett gibt es dann nur noch auf der Home-Seite.
 ## Aussehen
 
 - Glas mit leuchtenden Kanten wie auf deinem Bild: Weiß in Türkis, Schwarz in Pink. Pink gibt es nur hier.
-- Figuren mit Schild heben und senken sich leicht, wie eine Welle über das Brett. Die Kamera folgt der Maus ein wenig.
+- Figuren mit Schild heben und senken sich leicht, wie eine Welle über das Brett.
 - Schilder schweben über den Figuren und weichen einander aus. Figuren mit Label leuchten heller als die anderen.
-- Der Weltraum bleibt auch bei hellen Farben dunkel.
+- **Drehen:** neben den Figuren ziehen. Mausrad oder zwei Finger zoomen. Unter das Brett kommt man nicht.
+- **Dunkel** ist es Glas im Weltraum, **hell** ein helles Brett vor hellem Himmel.
 
 ## Technik
 
@@ -123,7 +126,7 @@ Das große Brett gibt es dann nur noch auf der Home-Seite.
 | Glas | durchscheinendes Material mit hellen Kanten, echte Lichtbrechung wäre für 32 Figuren zu langsam |
 | Sparsam | steht still, wenn der Tab verdeckt ist. Ist ein Gerät zu langsam, fällt erst das Leuchten weg, dann die Schärfe |
 
-**Wenn 3D nicht geht** oder über den Knopf oben rechts: ein flaches Brett mit genau denselben Regeln. Tastatur und Screenreader bekommen die aktuellen Labels als Liste, dazu Zurück und Home.
+**Wenn 3D nicht geht** oder über den Knopf oben rechts: ein flaches Brett mit genau denselben Regeln. Tastatur und Screenreader bekommen die aktuellen Labels als Liste.
 
 **Gemessen:** 60 Bilder pro Sekunde auf deinem Laptop. Auf einem echten Handy steht der Test noch aus.
 

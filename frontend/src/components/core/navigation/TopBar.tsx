@@ -22,11 +22,11 @@ export default function TopBar() {
   const icon = 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-slate-100 dark:hover:bg-slate-800';
 
   return (
-    <header className={`${path === '/home' ? 'dark !bg-slate-950 text-slate-100' : ''} sticky top-0 z-40 h-14 border-b border-slate-200/70 bg-white/80 px-2 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80 md:px-4`}>
+    <header className={`sticky top-0 z-40 h-14 border-b border-slate-200/70 bg-white/80 px-2 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80 md:px-4`}>
       <div className="flex h-full items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1">
           <Explorer trigger={<button type="button" aria-label={nav('open')} title={nav('open')} className={icon}><Folder size={22} /></button>} />
-          <Hint label={t('commands.terminal.label')}>
+          <Hint label={t('terminalKey')}>
             <button type="button" onClick={() => send('terminal')} aria-label={t('commands.terminal.label')} className={`${icon} mr-1`}><SquareTerminal size={22} /></button>
           </Hint>
           <Breadcrumb />

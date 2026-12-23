@@ -10,6 +10,7 @@ import { ask, TooManyQuestions, type ChatMessage, type Source } from '@/lib/chat
 import { listen } from '@/lib/signals';
 import Kiwin, { type Mood } from '@/components/kiwin/Kiwin';
 import KiwinBubble from '@/components/kiwin/KiwinBubble';
+import KiwinWalker from '@/components/kiwin/KiwinWalker';
 import LocalModel from './LocalModel';
 
 type Turn = { question: string; answer: string; sources: Source[]; state: 'thinking' | 'done' | 'unavailable' | 'limit' };
@@ -21,6 +22,7 @@ export default function ChatWidget() {
   const [input, setInput] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
   const [local, setLocal] = useState(false);
+  const [talking, setTalking] = useState(false);
   const running = useRef<AbortController | null>(null);
   const end = useRef<HTMLDivElement | null>(null);
   const latest = turns.at(-1);
@@ -84,9 +86,9 @@ export default function ChatWidget() {
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
-      {!open && <KiwinBubble onOpen={() => setOpen(true)} />}
-      <Popover.Trigger data-plain className="group fixed bottom-3 right-4 z-40 inline-flex h-12 items-center gap-2 rounded-full border border-slate-200 bg-white pl-2.5 pr-5 font-medium text-slate-900 shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:border-teal-300">
-        <Kiwin mood={mood} className="h-9 w-9" />
+      {!open && <KiwinBubble onOpen={() => setOpen(true)} onTalk={setTalking} />}
+      {!open && <KiwinWalker stay={talking} onClick={() => setOpen(true)} />}
+      <Popover.Trigger data-plain className="group fixed bottom-3 right-4 z-40 inline-flex h-12 items-center rounded-full border border-slate-200 bg-white px-5 font-medium text-slate-900 shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:border-teal-300">
         <span>{t(open ? 'close' : 'button')}</span>
       </Popover.Trigger>
       <Popover.Portal>
@@ -101,7 +103,7 @@ export default function ChatWidget() {
           className="ui-pop z-50 flex h-[min(620px,calc(100dvh-7rem))] w-[min(400px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         >
           <div className="flex items-center gap-4 bg-gradient-to-r from-blue-50 to-white px-5 py-4 dark:from-slate-900 dark:to-teal-950">
-            <Kiwin mood={mood} className="h-14 w-14 shrink-0" />
+            <Kiwin mood={mood} className="h-24 w-20 shrink-0" />
             <div>
               <h2 className="text-lg font-semibold">{t('title')}</h2>
               <p className="text-sm text-slate-600 dark:text-slate-300">{t('subtitle')}</p>

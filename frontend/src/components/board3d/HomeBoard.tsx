@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowLeft, Box, ExternalLink, Home, Lock, Square } from 'lucide-react';
+import { ArrowLeft, Box, ExternalLink, Home, Lock, RotateCcw, Square } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/routing';
 import { useNav } from '@/components/core/SiteContext';
@@ -16,7 +16,7 @@ import { canUse3d } from './support';
 
 const SpaceView = dynamic(() => import('./SpaceView'), { ssr: false });
 
-export type SignText = { label: string; hint: string; locked: boolean; opens: boolean };
+export type SignText = { label: string; hint: string; kind: Sign['kind'] };
 export type ViewProps = {
   signs: Record<string, SignText>;
   /** Squares the chosen piece can go to. */
@@ -27,7 +27,7 @@ export type ViewProps = {
 };
 
 /** The first level in the order of the pieces that carry it, see FIRST in the rules. */
-const ORDER = ['/cv', '/projects', '/chess', '/about', '/studies', '/hobbies', '/music', '/sports'];
+const ORDER = ['/cv', '/projects', '/chess', '/', '/studies', '/hobbies', '/music', '/sports'];
 
 /** The home page: every move with a sign leads one level deeper. */
 export default function HomeBoard() {
@@ -44,7 +44,8 @@ export default function HomeBoard() {
   const names = useMemo(() => new Map(flatten(nav).map((n) => [n.href, n])), [nav]);
 
   const places = useMemo(() => {
-    const place = (n: NavNode): Place => ({ id: n.href, page: true, locked: !!n.soon || !hasAccess(role, n.access), children: (n.children ?? []).map(place) });
+    // Nobody needs a sign that he may not use. Empty areas are in the site map for the admin only.
+    const place = (n: NavNode): Place => ({ id: n.href, page: true, locked: !!n.soon, children: (n.children ?? []).filter((c) => hasAccess(role, c.access)).map(place) });
     return ORDER.flatMap((href) => nav.filter((n) => n.href === href)).map(place);
   }, [nav, role]);
   useEffect(() => openGame(places), [places]);
@@ -61,14 +62,14 @@ export default function HomeBoard() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  if (!position || flat === null) return <div className="h-[calc(100dvh-3.5rem)] bg-slate-950" />;
+  if (!position || flat === null) return <div className="h-[calc(100dvh-3.5rem)] bg-blue-100 dark:bg-slate-950" />;
 
   const text = (sign: Sign): SignText => {
-    if (sign.kind === 'more') return { label: t('more'), hint: t('moreHint'), locked: false, opens: false };
+    if (sign.kind === 'more' || sign.kind === 'back' || sign.kind === 'home') return { label: t(sign.kind), hint: t(`${sign.kind}Hint`), kind: sign.kind };
     const node = names.get(sign.id);
     const label = node?.label[locale] ?? sign.id;
-    if (sign.kind === 'open') return { label: t('open', { name: label }), hint: node?.hint[locale] ?? '', locked: false, opens: true };
-    return { label, hint: node?.hint[locale] ?? '', locked: sign.kind === 'locked', opens: false };
+    if (sign.kind === 'open') return { label: t('open', { name: label }), hint: node?.hint[locale] ?? '', kind: sign.kind };
+    return { label, hint: node?.hint[locale] ?? '', kind: sign.kind };
   };
   const signs = Object.fromEntries(Object.entries(position.signs).map(([square, sign]) => [square, text(sign)]));
   const targets = selected ? legalMoves(position.fen, selected).map((m) => m.to) : [];
@@ -92,7 +93,7 @@ export default function HomeBoard() {
     if (sign?.kind === 'open') return void leave(sign.id);
     if (sign?.kind === 'locked') {
       const node = names.get(sign.id);
-      return setNotice(t(node?.soon ? 'soon' : 'locked', { name: node?.label[locale] ?? '' }));
+      return setNotice(t('soon', { name: node?.label[locale] ?? '' }));
     }
     if (sign) {
       const best = autoMove(position.fen, square);
@@ -100,12 +101,6 @@ export default function HomeBoard() {
     }
     setNotice('');
     setSelected(square !== selected && legalMoves(position.fen, square).length ? square : null);
-  };
-  const step = (to: number) => {
-    setSelected(null);
-    setNotice('');
-    goTo(to);
-    window.history.replaceState(null, '', to ? `#${to}` : window.location.pathname);
   };
   const reset = () => {
     setSelected(null);
@@ -115,35 +110,34 @@ export default function HomeBoard() {
   };
 
   const View = flat ? FlatView : SpaceView;
-  const button = 'pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-300/40 bg-slate-950/70 px-4 font-medium text-white backdrop-blur transition-colors hover:border-sky-300 hover:bg-slate-900 disabled:opacity-40';
+  const button = 'pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-xl border border-blue-300 bg-white/80 px-4 font-medium text-slate-900 backdrop-blur transition-colors hover:border-blue-600 hover:bg-white disabled:opacity-40 dark:border-sky-300/40 dark:bg-slate-950/70 dark:text-white dark:hover:border-sky-300 dark:hover:bg-slate-900';
   const stuck = !position.won && Object.keys(position.signs).length === 0;
 
   return (
-    <div className="h-[calc(100dvh-3.5rem)] overflow-hidden bg-slate-950 text-white">
+    <div className="h-[calc(100dvh-3.5rem)] overflow-hidden bg-blue-100 text-slate-900 dark:bg-slate-950 dark:text-white">
       <h1 className="sr-only">{t('title')}</h1>
       <div ref={stage} className="stage-enter relative h-full origin-[calc(100%-1.75rem)_-1.75rem] overflow-hidden">
         <View signs={signs} targets={targets} selected={selected} onPick={pick} onDrop={go} />
 
         <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap items-center gap-2 sm:inset-x-5 sm:top-5">
-          <button type="button" onClick={reset} disabled={index === 0 && position.path.length === 0} className={button}><Home size={18} />{t('home')}</button>
-          <button type="button" onClick={() => step(index - 1)} disabled={index === 0} className={button}><ArrowLeft size={18} />{t('back')}</button>
-          <p aria-live="polite" className={position.path.length ? 'order-last rounded-xl bg-slate-950/60 px-3 py-2 text-sm sm:order-none sm:text-base' : 'sr-only'}>
+          <button type="button" onClick={reset} disabled={index === 0} className={button}><RotateCcw size={18} />{t('reset')}</button>
+          <p aria-live="polite" className={position.path.length ? 'order-last rounded-xl bg-white/70 px-3 py-2 text-sm dark:bg-slate-950/60 sm:order-none sm:text-base' : 'sr-only'}>
             {[t('home'), ...position.path.map((id) => names.get(id)?.label[locale] ?? id)].join(' / ')}
           </p>
           <button type="button" onClick={() => setFlat(!flat)} aria-label={t(flat ? 'to3d' : 'to2d')} title={t(flat ? 'to3d' : 'to2d')} className={`${button} ml-auto !px-3`}>{flat ? <Box size={18} /> : <Square size={18} />}</button>
         </div>
 
-        <p role="status" className="pointer-events-none absolute inset-x-4 bottom-20 mx-auto w-fit max-w-md rounded-xl bg-slate-950/70 px-4 py-2 text-center text-sky-100 empty:hidden sm:bottom-6">
+        <p role="status" className="pointer-events-none absolute inset-x-4 bottom-24 max-sm:bottom-auto max-sm:top-32 mx-auto w-fit max-w-md rounded-xl bg-white/80 px-4 py-2 text-center text-slate-800 empty:hidden dark:bg-slate-950/70 dark:text-sky-100">
           {notice || (stuck ? t('stuck') : index === 0 ? t('help') : '')}
         </p>
 
         {position.won && (
-          <div className="absolute inset-0 flex items-center justify-center bg-slate-950/60 p-4">
-            <div className="flex max-w-md flex-col items-center gap-4 rounded-3xl bg-slate-900 p-8 text-center ring-1 ring-sky-300/40">
+          <div className="absolute inset-0 flex items-center justify-center bg-slate-950/50 p-4">
+            <div className="flex max-w-md flex-col items-center gap-4 rounded-3xl bg-white p-8 text-center ring-1 ring-sky-300/40 dark:bg-slate-900">
               <Kiwin mood="happy" className="h-24 w-24" />
               <p className="text-2xl font-bold">{t('won')}</p>
-              <p className="text-slate-300">{t('wonText')}</p>
-              <button type="button" autoFocus onClick={reset} className={button}>{t('again')}</button>
+              <p className="text-slate-700 dark:text-slate-300">{t('wonText')}</p>
+              <button type="button" autoFocus onClick={reset} className={button}>{t('reset')}</button>
             </div>
           </div>
         )}
@@ -156,14 +150,23 @@ export default function HomeBoard() {
 export function SignLabel({ sign }: { sign: SignText }) {
   return (
     <>
+      {sign.kind === 'home' && <Home size={14} aria-hidden />}
+      {sign.kind === 'back' && <ArrowLeft size={14} aria-hidden />}
       <span className="max-w-[9.5rem] truncate sm:max-w-[13rem]">{sign.label}</span>
-      {sign.locked && <Lock size={12} aria-hidden />}
-      {sign.opens && <ExternalLink size={13} aria-hidden />}
+      {sign.kind === 'locked' && <Lock size={12} aria-hidden />}
+      {sign.kind === 'open' && <ExternalLink size={13} aria-hidden />}
     </>
   );
 }
 
+const SIGN: Record<Sign['kind'], string> = {
+  open: 'border-amber-500 bg-amber-300 text-slate-950 hover:bg-amber-200 dark:border-amber-200',
+  go: 'border-blue-400 bg-white text-slate-900 hover:border-blue-700 hover:bg-blue-50 dark:border-sky-300/70 dark:bg-slate-950/85 dark:text-white dark:hover:border-sky-200 dark:hover:bg-sky-900',
+  more: 'border-blue-400 bg-white text-slate-900 hover:border-blue-700 hover:bg-blue-50 dark:border-sky-300/70 dark:bg-slate-950/85 dark:text-white dark:hover:border-sky-200 dark:hover:bg-sky-900',
+  back: 'border-blue-700 bg-blue-700 text-white hover:bg-blue-800 dark:border-sky-200 dark:bg-sky-200 dark:text-slate-950 dark:hover:bg-white',
+  home: 'border-blue-700 bg-blue-700 text-white hover:bg-blue-800 dark:border-sky-200 dark:bg-sky-200 dark:text-slate-950 dark:hover:bg-white',
+  locked: 'border-slate-400 bg-slate-200 text-slate-700 dark:border-slate-500 dark:bg-slate-800/90 dark:text-slate-200',
+};
+
 export const signClass = (sign: SignText) =>
-  `inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1 text-[13px] font-semibold shadow-lg transition-colors sm:text-sm ${
-    sign.opens ? 'border-amber-200 bg-amber-300 text-slate-950 hover:bg-amber-200' : sign.locked ? 'border-slate-500 bg-slate-800/90 text-slate-200' : 'border-sky-300/70 bg-slate-950/85 text-white hover:border-sky-200 hover:bg-sky-900'
-  }`;
+  `inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-3 py-1 text-[13px] font-semibold shadow-lg transition-colors sm:text-sm ${SIGN[sign.kind]}`;

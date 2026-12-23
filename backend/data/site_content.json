@@ -2,8 +2,15 @@
  {
   "kind": "page",
   "locale": "de",
+  "href": "/",
+  "title": "Über mich",
+  "body": "Wer ich bin, auf einen Blick. Ich studiere Informatik im Master an der TU München und baue KI, die Fragen beantwortet, ohne sie lesen zu können. Fast alles hier kannst du sofort ausprobieren. Ich bin Alex und studiere in München. Am liebsten bringe ich Dinge zusammen, die auf den ersten Blick nicht zusammengehören, zum Beispiel Schach und neuronale Netze oder Philosophie und Informatik. Ich baue Web-Apps und trainiere Modelle, vor allem mit Next.js und PyTorch. Nebenbei arbeite ich als Werkstudent bei Swiss Life. Ohne Rechner spiele ich Schach oder Klavier und betreue Jugendfreizeiten. Kontakt: E-Mail an qingzhi1002@gmail.com, außerdem GitHub und LinkedIn."
+ },
+ {
+  "kind": "page",
+  "locale": "de",
   "href": "/home",
-  "title": "Brett",
+  "title": "Home",
   "body": "Die ganze Seite als Schachpartie."
  },
  {
@@ -19,13 +26,6 @@
   "href": "/cv",
   "title": "Lebenslauf",
   "body": "Studium, Arbeit und Preise, auch als PDF. Informatik-Masterstudent an der TU München. Schwerpunkte: Machine Learning, Sprachmodelle auf verschlüsselten Daten und Webentwicklung. Technik: Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git. Sprachen: Deutsch und Chinesisch (Muttersprachen), Englisch (B2), Latein (B1)."
- },
- {
-  "kind": "page",
-  "locale": "de",
-  "href": "/about",
-  "title": "Über mich",
-  "body": "Was mich antreibt und wie du mich erreichst. Ich studiere Informatik im Master an der TU München und baue KI, die Fragen beantwortet, ohne sie lesen zu können. Fast alles hier kannst du sofort ausprobieren. Ich bin Alex und lebe in München. Am liebsten bringe ich Dinge zusammen, die auf den ersten Blick nicht zusammengehören, zum Beispiel Schach und neuronale Netze oder Philosophie und Informatik. Meistens baue ich Web-Apps und trainiere Modelle, vor allem mit Next.js und PyTorch. Nebenbei arbeite ich als Werkstudent bei Swiss Life und studiere Philosophie an der LMU. Wenn der Rechner aus ist, spiele ich Schach oder Klavier und betreue Jugendfreizeiten. Einige Werkzeuge auf dieser Seite sind genau dafür entstanden. Kontakt: E-Mail an qingzhi1002@gmail.com, außerdem GitHub und LinkedIn."
  },
  {
   "kind": "page",
@@ -79,8 +79,15 @@
  {
   "kind": "page",
   "locale": "en",
+  "href": "/",
+  "title": "About me",
+  "body": "Who I am, at a glance. I am doing my master's in informatics at TU Munich, and I build AI that answers questions without being able to read them. You can try almost everything here right away. I am Alex and I study in Munich. I like to combine things that do not seem to belong together, such as chess and neural networks, or philosophy and computer science. I build web apps and train models, mainly with Next.js and PyTorch. On the side I am a working student at Swiss Life. Away from the computer I play chess or the piano and help run youth camps. Contact: email qingzhi1002@gmail.com, also GitHub and LinkedIn."
+ },
+ {
+  "kind": "page",
+  "locale": "en",
   "href": "/home",
-  "title": "Board",
+  "title": "Home",
   "body": "The whole site as a game of chess."
  },
  {
@@ -96,13 +103,6 @@
   "href": "/cv",
   "title": "CV",
   "body": "Studies, work and awards, also as a PDF. Master's student in informatics at TU Munich. Focus: machine learning, language models on encrypted data and web development. Skills: Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git. Languages: German and Chinese (native), English (B2), Latin (B1)."
- },
- {
-  "kind": "page",
-  "locale": "en",
-  "href": "/about",
-  "title": "About me",
-  "body": "What drives me and how to reach me. I am doing my master's in informatics at TU Munich, and I build AI that answers questions without being able to read them. You can try almost everything here right away. I am Alex and I live in Munich. I like to combine things that do not seem to belong together, such as chess and neural networks, or philosophy and computer science. Most of the time I build web apps and train models, mainly with Next.js and PyTorch. On the side I am a working student at Swiss Life and study philosophy at LMU. Away from the computer I play chess or the piano and help run youth camps. Some of the tools on this site were made for exactly that. Contact: email qingzhi1002@gmail.com, also GitHub and LinkedIn."
  },
  {
   "kind": "page",

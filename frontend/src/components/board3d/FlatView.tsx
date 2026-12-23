@@ -16,7 +16,7 @@ export default function FlatView({ signs, targets, selected, onPick }: ViewProps
     <div className="flex h-full items-center justify-center px-3 pb-24 pt-20">
       <Board
         className="max-w-[min(38rem,calc(100dvh-15rem))]"
-        tone={(square) => (square === selected ? '!bg-amber-300' : signs[square] && !signs[square].locked ? 'ring-2 ring-inset ring-sky-300' : '')}
+        tone={(square) => (square === selected ? '!bg-amber-300' : signs[square] && signs[square].kind !== 'locked' ? 'ring-2 ring-inset ring-sky-300' : '')}
         cell={(square) => {
           const piece = board.get(square as Square);
           const sign = signs[square];

@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       '/analysis': '/chess/analysis',
       '/puzzles': '/chess/puzzles',
       '/lebenslauf': '/de/cv',
+      '/:locale(de|en)/about': '/:locale#about',
     }).map(([source, destination]) => ({ source, destination, permanent: false }));
   },
   async rewrites() {

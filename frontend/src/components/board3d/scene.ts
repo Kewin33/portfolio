@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -7,7 +8,7 @@ import { Chess, type Square } from 'chess.js';
 import { FILES, type PieceType } from '@/lib/board';
 import type { Position } from '@/lib/game/rules';
 import { pieceFactory, type Side } from './pieces';
-import { boardMesh, spaceBackground, stars } from './space';
+import { boardMesh, skyBackground, stars } from './space';
 
 type Handlers = {
   pick: (square: string) => void;
@@ -29,33 +30,43 @@ export class BoardScene {
   private composer: EffectComposer | null = null;
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  private factory = pieceFactory();
+  private factory: ReturnType<typeof pieceFactory>;
+  private controls: OrbitControls;
   private pieces = new Map<string, THREE.Group>();
   private marks = new THREE.Group();
-  private sky = stars();
+  private sky: THREE.Object3D;
   private glides: Glide[] = [];
   private frameId = 0;
   private time = 0;
   private last = 0;
   private slow = 0;
-  private pointer = new THREE.Vector2();
+  private front = new THREE.Vector3();
   private grabbed: { square: string; x: number; y: number; moving: boolean } | null = null;
   private run = 0;
 
-  constructor(private canvas: HTMLCanvasElement, private on: Handlers) {
+  constructor(private canvas: HTMLCanvasElement, private on: Handlers, dark: boolean) {
+    this.factory = pieceFactory(dark);
+    this.sky = dark ? stars() : new THREE.Group();
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    this.scene.background = spaceBackground();
+    this.scene.background = skyBackground(dark);
     const key = new THREE.DirectionalLight('#e0f2fe', 1.5);
     key.position.set(-4, 9, 5);
     const back = new THREE.DirectionalLight('#c084fc', 1);
     back.position.set(5, 5, -7);
-    this.scene.add(new THREE.AmbientLight('#93c5fd', 0.5), key, back, boardMesh(), this.marks, this.sky);
-    if (matchMedia('(pointer: fine)').matches && innerWidth >= 900) this.addGlow();
+    this.scene.add(new THREE.AmbientLight(dark ? '#93c5fd' : '#ffffff', dark ? 0.5 : 1.7), key, back, boardMesh(dark), this.marks, this.sky);
+    if (dark && matchMedia('(pointer: fine)').matches && innerWidth >= 900) this.addGlow();
     canvas.addEventListener('pointerdown', this.down);
     canvas.addEventListener('pointermove', this.moved);
     canvas.addEventListener('pointerup', this.up);
     canvas.addEventListener('pointercancel', this.up);
+    // Created after the listeners above, so that they can hold it back while a piece is dragged.
+    this.controls = new OrbitControls(this.camera, canvas);
+    this.controls.enablePan = false;
+    this.controls.enableDamping = true;
+    this.controls.minPolarAngle = 0.05;
+    this.controls.maxPolarAngle = 1.52;
+    this.controls.target.set(0, 0.25, 0);
     this.frameId = requestAnimationFrame(this.loop);
   }
 
@@ -77,8 +88,21 @@ export class BoardScene {
     const distance = Math.max(10.4 / 2 / half / this.camera.aspect, 15.8);
     // Phones look down more steeply: the board fills the tall screen and the signs have room.
     const steep = this.camera.aspect < 0.9;
-    this.camera.userData.home = new THREE.Vector3(0, steep ? 0.86 : 0.6, steep ? 0.51 : 0.8).normalize().multiplyScalar(distance);
+    const first = this.front.lengthSq() === 0;
+    this.front.set(0, steep ? 0.86 : 0.6, steep ? 0.51 : 0.8).setLength(distance);
+    this.controls.minDistance = distance * 0.45;
+    this.controls.maxDistance = distance * 1.5;
+    if (first) this.lookFromFront();
+    else this.camera.position.sub(this.controls.target).setLength(distance).add(this.controls.target);
     this.camera.updateProjectionMatrix();
+  }
+
+  /** Back to the view of White. */
+  lookFromFront() {
+    // Not measured yet: the first resize brings the camera here.
+    if (this.front.lengthSq() === 0) return;
+    this.camera.position.copy(this.front).add(this.controls.target);
+    this.controls.update();
   }
 
   /** Shows a position. With "animate" the last two moves are played, White first. */
@@ -157,9 +181,9 @@ export class BoardScene {
 
   private ray(e: PointerEvent) {
     const box = this.canvas.getBoundingClientRect();
-    this.pointer.set(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2);
+    const pointer = new THREE.Vector2(((e.clientX - box.left) / box.width) * 2 - 1, 1 - ((e.clientY - box.top) / box.height) * 2);
     const ray = new THREE.Raycaster();
-    ray.setFromCamera(this.pointer, this.camera);
+    ray.setFromCamera(pointer, this.camera);
     return ray;
   }
 
@@ -181,16 +205,18 @@ export class BoardScene {
 
   private down = (e: PointerEvent) => {
     const square = this.squareAt(e);
-    if (!square) return;
+    // Own pieces are dragged, everything else turns the board.
+    this.controls.enabled = !square || this.pieces.get(square)?.userData.side !== 'w';
+    if (!square || !e.isPrimary) return;
     this.grabbed = { square, x: e.clientX, y: e.clientY, moving: false };
-    this.canvas.setPointerCapture(e.pointerId);
+    if (!this.controls.enabled) this.canvas.setPointerCapture(e.pointerId);
   };
 
   private moved = (e: PointerEvent) => {
     const grabbed = this.grabbed;
     if (!grabbed) {
       const square = this.squareAt(e);
-      this.canvas.style.cursor = square && this.pieces.get(square)?.userData.side === 'w' ? 'grab' : '';
+      this.canvas.style.cursor = square && this.pieces.get(square)?.userData.side === 'w' ? 'grab' : 'move';
       return;
     }
     const piece = this.pieces.get(grabbed.square);
@@ -204,8 +230,10 @@ export class BoardScene {
   private up = (e: PointerEvent) => {
     const grabbed = this.grabbed;
     this.grabbed = null;
+    this.controls.enabled = true;
     if (!grabbed) return;
-    if (!grabbed.moving) return this.on.pick(grabbed.square);
+    // Turning the board is not a click.
+    if (!grabbed.moving) return void (Math.hypot(e.clientX - grabbed.x, e.clientY - grabbed.y) < 8 && this.on.pick(grabbed.square));
     const to = e.type === 'pointerup' ? this.squareAt(e, false) : null;
     if (!to || to === grabbed.square || !this.on.drop(grabbed.square, to)) this.pieces.get(grabbed.square)?.position.copy(placeOf(grabbed.square));
   };
@@ -236,13 +264,7 @@ export class BoardScene {
     this.marks.children.forEach((m) => m.scale.setScalar(1 + Math.sin(this.time * 4) * 0.12));
     this.sky.rotation.y = Math.sin(this.time * 0.02) * 0.1;
 
-    const home = this.camera.userData.home as THREE.Vector3 | undefined;
-    if (home) {
-      const wish = home.clone().add(new THREE.Vector3(this.pointer.x * 0.9, this.pointer.y * 0.3, 0));
-      if (this.camera.position.lengthSq() === 0) this.camera.position.copy(wish);
-      else this.camera.position.lerp(wish, 1 - Math.exp(-3 * passed));
-      this.camera.lookAt(0, 0.25, 0.1);
-    }
+    this.controls.update();
     if (this.composer) this.composer.render();
     else this.renderer.render(this.scene, this.camera);
     this.on.frame();
@@ -261,6 +283,7 @@ export class BoardScene {
 
   dispose() {
     cancelAnimationFrame(this.frameId);
+    this.controls.dispose();
     this.run++;
     this.glides.forEach((g) => g.done());
     this.factory.dispose();

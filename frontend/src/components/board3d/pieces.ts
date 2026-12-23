@@ -37,14 +37,18 @@ function build(type: PieceType) {
 }
 
 export type Side = 'w' | 'b';
-const TINT = { w: { glass: '#06b6d4', edge: '#67e8f9', glow: '#0891b2' }, b: { glass: '#db2777', edge: '#f472b6', glow: '#be185d' } };
+const TINTS = {
+  dark: { w: { glass: '#06b6d4', edge: '#67e8f9', glow: '#0891b2' }, b: { glass: '#db2777', edge: '#f472b6', glow: '#be185d' } },
+  light: { w: { glass: '#0ea5e9', edge: '#075985', glow: '#0284c7' }, b: { glass: '#ec4899', edge: '#9d174d', glow: '#db2777' } },
+};
 
 /** Makes pieces that share their shapes and most of their material. */
-export function pieceFactory() {
+export function pieceFactory(dark: boolean) {
+  const tint = TINTS[dark ? 'dark' : 'light'];
   const shapes = new Map<PieceType, { body: THREE.BufferGeometry; edges: THREE.EdgesGeometry }>();
   const lines = {
-    w: new THREE.LineBasicMaterial({ color: TINT.w.edge, transparent: true, opacity: 0.55 }),
-    b: new THREE.LineBasicMaterial({ color: TINT.b.edge, transparent: true, opacity: 0.45 }),
+    w: new THREE.LineBasicMaterial({ color: tint.w.edge, transparent: true, opacity: 0.55 }),
+    b: new THREE.LineBasicMaterial({ color: tint.b.edge, transparent: true, opacity: 0.45 }),
   };
   const make = (type: PieceType, side: Side) => {
     let shape = shapes.get(type);
@@ -55,7 +59,7 @@ export function pieceFactory() {
     }
     // Its own material, because pieces with a sign shine brighter.
     const glass = new THREE.MeshStandardMaterial({
-      color: TINT[side].glass, emissive: TINT[side].glow, emissiveIntensity: 0.35, metalness: 0.1, roughness: 0.38,
+      color: tint[side].glass, emissive: tint[side].glow, emissiveIntensity: 0.35, metalness: 0.1, roughness: 0.38,
       transparent: true, opacity: 0.5, flatShading: true, side: THREE.DoubleSide, depthWrite: false,
     });
     const piece = new THREE.Group();

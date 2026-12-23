@@ -14,14 +14,17 @@
     "facts": {
       "thesis": "Bachelor's thesis graded 1.7 (best is 1.0)",
       "scholarship": "Deutschlandstipendium",
-      "maths": "Federal mathematics prize"
+      "maths": "Federal mathematics prize",
+      "chess": "Chess champion of Württemberg, under 18"
     },
     "aboutTitle": "About me",
-    "about1": "I am Alex and I live in Munich. I like to combine things that do not seem to belong together, such as chess and neural networks, or philosophy and computer science.",
-    "about2": "Most of the time I build web apps and train models, mainly with Next.js and PyTorch. On the side I am a working student at Swiss Life and study philosophy at LMU.",
-    "about3": "Away from the computer I play chess or the piano and help run youth camps. Some of the tools on this site were made for exactly that.",
+    "about1": "I am Alex and I study in Munich. I like to combine things that do not seem to belong together, such as chess and neural networks, or philosophy and computer science.",
+    "about2": "I build web apps and train models, mainly with Next.js and PyTorch. On the side I am a working student at Swiss Life. Away from the computer I play chess or the piano and help run youth camps.",
     "photoAlt": "Portrait of Alexander Chen",
-    "discover": "Discover more"
+    "discover": "Discover more",
+    "toAbout": "On to About me",
+    "projectsTitle": "Projects",
+    "allProjects": "All projects"
   },
   "Mate": {
     "white": "White mates in one move.",
@@ -114,23 +117,37 @@
       "terminal": {
         "label": "Open the terminal",
         "hint": "For everyone who prefers typing"
+      },
+      "kiwin": {
+        "label": "Stop Kiwin or let him walk",
+        "hint": "He then stays beside his button"
       }
-    }
+    },
+    "terminalKey": "Terminal (Ctrl and `)"
   },
   "Terminal": {
     "welcome": "Welcome. Type help if you are lost.",
     "input": "Command",
     "close": "Close the terminal",
-    "help": "whoami          who lives here\nls              all pages\nopen <page>     open a page, for example open bingo\ncv              CV as a PDF\nencrypt         encrypt this page\nknights         better not\nsudo hire alex  good idea\nclear, exit     tidy up, leave",
+    "help": "ls [folder]     what is in here\ncd <folder>     go into a folder, cd .. goes back\ntree            everything at once\npwd             where you are\nopen [page]     open a page, for example open cv\ncv              CV as a PDF\nwhoami          who lives here\nencrypt         encrypt this page\nknights         better not\nsudo hire alex  good idea\nclear, exit     tidy up, leave\n\nTab completes, arrow up brings back the last command. Ctrl and ` open and close the terminal.",
     "whoami": "Alexander Chen. Master's student in informatics at TU Munich, working student at Swiss Life,\nchess champion of Württemberg U18 in 2022.",
-    "noPage": "No page called {name}. ls lists them all.",
+    "noPage": "There is no {name} here. ls shows what is.",
     "opening": "Opening {name} …",
-    "hire": "Access granted. Write to qingzhi1002@gmail.com, Alex will be happy.",
+    "hire": {
+      "one": "No password needed for good ideas",
+      "two": "Motivation checked: very high",
+      "three": "Coffee supply secured",
+      "four": "Contract on its way",
+      "hired": "ALEX HIRED!",
+      "text": "Kiwin is already wearing his tie. All that is missing is your message.",
+      "mail": "Write to Alex"
+    },
     "sudo": "You are not in the sudoers file. This incident will be reported to Stockfish.\nTry: sudo hire alex",
     "rm": "Nice try. The database has a backup.",
     "vim": "You are now in vim. Just kidding, you can leave this one.",
     "unknown": "{name}: command not found. help lists them all.",
-    "console": "Nice to see you down here. The code is on https://github.com/Kewin33/portfolio\nHint: Ctrl K, then “terminal”."
+    "console": "Nice to see you down here. The code is on https://github.com/Kewin33/portfolio\nHint: Ctrl K, then “terminal”.",
+    "noFolder": "{name} is not a folder. Use open {name} to open the page."
   },
   "CV": {
     "title": "CV",
@@ -396,14 +413,15 @@
     "more": "More",
     "moreHint": "Shows the next pages",
     "open": "Open {name}",
-    "help": "Click a piece with a sign, or drag it. Every move leads one level deeper.",
+    "help": "Click a piece with a sign, or drag it. Drag beside the pieces to turn the board.",
     "soon": "{name} is coming later.",
-    "locked": "{name} is only for people who are signed in. You can sign in at the top right.",
-    "stuck": "No move is left here. Home sets the board up again.",
+    "stuck": "No move is left here. Set the board up again.",
     "won": "Checkmate!",
     "wonText": "You have beaten pure chance. Kiwin is proud of you.",
-    "again": "Set up again",
     "to2d": "Show the flat board",
-    "to3d": "Show the 3D board"
+    "to3d": "Show the 3D board",
+    "homeHint": "Back to the first level",
+    "backHint": "One level up",
+    "reset": "Set up again"
   }
 }

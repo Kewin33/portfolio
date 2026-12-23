@@ -27,7 +27,6 @@ Rot, Grün und Bernstein bleiben für Fehler, Erfolg und Hinweis. Alle Schachbre
 - **Zeitstrahl** mit runden, farbigen Balken in den Farben der Tags.
 - **Linie** in der Sidebar als eigenes Erkennungszeichen.
 - **3D-Schachbrett** auf der Home-Seite als Wegweiser. Pink gibt es nur dort.
-- **Springerweg** aus feinen Linien hinter der Hero-Seite.
 - **[Kiwin](16-plan-maskottchen.md)** als Gesicht des Chats.
 - **Große Projektkarten** abwechselnd links und rechts, der Text überlappt das Bild.
 

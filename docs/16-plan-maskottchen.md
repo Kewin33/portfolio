@@ -33,10 +33,12 @@ Die anderen Entwürfe (Matti, Hopp, Chiffi, Turmi) bleiben im Ordner `docs/masko
 
 ## Wann er auftaucht
 
-Er ersetzt den Knopf „Frag mich“ und wohnt unten rechts. Dort stört er nicht und ist immer zu finden.
+Er **läuft unten am Bildrand herum**, bleibt stehen, pickt, hüpft oder macht ein Nickerchen. Ein Klick auf ihn oder auf „Frag Kiwin“ öffnet den Chat.
 
+- Wer tippt, wird nicht gestört: Dann bleibt er stehen.
+- Auf dem Handy gehen Tipper durch ihn hindurch, damit er keine Knöpfe blockiert.
+- Über die Suche (`Strg K`) lässt er sich anhalten.
 - **Höchstens einmal pro Besuch** meldet er sich von selbst, mit einem Satz zur aktuellen Seite.
-- Nie über Text, Knöpfen oder dem Brett, nie beim Tippen.
 - Wegklicken gilt für immer, gespeichert im Browser.
 - Bei `prefers-reduced-motion` steht er still. Screenreader lesen nur „Kiwin, frag nach Alex“.
 
@@ -44,4 +46,5 @@ Er ersetzt den Knopf „Frag mich“ und wohnt unten rechts. Dort stört er nich
 
 - SVG mit wenigen Bewegungen per CSS, keine Bibliothek, unter 10 kB.
 - Eine Komponente `Kiwin` mit dem Zustand als Eigenschaft, benutzt von Chat, Hero, Home und Fehlerseite.
+- Bei `sudo hire alex` im Terminal trägt er eine Krawatte.
 - An Weihnachten trägt er eine Mütze.

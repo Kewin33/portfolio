@@ -59,7 +59,7 @@ Die Seite liegt bei Vercel, der Server für Login, Puzzles und KI bei Render. Be
 - ob du helle oder dunkle Farben magst
 - gelöste Puzzles, wenn du ohne Anmeldung spielst
 - deine Anmeldung, falls du dich anmeldest
-- ob Kiwin still sein soll
+- ob Kiwin still sein oder stehen bleiben soll
 - das KI-Modell, falls du es auf dein Gerät lädst
 
 Das alles braucht die jeweilige Funktion. Du kannst es jederzeit in den Einstellungen deines Browsers löschen.
@@ -101,7 +101,7 @@ The site is hosted by Vercel, the server for sign-in, puzzles and AI by Render. 
 - whether you prefer light or dark colours
 - solved puzzles, if you play without signing in
 - your sign-in, if you sign in
-- whether Kiwin should stay quiet
+- whether Kiwin should stay quiet or stand still
 - the AI model, if you download it to your device
 
 Each of these is needed for the feature itself. You can delete them at any time in the settings of your browser.

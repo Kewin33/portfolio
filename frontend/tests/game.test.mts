@@ -28,16 +28,28 @@ test('eight signs at the start, all on pieces that can move', () => {
 test('a move leads one level down and the last level only opens', () => {
   let p = go(startPosition(root), 'chess');
   assert.deepEqual(p.path, ['chess']);
-  assert.deepEqual(Object.values(p.signs).map((s) => s.kind).sort(), ['go', 'go', 'go', 'open']);
+  assert.deepEqual(Object.values(p.signs).map((s) => s.kind).sort(), ['go', 'go', 'go', 'home', 'open']);
   p = go(go(p, 'camp'), 'bingo');
   assert.deepEqual(p.path, ['chess', 'camp', 'bingo']);
-  assert.deepEqual(Object.values(p.signs), [{ kind: 'open', id: 'bingo' }]);
+  assert.deepEqual(Object.values(p.signs).map((s) => s.kind).sort(), ['back', 'home', 'open']);
+});
+
+test('back and home are moves of their own', () => {
+  const start = go(go(startPosition(root), 'chess'), 'camp');
+  const by = (kind: string) => {
+    const from = Object.keys(start.signs).find((s) => start.signs[s].kind === kind)!;
+    return play(root, start, from, autoMove(start.fen, from)!.to, seeded(5))!;
+  };
+  assert.deepEqual(by('back').path, ['chess']);
+  assert.deepEqual(by('home').path, []);
+  assert.notEqual(by('home').fen, startPosition(root).fen);
+  assert.equal(Object.keys(by('home').signs).length, 8);
 });
 
 test('long lists get a sign for more, and every page can be reached', () => {
   let p = go(startPosition(root), 'projects');
   const seen = new Set<string>();
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     assert.ok(Object.keys(p.signs).length <= MAX_SIGNS);
     Object.values(p.signs).forEach((s) => 'id' in s && seen.add(s.id));
     const more = Object.keys(p.signs).find((s) => p.signs[s].kind === 'more')!;

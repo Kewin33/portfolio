@@ -15,10 +15,10 @@ Vier Wege führen überall hin. Alle lesen dieselbe Datei, `frontend/src/lib/nav
 - Der Pfeil öffnet die Unterseiten. Sie zweigen in einer eigenen Farbe ab.
 - **Alle höheren Ebenen bleiben stehen**, auch die Einträge daneben.
 - Die aktuelle Seite trägt die Marke `HEAD`.
-- Gesperrte und noch leere Bereiche sind mit Schloss sichtbar.
+- Noch leere Bereiche sieht nur der Admin.
 
 ## Suche und Extras
 
 Die Suche findet Seiten und Befehle: Lebenslauf als PDF, Farben, Sprache, Seite verschlüsseln, Terminal. Findet sie nichts, geht die Frage an die AI.
 
-Das Terminal hat ein eigenes Symbol in der Leiste (`sudo hire alex`). Versteckt sind der Konami-Code und ein Gruß in der Browser-Konsole.
+Das Terminal hat ein eigenes Symbol und öffnet mit `Strg` und `^`. Es zeigt die Seiten als Ordner: `ls`, `cd schach`, `open puzzles`, `tree`. Dazu `sudo hire alex`. Versteckt sind der Konami-Code und ein Gruß in der Browser-Konsole.

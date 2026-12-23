@@ -9,6 +9,9 @@ export type Sign =
   | { kind: 'open'; id: string }
   /** The next signs, if there are more than fit. */
   | { kind: 'more'; page: number }
+  /** One level up, or all the way. These are moves, too. */
+  | { kind: 'back' }
+  | { kind: 'home' }
   | { kind: 'locked'; id: string };
 
 export type Position = {
@@ -51,13 +54,14 @@ function wantedSigns(root: Place[], path: string[], page: number): Sign[] {
     ...(here?.page ? [{ kind: 'open', id: here.id } as const] : []),
     ...places.map((p): Sign => ({ kind: p.locked ? 'locked' : 'go', id: p.id })),
   ];
-  if (all.length <= MAX_SIGNS) return all;
-  const size = MAX_SIGNS - 1;
+  const ways: Sign[] = path.length > 1 ? [{ kind: 'back' }, { kind: 'home' }] : path.length ? [{ kind: 'home' }] : [];
+  if (all.length + ways.length <= MAX_SIGNS) return [...all, ...ways];
+  const size = MAX_SIGNS - ways.length - 1;
   const pages = Math.ceil(all.length / size);
-  return [...all.slice(page * size, (page + 1) * size), { kind: 'more', page: (page + 1) % pages }];
+  return [...all.slice(page * size, (page + 1) * size), { kind: 'more', page: (page + 1) % pages }, ...ways];
 }
 
-const same = (a: Sign, b: Sign) => a.kind === b.kind && (a.kind === 'more' || a.id === (b as { id?: string }).id);
+const same = (a: Sign, b: Sign) => a.kind === b.kind && (!('id' in a) || a.id === (b as { id?: string }).id);
 
 /** Puts every sign on a piece that can move. Signs stay where they were if possible. */
 function placeSigns(fen: string, wanted: Sign[], before: Record<string, Sign>, moved?: { from: string; to: string }): Record<string, Sign> {
@@ -91,12 +95,12 @@ function placeSigns(fen: string, wanted: Sign[], before: Record<string, Sign>, m
 
 export const startPosition = (root: Place[]): Position => ({ fen: START, path: [], page: 0, signs: placeSigns(START, wantedSigns(root, [], 0), {}), won: false });
 
-/** The move a piece makes by itself after a click: forward and towards the middle. */
+/** The move a piece makes by itself after a click: forward and towards the middle, never a mate by accident. */
 export function autoMove(fen: string, from: string): Move | undefined {
   const value = (m: Move) => {
     const file = Math.abs('abcdefgh'.indexOf(m.to[0]) - 3.5);
     const rank = Number(m.to[1]);
-    return (rank - Number(m.from[1])) * 1.5 - file - Math.abs(rank - 4) * 1.2 - (m.captured ? 0.5 : 0);
+    return (rank - Number(m.from[1])) * 1.5 - file - Math.abs(rank - 4) * 1.2 - (m.captured ? 0.5 : 0) - (m.san.endsWith('#') ? 50 : 0);
   };
   return legalMoves(fen, from).sort((a, b) => value(b) - value(a))[0];
 }
@@ -120,8 +124,8 @@ export function play(root: Place[], position: Position, from: string, to: string
   const move = legalMoves(position.fen, from).find((m) => m.to === to && (!m.promotion || m.promotion === 'q'));
   if (!move) return null;
   const sign = position.signs[from];
-  const path = sign?.kind === 'go' ? [...position.path, sign.id] : position.path;
-  const page = sign?.kind === 'more' ? sign.page : sign?.kind === 'go' ? 0 : position.page;
+  const path = sign?.kind === 'go' ? [...position.path, sign.id] : sign?.kind === 'back' ? position.path.slice(0, -1) : sign?.kind === 'home' ? [] : position.path;
+  const page = sign?.kind === 'more' ? sign.page : path === position.path ? position.page : 0;
   const white = { from, to };
   const checked = new Chess(move.after);
   const reply = blackReply(move.after, random);

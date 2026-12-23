@@ -9,7 +9,7 @@ export type NavNode = {
   access?: Access;
   /** Unfinished: hidden from everyone but the admin. */
   draft?: boolean;
-  /** Planned but still empty: shown with a lock. */
+  /** Planned but still empty: only the admin sees it. */
   soon?: boolean;
   children?: NavNode[];
 };
@@ -21,11 +21,10 @@ const soon = (href: string, de: string, en: string): NavNode => ({
 
 /** The one description of the site, also read by scripts/export-content.mjs. Sidebar, breadcrumbs, search and page titles read it. */
 export const buildNav = (projects: NavNode[]): NavNode[] => [
-  { label: same('Start'), hint: { de: 'Das Wichtigste auf einen Blick', en: 'The essentials at a glance' }, href: '/' },
-  { label: { de: 'Brett', en: 'Board' }, hint: { de: 'Die ganze Seite als Schachpartie', en: 'The whole site as a game of chess' }, href: '/home' },
+  { label: { de: 'Über mich', en: 'About me' }, hint: { de: 'Wer ich bin, auf einen Blick', en: 'Who I am, at a glance' }, href: '/' },
+  { label: same('Home'), hint: { de: 'Die ganze Seite als Schachpartie', en: 'The whole site as a game of chess' }, href: '/home' },
   { label: { de: 'Projekte', en: 'Projects' }, hint: { de: 'Was ich gebaut und erforscht habe', en: 'What I have built and researched' }, href: '/projects', children: projects },
   { label: { de: 'Lebenslauf', en: 'CV' }, hint: { de: 'Studium, Arbeit und Preise, auch als PDF', en: 'Studies, work and awards, also as a PDF' }, href: '/cv' },
-  { label: { de: 'Über mich', en: 'About me' }, hint: { de: 'Was mich antreibt und wie du mich erreichst', en: 'What drives me and how to reach me' }, href: '/about' },
   {
     label: { de: 'Schach', en: 'Chess' }, hint: { de: 'Partien analysieren und Puzzles lösen', en: 'Analyse games and solve puzzles' }, href: '/chess',
     children: [
@@ -56,10 +55,10 @@ export const buildNav = (projects: NavNode[]): NavNode[] => [
   soon('/sports', 'Sport', 'Sports'),
 ];
 
-/** Without drafts, unless the visitor is the admin. */
+/** Without drafts and empty areas, unless the visitor is the admin. */
 export const visibleNav = (nodes: NavNode[], role?: string | null): NavNode[] =>
   nodes
-    .filter((n) => !n.draft || hasAccess(role, 'admin'))
+    .filter((n) => !(n.draft || n.soon) || hasAccess(role, 'admin'))
     .map((n) => (n.children ? { ...n, children: visibleNav(n.children, role) } : n));
 
 /** All nodes from the top level down to the given page. */
@@ -72,3 +71,7 @@ export function trailTo(path: string, nodes: NavNode[]): NavNode[] {
 }
 
 export const flatten = (nodes: NavNode[]): NavNode[] => nodes.flatMap((n) => [n, ...flatten(n.children ?? [])]);
+
+/** Only what this visitor can really open. */
+export const visibleTo = (nodes: NavNode[], role?: string | null): NavNode[] =>
+  nodes.filter((n) => hasAccess(role, n.access)).map((n) => (n.children ? { ...n, children: visibleTo(n.children, role) } : n));
