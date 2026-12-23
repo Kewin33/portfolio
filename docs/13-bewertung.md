@@ -66,5 +66,5 @@ Die Suche nach viralen Portfolios ergab viele Terminals, Paletten und versteckte
 ## Offen, nur du kannst es klären
 
 - Schachtitel und Wertungszahl mit Link zum Verbandsprofil. Das wäre der stärkste Satz für Laien.
-- Impressum: Es fehlt eine Postanschrift. Ob du eine brauchst, solltest du klären.
+- Impressum: Die Anschrift hast du genannt, sie wird mit dem nächsten Bau eingetragen.
 - Bilder oder ein kurzes Video von Sidequest und IMDL.

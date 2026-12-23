@@ -1,111 +1,139 @@
 # 15. Plan: Home-Seite mit 3D-Schachbrett
 
-Status: Plan vom 23.12.2026, noch nicht gebaut.
+Status: nach deinem Feedback vom 23.12.2026 überarbeitet. Noch nicht gebaut, wartet auf deine Freigabe.
 
-## Deine Idee
+## Die Idee in einem Satz
 
-Ein leuchtendes Glasbrett im Weltraum mit three.js. Jede Figur steht für einen Bereich und trägt ein Label. Du bist Weiß, Schwarz zieht zufällig, und Matt ist möglich. Öffnet man etwas, schrumpft das Brett zu einem Symbol oben rechts.
+**Jeder Zug führt eine Ebene tiefer:** Du ziehst eine Figur mit Label, Schwarz antwortet zufällig, und auf den Figuren stehen neue Labels.
 
-## Das Problem mit den Schichten
+Das Brett liegt unter `/home`, ein leuchtendes Glasbrett im Weltraum mit three.js. Du bist immer Weiß und beginnst in der Grundstellung.
 
-Du hast recht: Erscheinen Labels erst nach Zügen, weiß niemand, wie viele Ebenen es gibt und wo etwas liegt. Dazu drei weitere Haken:
-
-1. **Der Weg ist jedes Mal ein anderer.** Wer Bingo sucht, müsste erst die richtigen Züge finden.
-2. **Figuren werden geschlagen.** Was passiert mit dem Lebenslauf, wenn der König im Schach steht oder der Läufer weg ist?
-3. **Am Anfang können acht Figuren gar nicht ziehen**, nur Bauern und Springer.
-
-## Vorschlag: Die Linie ist der Bereich
-
-Ein Schachbrett hat schon eine Ordnung, die jeder sieht: acht Spalten.
-
-> **Hinten steht der Bereich, davor liegen seine Seiten.**
+## Ablauf
 
 ```mermaid
-flowchart LR
-  F[Figur anklicken] --> L[Ihre Spalte leuchtet]
-  L --> S[Jedes Feld der Spalte zeigt eine Seite]
-  S --> K[Feld anklicken: Seite öffnet sich]
+flowchart TD
+  A[Grundstellung: bis zu 8 Labels] -->|Figur mit Label ziehen| B[Schwarz zieht zufällig]
+  B --> C[Neue Labels: die Unterseiten]
+  C -->|Label mit Unterseiten| B
+  C -->|Label Öffnen| D[Seite öffnet sich, Brett schrumpft]
+  C -->|Zurück| E[eine Stellung davor]
+  C -->|Home| A
+  D -->|Brett-Symbol| C
 ```
 
-| Spalte | Figur | Bereich | Felder davor |
-|---|---|---|---|
-| a | Turm | Werkzeuge | Analysebrett, Bingo-Karten |
-| b | Springer | Schach | Puzzles, Matt in einem Zug |
-| c | Läufer | Forschung | LLM mit FHE, Bachelorarbeit |
-| d | Dame | Projekte | Sidequest, IMDL, Ultimate TicTacToe, alle |
-| e | König | Über mich | Lebenslauf, PDF, Kontakt |
-| f | Läufer | Studium | später |
-| g | Springer | Schachfreizeit | Umfrage (Schloss), Foto-Film (Entwurf) |
-| h | Turm | Privat | Musik, Sport, Hobbys (Schloss) |
+Ein Klick auf eine Figur zieht sie von selbst. Wer mag, zieht sie auf ein Feld seiner Wahl. Beides zählt gleich.
 
-- **Nur zwei Ebenen, nie mehr.** Beide sind gleichzeitig sichtbar.
-- Alle acht Bereiche sind von Anfang an beschriftet. Nichts versteckt sich hinter einem Zug.
-- Die Zuordnung ist fest. Wer einmal weiß, dass die Dame für Projekte steht, findet sie immer wieder.
+## Beispiel
 
-## Spielen ist die Zugabe
-
-Das Schachspiel bleibt, aber es sperrt nichts ab. Ein Schalter am Brett wechselt:
-
-| | Entdecken (Start) | Spielen |
+| Schritt | Du | Danach auf den Figuren |
 |---|---|---|
-| Klick auf eine Figur | Spalte leuchtet, Seiten erscheinen | mögliche Züge leuchten |
-| Zug mit der Figur | wechselt von selbst zu „Spielen“ | Figur zieht, Schwarz antwortet zufällig |
-| Label | Name des Bereichs | nach dem Zug zusätzlich „Öffnen“, wie du es wolltest |
-| Figur geschlagen | – | der Bereich bleibt über die Leiste und „Entdecken“ erreichbar |
-| Matt | – | Konfetti, Matti bekommt eine Krone, eine kleine Überraschung öffnet sich |
+| 1 | ziehst „Schach“ (Springer) | Analysebrett, Puzzles, Schachfreizeit |
+| 2 | ziehst „Schachfreizeit“ | Bingo-Karten, Umfrage |
+| 3 | ziehst „Bingo-Karten“ | **Öffnen** |
+| 4 | klickst „Öffnen“ | Brett schrumpft, die Seite ist da |
 
-Der Spielstand bleibt erhalten, wenn man eine Seite öffnet und zurückkommt. „Neu aufstellen“ ist immer sichtbar.
+Bereiche mit eigener Seite zeigen „Öffnen“ zusätzlich zu ihren Unterseiten.
+
+## Erste Ebene
+
+Am Anfang können nur Bauern und Springer ziehen, zusammen zehn Figuren. Für höchstens acht Bereiche reicht das.
+
+| Figur | Bereich | Darunter |
+|---|---|---|
+| Springer b1 | Schach | Analysebrett, Puzzles, Schachfreizeit |
+| Bauer c2 | Lebenslauf | Zeitstrahl, PDF |
+| Bauer d2 | Projekte | alle Projekte |
+| Bauer e2 | Über mich | Kontakt, Hero-Seite |
+| Bauer f2 | Studium | noch leer, mit Schloss |
+| Springer g1 | Hobbys | noch leer, mit Schloss |
+| Bauer a2 | Musik | noch leer, mit Schloss |
+| Bauer h2 | Sport | noch leer, mit Schloss |
+
+Damit sind auch die Bereiche wieder sichtbar, die du in der Sidebar vermisst hast. Mit einem Schloss sagt das Brett „kommt noch“, statt auf eine leere Seite zu führen.
+
+## Regeln für die Labels
+
+- **Höchstens acht** gleichzeitig. Gibt es mehr Seiten, zum Beispiel bei den Projekten, heißt das letzte Label „Weitere“.
+- Ein Label steht nur auf einer Figur, die gerade ziehen kann.
+- Ziehst du eine Figur ohne Label, spielst du einfach weiter. Ebene und Labels bleiben, sie wandern höchstens auf eine andere Figur.
+
+## Regeln für Schwarz
+
+- Zieht zufällig, **schlägt nie und gibt nie Schach**. Deine Figuren und Labels sind also sicher.
+- Findet Schwarz keinen solchen Zug, setzt es aus.
+- Du darfst schlagen, Schach geben und mattsetzen.
+- Steht Schwarz im Schach und käme nur durch Schlagen heraus, gilt das als Matt für dich.
+- Nach dem Matt feiert [Kiwin](16-plan-maskottchen.md) mit dir, und das Brett stellt sich auf Wunsch neu auf.
+
+## Home und Zurück
+
+**Beide Knöpfe stehen an jeder Stellung**, immer an derselben Stelle.
+
+| Knopf | Wirkung |
+|---|---|
+| **Zurück** | nimmt deinen Zug und die Antwort von Schwarz zurück, auch die Ebene |
+| **Home** | Grundstellung, erste Ebene |
+
+Daneben steht der Weg, zum Beispiel `Home / Schach / Schachfreizeit`. Das ist die kleine Hilfe gegen das Verlaufen: Man sieht immer, wie tief man ist. Die Zurück-Taste des Browsers macht dasselbe wie der Knopf.
 
 ## Eine Seite öffnen
 
-1. Die Kamera fliegt auf das Feld zu.
-2. Das Brett schrumpft in ein kleines Brett-Symbol oben rechts.
-3. Die Seite blendet darüber ein, mit normaler Adresse. Zurück-Taste und Teilen funktionieren.
-4. Ein Klick auf das Symbol klappt das Brett wieder auf, an derselben Stelle.
+1. Das Brett schrumpft in ein Symbol oben rechts, höchstens 600 ms.
+2. Die Seite erscheint mit ihrer normalen Adresse und lässt sich teilen.
+3. Ein Klick auf das Symbol öffnet das Brett wieder, **in derselben Stellung**.
 
-Dauer höchstens 600 ms, jederzeit abbrechbar.
+Wer über einen Link direkt auf einer Seite landet, sieht dort nur das Symbol. Dahinter wartet die Grundstellung.
+
+## Was dafür verschwindet
+
+Das große Brett gibt es dann nur noch auf der Home-Seite.
+
+| Heute | Danach |
+|---|---|
+| Brett auf der Startseite | Hero-Seite mit Foto |
+| Brett auf „Schach“, „Schachfreizeit“, „Umfrage“ | schlichte Liste der Unterseiten |
+| Brett auf der Fehlerseite | Kiwin und ein Knopf zur Home-Seite |
+| Puzzle-Übersicht, Matt in einem Zug, Analysebrett | bleiben, das sind Inhalte und keine Navigation |
 
 ## Leiste oben
 
 ```
-≡ Ordner   >_ Terminal   Pfad: Home / Projekte / Sidequest      Suche   Farben   DE   Login   ▦ Brett
+[Ordner] [Terminal]  Home / Projekte / Sidequest       Suche  Farben  DE  Login  [Brett]
 ```
 
-- **Ordner** öffnet den Datei-Explorer. Er ersetzt die Sidebar, **behält aber die Linien** und wird mehr wie Git: jeder Bereich ein Zweig in eigener Farbe, die aktuelle Seite ist `HEAD`, gesperrte Bereiche gestrichelt.
-- **Terminal** steht immer als Symbol da. `ls`, `cd` und `open` nutzen denselben Baum, dazu kommt `git log --graph` für den Lebenslauf.
-- Explorer, Terminal, Suche und Brett lesen eine einzige Seitenliste. Kein Weg kennt mehr als ein anderer.
-
-Der Explorer ist der einfache Weg für alle, die kein Brett bedienen wollen oder können.
+- **Terminal** und **Ordner** sind immer als Symbole da.
+- **Ordner** öffnet den Datei-Explorer. Er ersetzt die Sidebar und behält deine Linien, gezeichnet wie ein Git-Graph: ein Zweig pro Bereich in eigener Farbe, die aktuelle Seite als `HEAD`, Gesperrtes gestrichelt.
+- Brett, Explorer, Terminal und Suche lesen dieselbe Seitenliste. Wer nicht spielen will, kommt über den Explorer überall hin.
 
 ## Aussehen
 
-- Glas mit leuchtenden Kanten: Weiß in Türkis und Blau, Schwarz in Pink und Violett. Pink gibt es nur hier, der Rest der Seite bleibt blau.
-- Sternenhimmel aus wenigen hundert Punkten und einem ruhigen Nebelbild.
-- **Lebendig:** Figuren atmen leicht und schauen zur Maus. Der Springer scharrt, die Dame dreht sich langsam. Es bewegen sich nie mehr als drei gleichzeitig, sonst wird es unruhig.
-- Der Weltraum bleibt auch in hellen Farben dunkel. Die Seiten darüber folgen der Einstellung.
+- Glas mit leuchtenden Kanten wie auf deinem Bild: Weiß in Türkis, Schwarz in Pink. Pink gibt es nur hier.
+- Figuren atmen leicht und schauen zur Maus, nie mehr als drei gleichzeitig.
+- Labels schweben über den Figuren und drehen sich immer zu dir. Figuren mit Label leuchten heller als die anderen.
+- Der Weltraum bleibt auch bei hellen Farben dunkel.
 
 ## Technik
 
 | Thema | Entscheidung |
 |---|---|
-| Bibliothek | three.js mit React Three Fiber, erst auf `/home` geladen |
-| Regeln | chess.js, ist schon dabei. Schwarz wählt einen zufälligen erlaubten Zug |
-| Figuren | im Code gedreht und gezogen, keine schweren 3D-Dateien |
-| Glas | einfaches durchscheinendes Material mit hellen Kanten. Echte Lichtbrechung für 32 Figuren wäre zu langsam |
-| Leuchten | Nachbearbeitung nur auf starken Geräten |
+| 3D | three.js mit React Three Fiber, erst auf `/home` geladen |
+| Regeln | chess.js, ist schon dabei. Die Sonderregeln für Schwarz filtern die erlaubten Züge |
+| Stellung | gespeichert, solange der Tab offen ist |
+| Figuren | im Code gebaut, keine schweren 3D-Dateien |
+| Glas | durchscheinendes Material mit hellen Kanten, echte Lichtbrechung wäre für 32 Figuren zu langsam |
 | Sparsam | steht still, wenn der Tab verdeckt ist oder eine Seite offen liegt |
 
-**Wenn es nicht geht:** Ohne WebGL, bei wenig Leistung oder `prefers-reduced-motion` erscheint das heutige flache Brett mit denselben Spalten. Tastatur und Screenreader bekommen dieselbe Auswahl als Liste.
+**Wenn 3D nicht geht:** ein flaches Brett mit genau denselben Regeln. Tastatur und Screenreader bekommen die aktuellen Labels als Liste, dazu Zurück und Home.
 
-**Ziele:** 60 Bilder pro Sekunde am Laptop, 30 am Handy, erstes Bild nach höchstens zwei Sekunden. Diese Werte messen wir im ersten Schritt.
+**Ziele:** 60 Bilder pro Sekunde am Laptop, 30 am Handy, erstes Bild nach höchstens zwei Sekunden.
 
 ## Schritte
 
-1. **Probe:** Brett, eine Figur, Glas und Leuchten. Auf deinem Handy messen, erst danach weiterbauen
-2. Alle Figuren, „Entdecken“ mit Spalten und Feldern
-3. Seite öffnen, Brett schrumpft, Leiste mit Symbolen
-4. Explorer mit Git-Linien, ersetzt die Sidebar
-5. „Spielen“ mit zufälligem Gegner und Matt
-6. Lebendige Figuren, Feinschliff
+1. **Spielregeln ohne 3D**, mit Tests: Ebenen, Labels, Schwarz, Zurück, Home, Matt
+2. **Probe in 3D:** Brett, eine Figur, Glas und Leuchten, auf deinem Handy gemessen
+3. Alle Figuren und Labels, beides verbunden
+4. Seite öffnen, Brett schrumpft, neue Leiste
+5. Explorer mit Git-Linien ersetzt die Sidebar, alte Bretter verschwinden
+6. Lebendige Figuren, Kiwin, Feinschliff
 
-**Fertig ist sie, wenn** jemand ohne Schachkenntnisse in 20 Sekunden den Lebenslauf und die Bingo-Karten findet.
+**Fertig ist sie, wenn** jemand ohne Schachkenntnisse die Bingo-Karten findet und von dort wieder nach Hause.

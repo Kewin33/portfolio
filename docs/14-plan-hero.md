@@ -1,6 +1,6 @@
 # 14. Plan: Hero-Seite
 
-Status: Plan vom 23.12.2026, noch nicht gebaut.
+Status: Plan vom 23.12.2026, wartet auf deine Freigabe.
 
 ## Wozu
 
@@ -20,7 +20,7 @@ Die Hero-Seite unter `/` ist für Leute, die dich nicht kennen und wenig Zeit ha
 | Name groß, Foto daneben, getippte Rollen | genauso, das passt schon zu deiner Seite |
 | Foto in einer eigenen Form mit farbigem Rand | runde Ecken wie ein Brettfeld, leicht gedreht |
 | Feines Liniennetz im Hintergrund | ein **Springerweg**: dünne Linien im L-Zug, die sich langsam weiterzeichnen |
-| Werdegang als Git-Graph | kommt auf die Lebenslauf-Seite, siehe unten |
+| Werdegang als Git-Graph | kommt auf die Lebenslauf-Seite, siehe [Zeitstrahl](17-plan-zeitstrahl.md) |
 
 Das Liniennetz selbst kopieren wir nicht. Der Springerweg gehört zu dir und erklärt sich beim zweiten Hinsehen.
 
@@ -44,15 +44,15 @@ Das Liniennetz selbst kopieren wir nicht. Der Springerweg gehört zu dir und erk
 │                                                      │
 │  Sidequest →    LLM mit FHE →    IMDL-Roboter →      │
 │                                                      │
-│              Mehr entdecken  ♟ →  /home              │
+│              Mehr entdecken  Kiwin →  /home              │
 │                              Impressum · Datenschutz │
 └──────────────────────────────────────────────────────┘
 ```
 
 - **Ein Bildschirm, kein Scrollen** am Laptop. Am Handy steht das Foto über dem Namen, die drei Projekte folgen darunter.
 - Höchstens zwei Knöpfe und drei Projekte. Kommt etwas dazu, fliegt etwas raus.
-- „Mehr entdecken“ zeigt den kleinen Bauern [Matti](16-plan-maskottchen.md), der zum Brett läuft.
-- Beim Klick darauf wächst die kleine Figur zum großen Brett. So versteht man, dass es eine zweite Ebene gibt.
+- Neben „Mehr entdecken“ steht [Kiwin](16-plan-maskottchen.md) und zeigt mit dem Schnabel auf den Knopf.
+- Beim Klick öffnet sich die [Home-Seite](15-plan-home.md) mit dem 3D-Brett. Das heutige Brett auf der Startseite entfällt.
 
 ## Technik
 
@@ -69,7 +69,3 @@ Das Liniennetz selbst kopieren wir nicht. Der Springerweg gehört zu dir und erk
 4. Übergang zum Brett, sobald die Home-Seite steht
 
 **Fertig ist sie, wenn** drei Leute, die dich nicht kennen, nach zehn Sekunden sagen können, was du machst.
-
-## Lebenslauf als Git-Graph
-
-Die Lebenslauf-Seite bekommt eine dritte Ansicht: Studium ist der Hauptzweig, Arbeit, Projekte und Engagement zweigen in ihren Farben ab und laufen wieder zusammen. Laufendes endet gestrichelt. Die Sidebar nutzt dieselben Linien, siehe [Home-Plan](15-plan-home.md).
