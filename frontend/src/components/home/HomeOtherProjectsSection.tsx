@@ -20,7 +20,7 @@ export default function HomeOtherProjectsSection({ projects }: HomeOtherProjects
       <div className="mx-auto w-full max-w-7xl">
         <div>
           <h3 className="mb-3 text-left text-[42px] leading-[1.05] font-bold text-blue-700 dark:text-teal-200">{t("otherProjects")}</h3>
-          <p className="mb-6 text-sm text-gray-600 dark:text-gray-400">{t('otherProjectsNote')}</p>
+          <p className="mb-6 text-sm text-slate-600 dark:text-slate-400">{t('otherProjectsNote')}</p>
         </div>
 
         <div>

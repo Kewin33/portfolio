@@ -79,7 +79,7 @@ export default function TimelinePage() {
     fetchTagsList
   } = useTimelineData(defaultEvents, selectedTags, [selectedTags]);
 
-  const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8000";
+  const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL ?? "";
 
   const formatZoom = (p: number) => {
     if (p >= 1) return `${Math.round(p)}%`;
@@ -290,10 +290,11 @@ export default function TimelinePage() {
         setZoomPercent={setZoomPercent}
         showZoom={true}
       />
-      <div className="w-full lg:pr-[26rem] overflow-x-auto hide-scrollbar pb-2">
+      <div className={isAdmin ? "grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]" : ""}>
+      <div className="min-w-0 overflow-x-auto pb-2">
         
         {isLoading ? (
-          <div className="text-gray-500 dark:text-gray-400">{t("loading")}</div>
+          <div className="text-slate-600 dark:text-slate-400">{t("loading")}</div>
         ) : (
           <Timeline
             events={
@@ -312,7 +313,7 @@ export default function TimelinePage() {
         )}
       </div>
       {isAdmin && (
-        <div className="absolute top-8 right-4 md:right-8 lg:right-12 w-full max-w-sm p-6 bg-gray-100 dark:bg-gray-800 rounded-xl shadow z-20">
+        <div className="w-full p-6 bg-slate-100 dark:bg-slate-800 rounded-xl shadow z-20">
           <h2 className="text-xl font-semibold mb-4">
             {editingIndex === null ? t("addEvent") : t("editEvent")}
           </h2>
@@ -322,7 +323,7 @@ export default function TimelinePage() {
               placeholder={t("eventTitle")}
               value={formEvent.title}
               onChange={e => setFormEvent({ ...formEvent, title: e.target.value })}
-              className="p-2 rounded border border-gray-300 dark:border-gray-700"
+              className="p-2 rounded border border-slate-300 dark:border-slate-700"
             />
             <div>
               <TagSelect
@@ -339,21 +340,21 @@ export default function TimelinePage() {
                 placeholder={t("startDate")}
                 value={formEvent.start}
                 onChange={e => setFormEvent({ ...formEvent, start: e.target.value })}
-                className="p-2 rounded border border-gray-300 dark:border-gray-700 w-1/2"
+                className="p-2 rounded border border-slate-300 dark:border-slate-700 w-1/2"
               />
               <input
                 type="date"
                 placeholder={t("endDate")}
                 value={formEvent.end}
                 onChange={e => setFormEvent({ ...formEvent, end: e.target.value })}
-                className="p-2 rounded border border-gray-300 dark:border-gray-700 w-1/2"
+                className="p-2 rounded border border-slate-300 dark:border-slate-700 w-1/2"
               />
             </div>
             <textarea
               placeholder={t("eventDescription")}
               value={formEvent.description}
               onChange={e => setFormEvent({ ...formEvent, description: e.target.value })}
-              className="p-2 rounded border border-gray-300 dark:border-gray-700"
+              className="p-2 rounded border border-slate-300 dark:border-slate-700"
             />
             <div className="flex gap-3">
               <button
@@ -365,7 +366,7 @@ export default function TimelinePage() {
               {editingIndex !== null && (
                 <button
                   onClick={resetForm}
-                  className="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500 transition"
+                  className="bg-slate-400 text-white px-4 py-2 rounded hover:bg-slate-500 transition"
                 >
                   {t("cancel")}
                 </button>
@@ -381,18 +382,18 @@ export default function TimelinePage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={safeT("searchTitle", "Search by title")}
-                className="ml-3 p-1 rounded border border-gray-300 dark:border-gray-700 text-sm w-40"
+                className="ml-3 p-1 rounded border border-slate-300 dark:border-slate-700 text-sm w-40"
               />
             </div>
             <div className="max-h-64 overflow-y-auto space-y-2 pr-1">
               {filteredActiveEventEntries.map(({ event, index }) => (
                 <div
                   key={`${event.title}-${event.start}-${index}`}
-                  className="p-3 rounded border border-gray-300 dark:border-gray-700 flex items-start justify-between gap-2"
+                  className="p-3 rounded border border-slate-300 dark:border-slate-700 flex items-start justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <p className="font-medium truncate">{event.title}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-slate-600 dark:text-slate-300">
                       {event.start} - {event.end}
                     </p>
                     <div className="mt-1 flex flex-wrap gap-1">
@@ -409,7 +410,7 @@ export default function TimelinePage() {
                   </button>
                   <button
                     onClick={() => handleSoftDeleteEvent(index)}
-                    className="text-sm px-2 py-1 rounded bg-gray-500 text-white hover:bg-gray-600 transition shrink-0"
+                    className="text-sm px-2 py-1 rounded bg-slate-500 text-white hover:bg-slate-600 transition shrink-0"
                   >
                     {t("softDelete")}
                   </button>
@@ -427,12 +428,12 @@ export default function TimelinePage() {
                   {deletedEventEntries.map(({ event, index }) => (
                     <div
                       key={`deleted-${event.title}-${event.start}-${index}`}
-                      className="p-3 rounded border border-gray-300 dark:border-gray-700 flex items-start justify-between gap-2 bg-red-50 dark:bg-red-900/20"
+                      className="p-3 rounded border border-slate-300 dark:border-slate-700 flex items-start justify-between gap-2 bg-red-50 dark:bg-red-900/20"
                     >
                       <div className="min-w-0">
                         <p className="font-medium truncate">{event.title}</p>
-                        <p className="text-xs text-gray-500">{event.start} - {event.end}</p>
-                        <p className="text-xs text-gray-500">{event.deletedAt}</p>
+                        <p className="text-xs text-slate-600 dark:text-slate-300">{event.start} - {event.end}</p>
+                        <p className="text-xs text-slate-600 dark:text-slate-300">{event.deletedAt}</p>
                         <div className="mt-1 flex flex-wrap gap-1">
                           {(event.tags || []).map((tg: string) => (
                             <Tag key={tg} name={tg} color={tagColors[tg] || undefined} />
@@ -448,7 +449,7 @@ export default function TimelinePage() {
                         </button>
                         <button
                           onClick={() => handleSoftDeleteEvent(index)}
-                          className="text-sm px-2 py-1 rounded bg-gray-500 text-white hover:bg-gray-600 transition shrink-0"
+                          className="text-sm px-2 py-1 rounded bg-slate-500 text-white hover:bg-slate-600 transition shrink-0"
                         >
                           {safeT("softDelete", "Soft delete")}
                         </button>
@@ -468,6 +469,7 @@ export default function TimelinePage() {
           {/* Tags are managed via the event tag dropdown; TagEditor removed */}
         </div>
       )}
+      </div>
     </motion.div>
     </AuthGuard>
   );

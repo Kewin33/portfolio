@@ -6,9 +6,9 @@
     "roles": "Informatik-Student, Entwickler, Schachspieler, Musiker",
     "about": {
       "eyebrow": "Über mich",
-      "shortTitle": "# Bauen, Ausprobieren, Lernen — repeat.",
+      "shortTitle": "## Bauen, Ausprobieren, Lernen — repeat.",
       "imageAlt": "Porträt von Alexander Chen",
-      "shortBio": "Hey, ich bin Alex. Ich bin Informatik-Student, aktuell in München. Ich brenne fürs Erschaffen und Bauen und dafür, Ideen und Interessen miteinander zu kombinieren. Ich mag es, kreativ zu denken und non-triviale Lösungen für meine Probleme zu finden :) \n Heutzutage arbeite ich hauptsächlich an Web-Apps oder neuen Machine-Learning-Technologien, primär mit PyTorch oder Next.js. Es ist interessant, wie viele Dinge es da draußen gibt!",  
+      "shortBio": "Hey, ich bin Alex. Ich bin Informatik-Student, aktuell in München. Ich brenne fürs Erschaffen und Bauen und dafür, Ideen und Interessen miteinander zu kombinieren. Ich mag es, kreativ zu denken und non-triviale Lösungen für meine Probleme zu finden :) \n Heutzutage arbeite ich hauptsächlich an Web-Apps oder neuen Machine-Learning-Technologien, primär mit PyTorch oder Next.js. Es ist interessant, wie viele Dinge es da draußen gibt!",
       "highlights": {
         "student": "Informatik-Student",
         "fullstack": "Full-Stack-Entwicklung",
@@ -30,6 +30,12 @@
     "demo": "Demo"
   },
   "Navigation": {
+    "label": "Hauptnavigation",
+    "open": "Menü öffnen",
+    "close": "Menü schließen",
+    "expand": "{name}: Unterseiten zeigen",
+    "collapse": "{name}: Unterseiten ausblenden",
+    "locked": "nur mit passender Rolle",
     "home": "Startseite",
     "timeline": "Zeitstrahl",
     "cv": "CV",
@@ -51,6 +57,8 @@
     "survey": "Umfrage"
   },
   "Timeline": {
+    "timelineEmpty": "Hier gibt es noch keine Einträge.",
+    "since": "seit {date}",
     "title": "Zeitstrahl",
     "addEvent": "Neues Ereignis hinzufügen",
     "editEvent": "Ereignis bearbeiten",
@@ -77,24 +85,7 @@
     "zoomOut": "Herauszoomen",
     "zoomReset": "Zurücksetzen",
     "loading": "Zeitstrahl wird geladen...",
-    "events": {
-      "portfolio": {
-        "title": "Portfolio-Launch",
-        "description": "Mein Portfolio-Projekt ist live!"
-      },
-      "tournament": {
-        "title": "Schachturnier",
-        "description": "Teilnahme an einem Lichess-Blitzturnier."
-      },
-      "music": {
-        "title": "Musik-Release",
-        "description": "Neuen Song auf Spotify veröffentlicht."
-      },
-      "studies": {
-        "title": "Klausurenphase",
-        "description": "Intensive Lernphase mit Überschneidung zum Turnier."
-      }
-    }
+    "events": {}
   },
   "ChessPage": {
     "title": "Schach & Lichess",
@@ -122,11 +113,6 @@
     "timelineLoading": "Zeitleiste wird geladen...",
     "timelineEmpty": "Noch keine Ereignisse vorhanden."
   },
-  "ChessAnalysisPage": {
-    "title": "Schachanalyse",
-    "subtitle": "Stellungen aufbauen, Zuege testen und mit Engine auswerten",
-    "hint": "Du kannst per Drag-and-Drop spielen, Positionen per FEN/PGN laden und die Engine im rechten Panel aktivieren."
-  },
   "ChessFreizeit": {
     "title": "Schachfreizeit",
     "subtitle": "Tools und Erinnerungen aus Schachcamps",
@@ -140,241 +126,18 @@
       "tacticsDesc": "Taktikaufgaben lösen und Fortschritt verfolgen",
       "surveyTitle": "KJEM Umfrage Tool",
       "surveyDesc": "Umfragen erstellen, Antworten pflegen und Ergebnisse auswerten",
+      "bingoTitle": "Bingo Generator",
+      "bingoDesc": "Fragen eingeben, KI-Vorschläge holen und Bingo-Karten als PDF erzeugen",
+      "slideshowTitle": "Slideshow Maker",
+      "slideshowDesc": "Erzeuge thematische Diashows aus Google-Drive-Fotos mit Musik und Video-Export",
       "engineTitle": "Gegen Engine spielen",
       "engineDesc": "Leichte Online-Stockfish-Oberfläche",
+      "slideshowmaker": {
+        "title": "Slideshow Maker",
+        "subtitle": "Erstelle thematische Foto-Diashows aus einem öffentlichen Google-Drive-Ordner"
+      },
       "studyTitle": "Studienbibliothek",
       "studyDesc": "Kommentierte Studien und Lesezeichen durchsuchen"
-    }
-  },
-  "SurveyTool": {
-    "title": "KJEM Umfrage Tool",
-    "subtitle": "Auswertung und Datenpflege für Umfragen",
-    "cards": {
-      "analysisTitle": "Umfrage auswerten",
-      "analysisDesc": "Bestehende Umfragen analysieren und Ergebnisse visualisieren",
-      "dataTitle": "Umfrage bearbeiten",
-      "dataDesc": "Antwortdaten pflegen, Reihenfolge ändern und speichern",
-      "schemaTitle": "Schema erstellen",
-      "schemaDesc": "Neue Umfrage-Schemata anlegen oder vorhandene bearbeiten"
-    },
-    "analysisTitle": "KJEM Umfrage Auswertung",
-    "analysisSubtitle": "Dateien laden und Kennzahlen/Verteilungen prüfen",
-    "dataTitle": "KJEM Umfrage Eingabe",
-    "dataSubtitle": "Antwortdaten bearbeiten und in Drive speichern",
-    "schemaTitle": "KJEM Umfrage Schema",
-    "schemaSubtitle": "Fragenstruktur erstellen und versionieren",
-    "analysis": {
-      "loadingFiles": "Dateien werden geladen...",
-      "noSchemas": "Keine gespeicherten Schemata gefunden.",
-      "pickFileTitle": "Welche Umfrage-Datei möchtest du auswerten?",
-      "pickFileHint": "Wähle eine Datei, um die Auswertung zu starten.",
-      "pickFileAlert": "Bitte zuerst eine Datei auswählen.",
-      "noData": "Keine Daten gefunden",
-      "loadError": "Fehler beim Laden",
-      "headerTitle": "Auswertung",
-      "noFile": "Keine Datei",
-      "headerSubtitle": "Gewichte für Ranking und Streuung einstellen",
-      "otherFile": "Andere Datei",
-      "weights": "Gewichte",
-      "normalize": "Normalisieren",
-      "footerHint": "Hinweis: Hoher Rang = hohe Relevanz nach den gewählten Gewichten.",
-      "question": "Frage",
-      "numericMode": "Numerischer Modus",
-      "categoricalMode": "Kategorialer Modus",
-      "excludedSuffix": "ausgeschlossen",
-      "topSub": "Top-Unterfrage",
-      "rank": "Rang",
-      "best": "Beste",
-      "worst": "Schwächste",
-      "polar": "Polarisiert",
-      "mean": "Mittelwert",
-      "top": "Top",
-      "total": "Gesamt",
-      "textAnswers": "Textantworten",
-      "noAnswers": "Keine Antworten"
-    },
-    "data": {
-      "loadError": "Fehler beim Laden der Datei.",
-      "saveError": "Fehler beim Speichern.",
-      "saved": "Gespeichert.",
-      "missingFilename": "Bitte Dateinamen eingeben.",
-      "loadingData": "Daten werden geladen...",
-      "editorTitle": "Umfragedaten bearbeiten",
-      "filenameLabel": "Dateiname:",
-      "saveButton": "Speichern",
-      "backButton": "Zurück",
-      "noSchemas": "Schemata werden geladen oder keine gespeicherten Schemata gefunden.",
-      "pickSchemaTitle": "Welche Umfrage-Datei willst du bearbeiten?",
-      "confirmDeleteQuestion": "Soll die Frage \"{question}\" wirklich gelöscht werden?",
-      "expand": "Ausklappen",
-      "collapse": "Einklappen",
-      "deleteQuestion": "Frage löschen",
-      "browserNoVoice": "Browser unterstützt keine Sprachsteuerung!",
-      "voiceError": "❌ Fehler",
-      "voiceRunningStop": "⏳ Voice läuft... (Stop)",
-      "voiceStart": "🎤 Voice Input starten",
-      "skipManual": "⏭️ Skip (manuell)",
-      "debugPanel": "Debug Panel",
-      "listening": "Listening",
-      "activeRow": "Aktive Zeile",
-      "heard": "Gehört",
-      "matchedChoices": "Erkannte Choices",
-      "rowChoice": "Zeile {row}: {choice}",
-      "error": "Fehler",
-      "subquestionChoice": "Unterfrage / Choice",
-      "voiceKeywordDone": "fertig",
-      "voiceKeywordEnd": "ende",
-      "recordingStop": "🛑 Aufnahme stoppen",
-      "debugSayDone": "🧩 Debug: \"Fertig\" sagen",
-      "newAnswer": "+ Neue Antwort",
-      "close": "❌ Schließen",
-      "voiceCommands": "ℹ️ Sprachbefehle",
-      "supportedVoiceCommands": "Unterstützte Sprachbefehle",
-      "commentKeyword": "kommentar",
-      "voiceCmdChoicePhrase": "sehr gut / gut / naja / schlecht",
-      "voiceCmdChoiceDesc": "Füllt die nächste Zeile mit der genannten Choice",
-      "voiceCmdCommentPhrase": "Kommentar ... Ende",
-      "voiceCmdCommentDesc": "Füllt die Kommentar-Spalte in der aktuellen Zeile",
-      "voiceCmdSkipPhrase": "skip",
-      "voiceCmdSkipDesc": "Überspringt die aktuelle Zeile"
-    },
-    "schema": {
-      "pickFileAlert": "Bitte Datei auswählen",
-      "loadError": "Fehler beim Laden der Datei.",
-      "saved": "Schema {file} gespeichert ✅",
-      "saveError": "Fehler beim Speichern.",
-      "missingFilename": "Bitte Dateinamen eingeben!",
-      "pickSchemaTitle": "📂 Welches Umfrage-Schema möchtest du bearbeiten?",
-      "new": "Neu",
-      "createNewSchema": "Neues Schema erstellen",
-      "filenamePlaceholder": "Dateiname, z. B. schema2026.json",
-      "cancel": "Abbrechen",
-      "create": "Erstellen",
-      "editingFile": "{file} bearbeiten",
-      "newQuestion": "+ Neue Frage",
-      "save": "💾 Speichern",
-      "back": "🔙 Zurück",
-      "questionPlaceholder": "Frage",
-      "multiple": "Multiple",
-      "single": "Single",
-      "text": "Text",
-      "choices": "Choices",
-      "addChoice": "+ Choice",
-      "choiceN": "Choice {n}",
-      "removeChoice": "Choice entfernen",
-      "subquestions": "Subquestions",
-      "addSub": "+ Sub",
-      "subN": "Sub {n}",
-      "removeSubquestion": "Unterfrage entfernen"
-    },
-    "nav": {
-      "label": "Umfrage-Navigation",
-      "externalHint": "Externes Tool, visuell integriert",
-      "dashboard": "Übersicht",
-      "analysis": "Auswertung",
-      "data": "Eingabe",
-      "schema": "Schema",
-      "backToKjem": "Zurück zu KJEM"
-    }
-  },
-  "Chess": {
-    "controls": "Brettsteuerung",
-    "undo": "Zug zurück",
-    "reset": "Brett zurücksetzen",
-    "engine": "Stockfish Engine",
-    "playing": "Spielmodus",
-    "setupMode": "Aufbaumodus"
-  },
-  "ChessPuzzles": {
-    "title": "Schach Puzzles",
-    "subtitle": "Sammlung der interessantesten Puzzles, die ich bisher gefunden habe",
-    "streakLabel": "Streak",
-    "counterLabel": "Insgesamt gelöst",
-    "oneTodayLeft": "Du kannst heute noch 1 Puzzle lösen.",
-    "dailyLimitReached": "Tageslimit erreicht: heute ist bereits ein Puzzle gelöst.",
-    "trackingSignedIn": "Fortschritt wird in deinem Konto gespeichert.",
-    "trackingGuest": "Gastmodus: Fortschritt ist nur lokal.",
-    "register": "Registrieren",
-    "selectPuzzle": "Puzzle auswählen",
-    "closePuzzle": "Puzzle schließen",
-    "roadmapTitle": "Roadmap",
-    "loading": "Puzzles werden geladen...",
-    "noPuzzles": "Noch keine Puzzles verfügbar.",
-    "loadError": "Puzzles konnten nicht geladen werden.",
-    "saveError": "Speichern fehlgeschlagen.",
-    "solvedSaved": "Gelöst und gespeichert.",
-    "solvedGuest": "Lokal gelöst. Zum Speichern bitte anmelden.",
-    "infinityButton": "Infinity Puzzles (Lichess)",
-    "feedback": {
-      "correct": "Richtig!",
-      "wrong": "Falsch, Zug wurde zurückgenommen.",
-      "solved": "Puzzle gelöst!"
-    },
-    "player": {
-      "confirmPrompt": "Bist du wirklich sicher, dass du nach jeder Variante besser stehst?",
-      "instruction": {
-        "playMove": "Spiele einen Zug auf dem Brett.",
-        "selectGeneratedNode": "Wähle einen erzeugten Knoten aus.",
-        "solutionTreeCorrect": "Lösungsbaum (korrekt)"
-      },
-      "actions": {
-        "help": "Hilfe",
-        "hideHelp": "Hilfe ausblenden",
-        "solution": "Lösung anzeigen",
-        "confirm": "Bestätigen",
-        "verify": "Überprüfen",
-        "warning": "Warnung",
-        "cancel": "Abbrechen",
-        "reset": "Zurücksetzen",
-        "tryAgain": "Erneut versuchen",
-        "deleteNode": "Knoten löschen"
-      },
-      "help": {
-        "step1": "Wenn oben \"Spiele einen Zug auf dem Brett\" steht, mache genau einen Zug auf dem Brett.",
-        "step2": "Wenn oben \"Wähle einen erzeugten Knoten aus\" steht, ziehe nicht auf dem Brett, sondern klicke einen kritischen Knoten im Baum an.",
-        "step3": "Nach dem Klick auf einen kritischen Knoten spielst du von dieser Stellung weiter und wiederholst den Ablauf.",
-        "step4": "Du musst alle kritischen Varianten beachten und lösen, nicht nur eine Linie.",
-        "step5": "Drücke erst auf \"Bestätigen\", wenn keine kritischen Knoten mehr offen sind und alle Pfade bearbeitet wurden."
-      },
-      "feedback": {
-        "selectCriticalNodeFirst": "Wähle zuerst einen kritischen Zugknoten aus.",
-        "nodeSelected": "Knoten ausgewählt. Setze von dieser Stellung fort.",
-        "userNodeDeleted": "Benutzerknoten gelöscht.",
-        "confirmWrong": "Das stimmt nicht.",
-        "unsolvedCritical": "Es gibt noch ungelöste kritische Varianten. Löse alle kritischen Züge, bevor du bestätigst."
-      },
-      "source": {
-        "user": "Benutzer",
-        "critical": "Kritisch"
-      },
-      "userMoves": "Benutzerzüge: {count}"
-    },
-    "admin": {
-      "title": "Admin Puzzle Studio",
-      "setupMode": "Stellung aufbauen",
-      "recordMode": "Lösung aufnehmen",
-      "save": "Auf Drive speichern",
-      "delete": "Löschen",
-      "dashboard": "Puzzle Dashboard",
-      "saved": "Puzzle gespeichert.",
-      "loaded": "Puzzle geladen.",
-      "sideToMove": "Am Zug",
-      "failedToLoad": "Admin-Puzzles konnten nicht geladen werden",
-      "orderSaved": "Reihenfolge gespeichert",
-      "orderSaveFailed": "Reihenfolge konnte nicht gespeichert werden",
-      "titlePlaceholder": "Titel (EN)",
-      "descriptionPlaceholder": "Beschreibung (EN)",
-      "enabled": "aktiv",
-      "addCriticalMove": "+ kritischer Zug",
-      "addDeeper": "+ tiefer",
-      "saveFailed": "Speichern fehlgeschlagen",
-      "criticalMoveTree": "Baum kritischer Züge",
-      "criticalMoveTreeHint": "Top-down-Baum. Wähle einen Knoten und spiele einen Zug auf dem Brett, um ein Kind hinzuzufügen.",
-      "edit": "Bearbeiten",
-      "deleteFailed": "Löschen fehlgeschlagen",
-      "noCriticalMovesYet": "Noch keine kritischen Züge.",
-      "select": "Auswählen",
-      "uciMovePlaceholder": "UCI-Zug"
     }
   },
   "MusicPage": {
@@ -485,130 +248,48 @@
       }
     },
     "users": {
-      "title": "Admin: Nutzer",
-      "noUsersYet": "Noch keine Nutzer.",
-      "invalidEmail": "Ungültige E-Mail",
-      "confirmApprove": "{email} freigeben?",
-      "confirmDelete": "Nutzer {email} löschen?",
-      "actions": {
-        "reload": "Neu laden",
-        "approve": "Freigeben",
-        "edit": "Bearbeiten",
-        "save": "Speichern",
-        "cancel": "Abbrechen",
-        "delete": "Löschen"
+      "inviteLabel": "Jemanden einladen",
+      "invite": "Einladen",
+      "role": "Rolle",
+      "search": "Name oder E-Mail suchen",
+      "filter": "Nach Rolle filtern",
+      "all": "Alle Rollen",
+      "roles": {
+        "pending": "Wartet",
+        "helper": "Helfer",
+        "friend": "Freund",
+        "admin": "Admin"
       },
-      "messages": {
-        "loaded": "Nutzer geladen",
-        "loadFailed": "Laden fehlgeschlagen: {error}",
-        "approved": "Freigegeben: {email}",
-        "approveFailed": "Freigabe fehlgeschlagen: {error}",
-        "deleted": "Gelöscht: {email}",
-        "deleteFailed": "Löschen fehlgeschlagen: {error}",
-        "updated": "Aktualisiert: {email}",
-        "updateFailed": "Update fehlgeschlagen: {error}"
-      }
+      "roleOf": "Rolle von {name}",
+      "changed": "{name} ist jetzt: {role}",
+      "invited": "{name} hat die Rolle ab dem ersten Login.",
+      "removed": "{name} wurde entfernt.",
+      "undo": "Rückgängig",
+      "failed": "Das hat nicht geklappt: {error}",
+      "loading": "Konten werden geladen …",
+      "none": "Keine passenden Konten.",
+      "lastLogin": "zuletzt am {date}",
+      "neverLoggedIn": "noch nie angemeldet",
+      "remove": "{name} entfernen",
+      "confirmDelete": "Konto {email} endgültig entfernen?"
     }
   },
-  "ChessSidebar": {
-    "sections": {
-      "options": "Optionen",
-      "analysis": "Analyse"
-    },
-    "controls": {
-      "depth": "Tiefe",
-      "lines": "Linien",
-      "threads": "Threads",
-      "memoryMb": "Speicher (MB)"
-    },
-    "state": {
-      "active": "aktiv",
-      "off": "aus"
-    },
-    "options": {
-      "engine": "Engine {status}",
-      "setupPosition": "Stellung aufbauen"
-    },
-    "actions": {
-      "resetBoard": "Brett zurücksetzen",
-      "previous": "Vorherige",
-      "next": "Nächste",
-      "menu": "Menü",
-      "openingExplorer": "Eröffnungs-Explorer",
-      "toggleEngine": "Engine umschalten",
-      "engineSettings": "Engine-Einstellungen",
-      "collapseLine": "Linie einklappen",
-      "expandLine": "Linie ausklappen"
-    },
-    "titles": {
-      "openingExplorerTablebase": "Eröffnungs-Explorer / Tablebase"
-    },
-    "source": {
-      "cloud": "Cloud",
-      "local": "Lokal",
-      "idle": "Inaktiv"
-    },
-    "noMovesYet": "Noch keine Züge",
-    "explorer": {
-      "title": "Explorer",
-      "loading": "lädt...",
-      "actions": {
-        "close": "Explorer schließen"
-      },
-      "errors": {
-        "enterLichessUsername": "Bitte gib einen Lichess-Nutzernamen ein."
-      },
-      "player": {
-        "usernamePlaceholder": "Lichess-Benutzername",
-        "white": "Weiß",
-        "black": "Schwarz"
-      },
-      "tableHeaders": {
-        "move": "Zug",
-        "games": "#Partien",
-        "wdw": "Weiß/Remis/Schwarz"
-      },
-      "noDataForPosition": "Keine Daten für diese Stellung.",
-      "tablebase": {
-        "suitable": "Tablebase ist geeignet für diese Stellung.",
-        "usuallyUpTo7": "Tablebase ist meist nur bis 7 Steine sinnvoll.",
-        "noMoves": "Keine Tablebase-Züge verfügbar."
-      }
-    }
-  },
-  "ChessFenPgnPanel": {
-    "fenLabel": "FEN",
-    "fenPlaceholder": "FEN einfügen...",
-    "pgnLabel": "PGN",
-    "pgnPlaceholder": "PGN einfügen..."
-  }
-  ,
   "Login": {
     "title": "Anmeldung",
-    "subtitle": "Einloggen, Fortschritt speichern",
-    "modes": {
-      "login": "Login",
-      "register": "Registrieren",
-      "admin": "Admin",
-      "global": "Global"
-    },
-    "nameLabel": "Name",
-    "namePlaceholder": "Dein Name",
-    "emailLabel": "E-Mail",
-    "emailPlaceholder": "dein.name@example.com",
-    "passwordLabel": "Passwort",
-    "passwordPlaceholder": "Dein Passwort",
-    "sideTag": "Friends only",
-    "sideTitle": "Erfahre mehr über mich!",
-    "sideDescription": "Log dich ein, damit dein Fortschritt gespeichert wird.",
-    "sidePointOne": "Fortschritt bleibt in deinem Account gespeichert",
-    "sidePointTwo": "Mehr insights für Freunde",
-    "sidePointThree": "Ich schalte euch frei nach Registrierung per E-Mail",
-    "tokenMissing": "Token fehlt in der Serverantwort.",
-    "submit": "Absenden",
-    "registerSuccess": "Registrierung eingegangen — bitte auf Freigabe warten (max 3 Tage)."
-  }
-  ,
+    "subtitle": "Ein Klick mit deinem Google-Konto.",
+    "sideTitle": "Was du davon hast",
+    "sidePointOne": "Dein Fortschritt bei den Puzzles bleibt gespeichert.",
+    "sidePointTwo": "Helfer der Schachfreizeit kommen an die Umfragen.",
+    "sidePointThree": "Freunde sehen private Seiten, sobald ich sie freischalte.",
+    "google": "Mit Google anmelden",
+    "busy": "Einen Moment …",
+    "privacy": "Gespeichert werden nur dein Name und deine E-Mail-Adresse.",
+    "waiting": "Hallo {name}, du bist angemeldet. Dein Puzzle-Fortschritt zählt ab jetzt. Für private Seiten muss ich dich noch freischalten.",
+    "popupBlocked": "Dein Browser hat das Google-Fenster blockiert. Erlaube Pop-ups für diese Seite und versuch es noch einmal.",
+    "failed": "Das hat nicht geklappt: {error}",
+    "passwordLabel": "Admin-Passwort",
+    "submit": "Anmelden"
+  },
   "CV": {
     "title": "CV",
     "education": "Ausbildung",
@@ -616,5 +297,78 @@
     "hardskills": "Hard Skills",
     "awards": "Auszeichnungen",
     "softskills": "Soft Skills"
+  },
+  "Module": {
+    "loading": "{name} wird geladen"
+  },
+  "Projects": {
+    "title": "Projekte",
+    "subtitle": "Zum Ausprobieren, Ansehen und Nachlesen.",
+    "try": "Ausprobieren",
+    "read": "Mehr erfahren",
+    "draft": "Entwurf, nur für dich sichtbar"
+  },
+  "ProjectStories": {
+    "open": "Projekt öffnen",
+    "sidequest": [
+      {
+        "title": "Die Idee",
+        "text": "Du beschreibst, worauf du Lust hast, zum Beispiel „Date bei Regen, nicht zu teuer“. Sidequest zeigt dir passende Orte auf einer Karte. Start ist München."
+      },
+      {
+        "title": "Wie es funktioniert",
+        "text": "Die Orte stammen aus kurzen Videos. Ein Sprachmodell erkennt, welcher Ort gezeigt wird. Vorgeschlagen wird er erst, wenn mehrere Quellen ihn unabhängig empfehlen. Die Suche verbindet Filter, Entfernung und Bedeutung."
+      },
+      {
+        "title": "Stand",
+        "text": "Suche, Karte und Verwaltung laufen. Als Nächstes kommt eine geschlossene Beta."
+      }
+    ],
+    "imdl": [
+      {
+        "title": "Die Aufgabe",
+        "text": "Im Team bauen wir an der TUM einen mobilen Roboter, der seine Umgebung kartiert, sich darin bewegt und Gegenstände greift."
+      },
+      {
+        "title": "Mein Anteil",
+        "text": "Projektleitung und Software mit ROS 2."
+      },
+      {
+        "title": "Stand",
+        "text": "Der Roboter fährt in der Simulation einzelne Ziele an. Die vollständige Mission mit Greifen gelingt noch nicht."
+      }
+    ]
+  },
+  "Chat": {
+    "button": "Frag mich",
+    "close": "Schließen",
+    "title": "Frag nach Alex",
+    "subtitle": "Antworten kommen von einer KI und nur aus dieser Seite.",
+    "input": "Deine Frage",
+    "send": "Senden",
+    "thinking": "Ich schaue nach …",
+    "limit": "Das waren viele Fragen. Versuch es in ein paar Minuten noch einmal.",
+    "unavailable": "Die KI ist gerade nicht erreichbar. Versuch es später noch einmal.",
+    "unavailableWithPages": "Die KI ist gerade nicht erreichbar, aber diese Seiten passen:",
+    "projectOnHome": "{title} auf der Startseite",
+    "examples": {
+      "one": "Was baut Alex gerade?",
+      "two": "Was studiert er und wo arbeitet er?",
+      "three": "Wie funktioniert ein LLM auf verschlüsselten Daten?",
+      "four": "Wo kann ich Schach analysieren?"
+    },
+    "local": {
+      "offer": "Lieber auf meinem Gerät rechnen",
+      "size": "Lädt einmalig rund 1 GB.",
+      "load": "Herunterladen",
+      "cancel": "Abbrechen",
+      "loading": "Modell lädt: {percent} %",
+      "active": "Läuft auf deinem Gerät.",
+      "stop": "Ausschalten",
+      "impossible": "Dein Browser unterstützt das leider nicht.",
+      "failed": "Der Download hat nicht geklappt."
+    },
+    "nothing": "Dazu steht auf dieser Seite nichts. Frag mich nach Projekten, Studium, Arbeit oder Schach.",
+    "writing": "Diese Seiten passen. Die Antwort schreibe ich noch, das kann eine halbe Minute dauern …"
   }
 }

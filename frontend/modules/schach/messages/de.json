@@ -1,0 +1,193 @@
+{
+  "ChessAnalysisPage": {
+    "title": "Schachanalyse",
+    "subtitle": "Stellungen aufbauen, Zuege testen und mit Engine auswerten",
+    "hint": "Du kannst per Drag-and-Drop spielen, Positionen per FEN/PGN laden und die Engine im rechten Panel aktivieren."
+  },
+  "ChessBoard": {
+    "promotion": {
+      "title": "Bauernumwandlung",
+      "subtitle": "Wähle die Figur für die Umwandlung",
+      "cancel": "Abbrechen",
+      "pieces": {
+        "q": "Dame",
+        "r": "Turm",
+        "b": "Läufer",
+        "n": "Springer"
+      }
+    }
+  },
+  "ChessFenPgnPanel": {
+    "fenLabel": "FEN",
+    "fenPlaceholder": "FEN einfügen...",
+    "pgnLabel": "PGN",
+    "pgnPlaceholder": "PGN einfügen..."
+  },
+  "ChessPuzzles": {
+    "title": "Schach Puzzles",
+    "subtitle": "Sammlung der interessantesten Puzzles, die ich bisher gefunden habe",
+    "streakLabel": "Streak",
+    "counterLabel": "Insgesamt gelöst",
+    "oneTodayLeft": "Du kannst heute noch 1 Puzzle lösen.",
+    "dailyLimitReached": "Tageslimit erreicht: heute ist bereits ein Puzzle gelöst.",
+    "trackingSignedIn": "Fortschritt wird in deinem Konto gespeichert.",
+    "trackingGuest": "Gastmodus: Fortschritt ist nur lokal.",
+    "register": "Registrieren",
+    "selectPuzzle": "Puzzle auswählen",
+    "closePuzzle": "Puzzle schließen",
+    "roadmapTitle": "Roadmap",
+    "loading": "Puzzles werden geladen...",
+    "noPuzzles": "Noch keine Puzzles verfügbar.",
+    "loadError": "Puzzles konnten nicht geladen werden.",
+    "saveError": "Speichern fehlgeschlagen.",
+    "solvedSaved": "Gelöst und gespeichert.",
+    "solvedGuest": "Lokal gelöst. Zum Speichern bitte anmelden.",
+    "infinityButton": "Infinity Puzzles (Lichess)",
+    "feedback": {
+      "correct": "Richtig!",
+      "wrong": "Falsch, Zug wurde zurückgenommen.",
+      "solved": "Puzzle gelöst!"
+    },
+    "player": {
+      "confirmPrompt": "Bist du wirklich sicher, dass du nach jeder Variante besser stehst?",
+      "instruction": {
+        "playMove": "Spiele einen Zug auf dem Brett.",
+        "selectGeneratedNode": "Wähle einen erzeugten Knoten aus.",
+        "solutionTreeCorrect": "Lösungsbaum (korrekt)"
+      },
+      "actions": {
+        "help": "Hilfe",
+        "hideHelp": "Hilfe ausblenden",
+        "solution": "Lösung anzeigen",
+        "confirm": "Bestätigen",
+        "verify": "Überprüfen",
+        "warning": "Warnung",
+        "cancel": "Abbrechen",
+        "reset": "Zurücksetzen",
+        "tryAgain": "Erneut versuchen",
+        "deleteNode": "Knoten löschen"
+      },
+      "help": {
+        "step1": "Wenn oben \"Spiele einen Zug auf dem Brett\" steht, mache genau einen Zug auf dem Brett.",
+        "step2": "Wenn oben \"Wähle einen erzeugten Knoten aus\" steht, ziehe nicht auf dem Brett, sondern klicke einen kritischen Knoten im Baum an.",
+        "step3": "Nach dem Klick auf einen kritischen Knoten spielst du von dieser Stellung weiter und wiederholst den Ablauf.",
+        "step4": "Du musst alle kritischen Varianten beachten und lösen, nicht nur eine Linie.",
+        "step5": "Drücke erst auf \"Bestätigen\", wenn keine kritischen Knoten mehr offen sind und alle Pfade bearbeitet wurden."
+      },
+      "feedback": {
+        "selectCriticalNodeFirst": "Wähle zuerst einen kritischen Zugknoten aus.",
+        "nodeSelected": "Knoten ausgewählt. Setze von dieser Stellung fort.",
+        "userNodeDeleted": "Benutzerknoten gelöscht.",
+        "confirmWrong": "Das stimmt nicht.",
+        "unsolvedCritical": "Es gibt noch ungelöste kritische Varianten. Löse alle kritischen Züge, bevor du bestätigst."
+      },
+      "source": {
+        "user": "Benutzer",
+        "critical": "Kritisch"
+      },
+      "userMoves": "Benutzerzüge: {count}"
+    },
+    "admin": {
+      "title": "Admin Puzzle Studio",
+      "setupMode": "Stellung aufbauen",
+      "recordMode": "Lösung aufnehmen",
+      "save": "Auf Drive speichern",
+      "delete": "Löschen",
+      "dashboard": "Puzzle Dashboard",
+      "saved": "Puzzle gespeichert.",
+      "loaded": "Puzzle geladen.",
+      "sideToMove": "Am Zug",
+      "failedToLoad": "Admin-Puzzles konnten nicht geladen werden",
+      "orderSaved": "Reihenfolge gespeichert",
+      "orderSaveFailed": "Reihenfolge konnte nicht gespeichert werden",
+      "titlePlaceholder": "Titel (EN)",
+      "descriptionPlaceholder": "Beschreibung (EN)",
+      "enabled": "aktiv",
+      "addCriticalMove": "+ kritischer Zug",
+      "addDeeper": "+ tiefer",
+      "saveFailed": "Speichern fehlgeschlagen",
+      "criticalMoveTree": "Baum kritischer Züge",
+      "criticalMoveTreeHint": "Top-down-Baum. Wähle einen Knoten und spiele einen Zug auf dem Brett, um ein Kind hinzuzufügen.",
+      "edit": "Bearbeiten",
+      "deleteFailed": "Löschen fehlgeschlagen",
+      "noCriticalMovesYet": "Noch keine kritischen Züge.",
+      "select": "Auswählen",
+      "uciMovePlaceholder": "UCI-Zug"
+    }
+  },
+  "ChessSidebar": {
+    "sections": {
+      "options": "Optionen",
+      "analysis": "Analyse"
+    },
+    "controls": {
+      "depth": "Tiefe",
+      "lines": "Linien",
+      "threads": "Threads",
+      "memoryMb": "Speicher (MB)"
+    },
+    "state": {
+      "active": "aktiv",
+      "off": "aus"
+    },
+    "options": {
+      "engine": "Engine {status}",
+      "setupPosition": "Stellung aufbauen"
+    },
+    "actions": {
+      "resetBoard": "Brett zurücksetzen",
+      "previous": "Vorherige",
+      "next": "Nächste",
+      "menu": "Menü",
+      "rotateBoard": "Brett drehen",
+      "openingExplorer": "Eröffnungs-Explorer",
+      "toggleEngine": "Engine umschalten",
+      "engineSettings": "Engine-Einstellungen",
+      "collapseLine": "Linie einklappen",
+      "expandLine": "Linie ausklappen"
+    },
+    "titles": {
+      "openingExplorerTablebase": "Eröffnungs-Explorer / Tablebase"
+    },
+    "source": {
+      "cloud": "Cloud",
+      "local": "Lokal",
+      "idle": "Inaktiv"
+    },
+    "noMovesYet": "Noch keine Züge",
+    "explorer": {
+      "title": "Explorer",
+      "loading": "lädt...",
+      "actions": {
+        "close": "Explorer schließen"
+      },
+      "errors": {
+        "enterLichessUsername": "Bitte gib einen Lichess-Nutzernamen ein."
+      },
+      "player": {
+        "usernamePlaceholder": "Lichess-Benutzername",
+        "white": "Weiß",
+        "black": "Schwarz"
+      },
+      "tableHeaders": {
+        "move": "Zug",
+        "games": "#Partien",
+        "wdw": "Weiß/Remis/Schwarz"
+      },
+      "noDataForPosition": "Keine Daten für diese Stellung.",
+      "tablebase": {
+        "suitable": "Tablebase ist geeignet für diese Stellung.",
+        "usuallyUpTo7": "Tablebase ist meist nur bis 7 Steine sinnvoll.",
+        "noMoves": "Keine Tablebase-Züge verfügbar."
+      }
+    }
+  },
+  "Chess": {
+    "controls": "Brettsteuerung",
+    "undo": "Zug zurück",
+    "reset": "Brett zurücksetzen",
+    "engine": "Stockfish Engine",
+    "playing": "Spielmodus",
+    "setupMode": "Aufbaumodus"
+  }
+}

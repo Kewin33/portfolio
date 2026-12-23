@@ -4,28 +4,34 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run build:modules && next build",
+    "build:modules": "node scripts/build-modules.mjs",
     "start": "next start",
     "lint": "eslint",
     "check:i18n-hardcoded": "node scripts/check-hardcoded-ui-texts.mjs",
-    "check:i18n-hardcoded:update": "node scripts/check-hardcoded-ui-texts.mjs --update-baseline"
+    "check:i18n-hardcoded:update": "node scripts/check-hardcoded-ui-texts.mjs --update-baseline",
+    "content": "node scripts/export-content.mjs"
   },
   "dependencies": {
-    "@emailjs/browser": "^3.3.0",
     "@hello-pangea/dnd": "^18.0.1",
+    "@mlc-ai/web-llm": "^0.2.82",
     "chess.js": "^1.4.0",
+    "firebase": "^13.5.1",
     "framer-motion": "^12.34.3",
+    "geist": "^1.10.0",
     "highlight.js": "^11.11.1",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.7",
     "lucide-react": "^0.575.0",
     "next": "^16.1.6",
     "next-intl": "^4.8.3",
+    "radix-ui": "^1.9.1",
     "react": "19.2.3",
     "react-chessboard": "^5.10.0",
     "react-dom": "19.2.3",
     "react-markdown": "^10.1.0",
     "rehype-highlight": "^7.0.2",
-    "remark-gfm": "^4.0.1",
-    "stockfish.js": "^10.0.2"
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -37,5 +43,8 @@
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.11"
   }
 }

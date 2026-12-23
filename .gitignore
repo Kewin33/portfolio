@@ -45,3 +45,13 @@ kjemumfrageauswertung.vercel.app/
 restored_backup/
 .vercel
 .env*.local
+
+# generated videos (may show people)
+backend/data/slideshows/
+
+# generated reading copy of docs/*.md
+docs/lesen.html
+
+# local database
+backend/data/*.db*
+.pytest_cache/

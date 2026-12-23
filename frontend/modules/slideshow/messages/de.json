@@ -1,0 +1,74 @@
+{
+  "chess": {
+    "slideshow": {
+      "title": "Slideshow-Maker",
+      "description": "Erstelle automatische Diashows von Google-Drive-Fotos mit KI-gestützter Theme-Klassifizierung.",
+      "fields": {
+        "videoTitle": "Video-Titel",
+        "videoTitlePlaceholder": "z. B. 'KJEM 2024 Highlights'",
+        "folderUrl": "Google Drive Ordner-URL",
+        "folderUrlHint": "Teile den Link eines öffentlichen Drive-Ordners",
+        "themes": "Themen",
+        "themesPlaceholder": "z. B. 'Schach', 'Musik', 'Natur', 'Freunde'",
+        "confidenceThreshold": "Konfidenz-Schwellwert",
+        "confidenceThresholdHint": "Bilder unter diesem Schwellwert erhalten zufällige Themes (Standard: 30%)",
+        "durationPerImage": "Dauer pro Bild (Sekunden)"
+      },
+      "validation": {
+        "titleRequired": "Bitte gib einen Video-Titel ein.",
+        "folderUrlRequired": "Bitte gib eine Drive-Ordner-URL ein.",
+        "themesRequired": "Bitte füge mindestens ein Theme hinzu."
+      },
+      "buttons": {
+        "add": "Hinzufügen",
+        "generate": "Slideshow generieren",
+        "generating": "Generiere...",
+        "advancedOptions": "Erweiterte Optionen"
+      },
+      "errors": {
+        "submitFailed": "Fehler beim Start der Generierung."
+      },
+      "loading": {
+        "title": "Slideshow wird generiert...",
+        "overallProgress": "Gesamtfortschritt",
+        "currentStep": "Aktueller Schritt",
+        "cancel": "Abbrechen",
+        "steps": {
+          "fetchingImages": "Bilder werden heruntergeladen",
+          "clustering": "Clustering wird durchgeführt",
+          "clusterClassification": "Cluster-Themes werden zugewiesen",
+          "pictureClassification": "Bild-Themes werden klassifiziert",
+          "finalClassification": "Finale Klassifizierung",
+          "generatingVideo": "Video wird generiert",
+          "downloadedCount": "Heruntergeladen {current} / {total} Bilder"
+        }
+      },
+      "output": {
+        "title": "Slideshow fertig!",
+        "description": "Deine Slideshow wurde erfolgreich generiert.",
+        "noVideo": "Kein Video verfügbar",
+        "metadata": {
+          "duration": "Dauer",
+          "images": "Bilder",
+          "themes": "Themes",
+          "themesUsed": "Verwendete Themes"
+        },
+        "buttons": {
+          "download": "Herunterladen",
+          "createNew": "Neues Video erstellen"
+        },
+        "errors": {
+          "downloadFailed": "Download fehlgeschlagen."
+        }
+      }
+    }
+  },
+  "ChessFreizeit": {
+    "items": {
+      "slideshowmaker": {
+        "title": "Slideshow Maker",
+        "subtitle": "Erstelle thematische Foto-Diashows aus einem öffentlichen Google-Drive-Ordner"
+      }
+    }
+  }
+}

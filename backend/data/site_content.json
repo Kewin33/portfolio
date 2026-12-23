@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "page",
+    "locale": "de",
+    "href": "/",
+    "title": "Über mich",
+    "body": "Hey, ich bin Alex. Ich bin Informatik-Student, aktuell in München. Ich brenne fürs Erschaffen und Bauen und dafür, Ideen und Interessen miteinander zu kombinieren. Ich mag es, kreativ zu denken und non-triviale Lösungen für meine Probleme zu finden :) \n Heutzutage arbeite ich hauptsächlich an Web-Apps oder neuen Machine-Learning-Technologien, primär mit PyTorch oder Next.js. Es ist interessant, wie viele Dinge es da draußen gibt! Informatik-Student, Entwickler, Schachspieler, Musiker"
+  },
+  {
+    "kind": "page",
+    "locale": "de",
+    "href": "/cv",
+    "title": "CV",
+    "body": "Lebenslauf: Ausbildung, Arbeit, Projekte und Auszeichnungen."
+  },
+  {
+    "kind": "project",
+    "locale": "de",
+    "href": "/projects/llm-mit-fhe",
+    "title": "LLM mit FHE",
+    "body": "Ein Sprachmodell antwortet, ohne dass der Server die Frage lesen kann. Eine Antwort bekommen, ohne die Frage zu verraten. Dein Gerät verschlüsselt jedes Zeichen. Der Schlüssel verlässt es nie. Der Server lässt das Sprachmodell direkt auf den verschlüsselten Zahlen laufen. Vollhomomorphe Verschlüsselung (FHE) macht das möglich: Das Ergebnis ist richtig, aber für ihn unlesbar. Nur dein Gerät kann die Antwort öffnen. Verschlüsselt sind nur Additionen und Multiplikationen günstig. Sprachmodelle brauchen aber Funktionen wie Softmax. Meine Arbeit dreht sich darum, Modelle so umzubauen, dass sie ohne diese Schritte auskommen und trotzdem gut antworten. Mein erster Versuch: CipherChat: Ein sehr kleines Modell mit rund 78.000 Parametern, vollständig verschlüsselt gerechnet auf zwei Prozessorkernen. 2,7 s pro erzeugtem Zeichen. 8 von 8 Testfragen mit derselben Antwort wie unverschlüsselt."
+  },
+  {
+    "kind": "project",
+    "locale": "de",
+    "href": "/projects/sidequest",
+    "title": "Sidequest",
+    "body": "Eine Karte für spontane Unternehmungen in München, gewonnen aus kurzen Videos und geprüft auf Qualität. Die Idee: Du beschreibst, worauf du Lust hast, zum Beispiel „Date bei Regen, nicht zu teuer“. Sidequest zeigt dir passende Orte auf einer Karte. Start ist München. Wie es funktioniert: Die Orte stammen aus kurzen Videos. Ein Sprachmodell erkennt, welcher Ort gezeigt wird. Vorgeschlagen wird er erst, wenn mehrere Quellen ihn unabhängig empfehlen. Die Suche verbindet Filter, Entfernung und Bedeutung. Stand: Suche, Karte und Verwaltung laufen. Als Nächstes kommt eine geschlossene Beta."
+  },
+  {
+    "kind": "project",
+    "locale": "de",
+    "href": "/projects/ultimate-tic-tac-toe",
+    "title": "Ultimate TicTacToe",
+    "body": "Spiel gegen einen Agenten, der mit Reinforcement Learning und Baumsuche gelernt hat."
+  },
+  {
+    "kind": "tool",
+    "locale": "de",
+    "href": "/chess/kjem/bingo-generator",
+    "title": "Bingo-Generator",
+    "body": "Kennenlern-Bingo als PDF."
+  },
+  {
+    "kind": "tool",
+    "locale": "de",
+    "href": "/chess/analysis",
+    "title": "Analysebrett",
+    "body": "Interaktives Brett, FEN/PGN und Stockfish-Analyse"
+  },
+  {
+    "kind": "tool",
+    "locale": "de",
+    "href": "/chess/puzzles",
+    "title": "Puzzles",
+    "body": "Interaktive Schachpuzzles-Sammlung"
+  },
+  {
+    "kind": "page",
+    "locale": "en",
+    "href": "/",
+    "title": "About Me",
+    "body": "Hey, I am Alex. I'm a Computer Science student currently based in Munich, Germany. I'm passionate about creating, building, and combining ideas and interests. I like to think creatively and find non-trivial solutions to my problems :) \n These days, I primarily like to work on web apps or new machine learning technologies, mainly using PyTorch or Next.js. It's interesting how many things there are out there! CS Student, Developer, Chess Player, Musician"
+  },
+  {
+    "kind": "page",
+    "locale": "en",
+    "href": "/cv",
+    "title": "CV",
+    "body": "Curriculum vitae: education, work, projects and awards."
+  },
+  {
+    "kind": "project",
+    "locale": "en",
+    "href": "/projects/llm-mit-fhe",
+    "title": "LLMs on encrypted data",
+    "body": "A language model answers while the server cannot read the question. Get an answer without giving away the question. Your device encrypts every character. The key never leaves it. The server runs the language model directly on the encrypted numbers. Fully homomorphic encryption (FHE) makes this possible: the result is correct, yet unreadable to the server. Only your device can open the answer. On encrypted data only additions and multiplications are cheap. Language models also need functions such as softmax. My work is about rebuilding models so that they do without those steps and still answer well. My first attempt: CipherChat: A very small model with about 78,000 parameters, computed fully encrypted on two processor cores. 2.7 s per generated character. 8 of 8 test questions answered the same as without encryption."
+  },
+  {
+    "kind": "project",
+    "locale": "en",
+    "href": "/projects/sidequest",
+    "title": "Sidequest",
+    "body": "A map of spontaneous things to do in Munich, mined from short videos and checked for quality. The idea: Describe what you are in the mood for, such as “a rainy day date, not too expensive”. Sidequest shows matching places on a map. It starts in Munich. How it works: The places come from short videos. A language model works out which place is shown. It is only suggested once several sources recommend it independently. The search combines filters, distance and meaning. Status: Search, map and admin tools are running. A closed beta comes next."
+  },
+  {
+    "kind": "project",
+    "locale": "en",
+    "href": "/projects/ultimate-tic-tac-toe",
+    "title": "Ultimate Tic-Tac-Toe",
+    "body": "Play against an agent trained with reinforcement learning and tree search."
+  },
+  {
+    "kind": "tool",
+    "locale": "en",
+    "href": "/chess/kjem/bingo-generator",
+    "title": "Bingo generator",
+    "body": "Get-to-know bingo cards as a PDF."
+  },
+  {
+    "kind": "tool",
+    "locale": "en",
+    "href": "/chess/analysis",
+    "title": "Analysis Board",
+    "body": "Interactive board, FEN/PGN tools, and Stockfish analysis"
+  },
+  {
+    "kind": "tool",
+    "locale": "en",
+    "href": "/chess/puzzles",
+    "title": "Puzzles",
+    "body": "Interactive chess puzzles collection"
+  }
+]

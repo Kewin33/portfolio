@@ -1,0 +1,21 @@
+# 9. Meilensteine
+
+Stand: 23.12.2026. „Gebaut“ heißt: fertig und lokal geprüft, aber noch nicht veröffentlicht.
+
+| Nr. | Meilenstein | Stand | Noch offen |
+|---|---|---|---|
+| M0 | Dein Feedback | erledigt | |
+| M1 | Kern und Design | gebaut | |
+| M2 | Datenbank | gebaut, Daten in Turso | vor dem Deployment noch einmal abgleichen |
+| M3 | Anmeldung und Rollen | gebaut, Firebase eingerichtet | erster echter Google-Login durch dich |
+| M4 | Erstes Modul | gebaut | |
+| M5 | Weitere Module | gebaut | Slideshow braucht einen eigenen Dienst |
+| M6 | Inhalte und Projekte | teilweise | Lebenslauf im Zeitstrahl, Bilder und Video für Sidequest und IMDL, Zustimmung des IMDL-Teams |
+| M7 | Suche und AI | gebaut | Morpheus ist langsam, Erlaubnis der TUM |
+
+## Danach
+
+- [Veröffentlichen](12-veroeffentlichen.md)
+- Slideshow als eigener Dienst, Training zur Stellungsbewertung
+- Musik, Studium, Hobbys und Sport mit Inhalt füllen
+- MCP-Server, kleine ML-Demos als Module

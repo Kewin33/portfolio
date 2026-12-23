@@ -37,17 +37,18 @@ export default function FilterBar({ availableTags, selected, onChange, onCreate,
 
       {showZoom && (
         <div className="flex items-center gap-2">
-          <span className="text-sm text-gray-600 dark:text-gray-300 min-w-16">{t('zoom') ?? 'Zoom'}</span>
+          <span className="text-sm text-slate-600 dark:text-slate-300 min-w-16">{t('zoom') ?? 'Zoom'}</span>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setZoomPercent(p => Math.max(0.0001, p / 2))}
-              className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded hover:bg-gray-300"
+              className="px-2 py-1 bg-slate-200 dark:bg-slate-700 rounded hover:bg-slate-300"
               aria-label={t('zoomOut')}
             >
               −
             </button>
             <input
               type="range"
+              aria-label={t("zoom")}
               min={0.0001}
               max={25}
               step={0.0001}
@@ -57,7 +58,7 @@ export default function FilterBar({ availableTags, selected, onChange, onCreate,
             />
             <button
               onClick={() => setZoomPercent(p => Math.min(25, p * 2))}
-              className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded hover:bg-gray-300"
+              className="px-2 py-1 bg-slate-200 dark:bg-slate-700 rounded hover:bg-slate-300"
               aria-label={t('zoomIn')}
             >
               +
@@ -69,7 +70,7 @@ export default function FilterBar({ availableTags, selected, onChange, onCreate,
               {t('zoomReset')}
             </button>
           </div>
-          <span className="text-sm text-gray-500 w-24 text-right">{formatZoom(zoomPercent)}</span>
+          <span className="text-sm text-slate-600 w-24 text-right dark:text-slate-300">{formatZoom(zoomPercent)}</span>
         </div>
       )}
     </div>

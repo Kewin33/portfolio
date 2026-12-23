@@ -71,7 +71,7 @@ export default function CollectionGrid({ items, columns = 2, variant = 'dense' }
                 {item.title}
               </h3>
               {item.description && (
-                <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed line-clamp-3">
+                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-3">
                   {item.description}
                 </p>
               )}

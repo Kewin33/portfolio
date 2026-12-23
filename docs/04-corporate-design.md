@@ -1,0 +1,68 @@
+# 4. Corporate Design
+
+**Der Stil der Seite bleibt.** Blau und Slate, im Dark Mode Petrol, weiche Verläufe und Bewegung beim Scrollen gehören dazu. Diese Regeln sorgen nur dafür, dass alles zusammenpasst.
+
+## Ausgangslage
+
+Gezählt im Frontend: Slate und Gray machen den größten Teil aus, danach folgt Blau. Violett kommt nur in einzelnen Werkzeugen vor, Petrol nur im Dark Mode. Slate und Gray sind fast gleich und werden gemischt verwendet.
+
+## Farben
+
+| Token | Hell | Dunkel | Verwendung |
+|---|---|---|---|
+| `--bg` | Slate 50 `#f8fafc` | Teal 950 `#042f2e` | Hintergrund |
+| `--card` | Weiß `#ffffff` | Slate 900 `#0f172a` | Flächen, Sidebar |
+| `--soft` | Slate 100 `#f1f5f9` | Slate 800 `#1e293b` | ruhige Bereiche |
+| `--fg` | Slate 900 `#0f172a` | Slate 100 `#f1f5f9` | Text |
+| `--muted` | Slate 600 `#475569` | `#a7b6c9` | Nebentext |
+| `--line` | Slate 300 `#cbd5e1` | Slate 700 `#334155` | Linien |
+| `--action` | Blue 600 `#2563eb` | Blue 600 `#2563eb` | Knöpfe |
+| `--accent` | Blue 700 `#1d4ed8` | Blue 300 `#93c5fd` | Links, aktive Einträge |
+| `--accent-bg` | Blue 100 `#dbeafe` | Blue 900 `#1e3a8a` | Hintergrund aktiver Einträge |
+| `--heading` | Blue 700 `#1d4ed8` | Teal 200 `#99f6e4` | große Überschriften |
+
+Rot, Grün und Bernstein bleiben für Fehler, Erfolg und Warnung. Gray wird zu Slate, Violett in den Werkzeugen zu Blau.
+
+## Stil, der bleibt
+
+- **Verläufe:** Startseite von Slate über Blau, im Dark Mode von Petrol nach Slate. Karten dürfen einen leichten Verlauf haben.
+- **Übergänge:** Projekte kommen beim Scrollen größer und klarer ins Bild. Karten heben sich beim Überfahren leicht an.
+- **Tippanimation** in der Begrüßung.
+- **Zeitstrahl** mit runden, farbigen Balken in den Farben der Tags.
+- **Linie** in der Sidebar als eigenes Erkennungszeichen.
+
+## Schrift
+
+**Geist** und **Geist Mono**, im Projekt gespeichert. Seitentitel `clamp(2rem, 4.5vw, 3.5rem)` in 800, Text mindestens 16 px, Nebentext mindestens 14 px.
+
+## Form und Bewegung
+
+- Radius: 11 px für Bedienelemente, 14 px für Flächen.
+- Klickflächen mindestens 44 px, Fokusring 3 px.
+- Bewegung 150 bis 250 ms. Bei `prefers-reduced-motion` entfällt sie.
+
+## Radix UI
+
+| Bedarf | Radix-Baustein |
+|---|---|
+| Sidebar, Projektdetails, Suche | Dialog |
+| Technologie-Namen | Tooltip |
+| Konto- und Sprachmenü | Dropdown Menu |
+| Lebenslauf-Bereiche | Tabs |
+| Rollen und Filter | Select |
+| Rückmeldungen | Toast |
+
+Die Bausteine liegen in `frontend/src/components/ui/`. Module nutzen dieselben, so sieht alles gleich aus.
+
+## Sprache
+
+Direkt, neugierig, konkret. Erst was das Projekt tut, dann die Technik. Keine Superlative ohne Beleg, keine Emojis als Icons.
+
+## Prüfliste (UI UX Pro Max)
+
+- Textkontrast mindestens 4,5:1, auch auf farbigen Tags
+- Klickflächen am Handy mindestens 44 px
+- jeder Knopf hat einen Namen für Screenreader
+- eine Hauptüberschrift pro Seite, kein seitliches Scrollen
+- sichtbarer Fokus, Ladezustand bei jedem Warten
+- `prefers-reduced-motion` schaltet Bewegung ab

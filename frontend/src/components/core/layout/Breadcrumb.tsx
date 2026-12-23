@@ -1,83 +1,38 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { Link } from '@/i18n/routing';
 import { ChevronRight } from 'lucide-react';
+import { Link, usePathname } from '@/i18n/routing';
+import { NAV, trailTo } from '@/lib/navigation';
 
 export default function Breadcrumb() {
-  const pathname = usePathname();
-  const locale = useLocale();
-  const tNav = useTranslations('Navigation');
+  const path = usePathname();
+  const locale = useLocale() as 'de' | 'en';
   const t = useTranslations('Breadcrumb');
 
-  // Remove locale from pathname
-  const pathWithoutLocale = pathname.replace(`/${locale}`, '') || '/';
-  const segments = pathWithoutLocale.split('/').filter(Boolean);
-
-  // Map of slug to display text
-  const slugMap: Record<string, string> = {
-    'chess': tNav('chess'),
-    'puzzles': t('puzzles'),
-    'cv': 'CV',
-    'timeline': tNav('timeline'),
-    'music': tNav('music'),
-    'studies': tNav('studies'),
-    'hobbies': tNav('hobbies'),
-    'sports': tNav('sports'),
-    'admin': t('admin'),
-    'profile': t('profile'),
-    'survey': t('survey'),
-  };
-
-  const getBreadcrumbs = () => {
-    const crumbs = [{ name: tNav('home'), path: '/', active: segments.length === 0 }];
-
-    let currentPath = '';
-    for (let i = 0; i < segments.length; i++) {
-      const segment = segments[i];
-      currentPath += `/${segment}`;
-      const isLast = i === segments.length - 1;
-      crumbs.push({
-        name: slugMap[segment] || segment.charAt(0).toUpperCase() + segment.slice(1),
-        path: currentPath,
-        active: isLast,
-      });
-    }
-
-    return crumbs;
-  };
-
-  const breadcrumbs = getBreadcrumbs();
-
-  if (breadcrumbs.length === 1 && breadcrumbs[0].active) {
-    return null; // Don't show breadcrumb on home page
+  const trail = trailTo(path).map((n) => ({ label: n.label[locale], href: n.href }));
+  if (trail.length === 0) {
+    const last = path.split('/').filter(Boolean).pop() ?? '';
+    trail.push({ label: last.charAt(0).toUpperCase() + last.slice(1), href: path });
   }
+  const crumbs = [{ label: NAV[0].label[locale], href: '/' }, ...trail];
 
   return (
-    <nav
-      className="flex items-center gap-1 text-xs text-slate-600 dark:text-slate-400"
-      aria-label={t('ariaLabel')}
-    >
-      {breadcrumbs.map((crumb, index) => (
-        <div key={crumb.path} className="flex items-center gap-1">
-          {index > 0 && (
-            <ChevronRight size={14} className="text-slate-400 dark:text-slate-600" />
-          )}
-          {crumb.active ? (
-            <span className="text-slate-900 dark:text-slate-100 font-medium">
-              {crumb.name}
-            </span>
-          ) : (
-            <Link
-              href={crumb.path}
-              className="hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
-            >
-              {crumb.name}
-            </Link>
-          )}
-        </div>
-      ))}
+    <nav aria-label={t('ariaLabel')} className="flex min-w-0 items-center text-sm text-slate-600 dark:text-slate-300">
+      {crumbs.map((crumb, i) => {
+        const last = i === crumbs.length - 1;
+        return (
+          // Phones show the last two levels only.
+          <span key={crumb.href} className={`min-w-0 items-center ${i < crumbs.length - 2 ? 'hidden sm:flex' : 'flex'}`}>
+            {i > 0 && <ChevronRight size={14} className="mx-1 shrink-0 text-slate-600 dark:text-slate-300" />}
+            {last ? (
+              <span aria-current="page" className="truncate font-medium text-slate-900 dark:text-slate-100">{crumb.label}</span>
+            ) : (
+              <Link href={crumb.href} className="truncate rounded transition-colors hover:text-blue-600 dark:hover:text-blue-400">{crumb.label}</Link>
+            )}
+          </span>
+        );
+      })}
     </nav>
   );
 }

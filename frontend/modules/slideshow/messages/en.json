@@ -1,0 +1,74 @@
+{
+  "chess": {
+    "slideshow": {
+      "title": "Slideshow Maker",
+      "description": "Create automatic slideshows from Google Drive photos with AI-powered theme classification.",
+      "fields": {
+        "videoTitle": "Video Title",
+        "videoTitlePlaceholder": "e.g., 'KJEM 2024 Highlights'",
+        "folderUrl": "Google Drive Folder URL",
+        "folderUrlHint": "Share the link of a public Drive folder",
+        "themes": "Themes",
+        "themesPlaceholder": "e.g., 'Chess', 'Music', 'Nature', 'Friends'",
+        "confidenceThreshold": "Confidence Threshold",
+        "confidenceThresholdHint": "Images below this threshold get random themes (default: 30%)",
+        "durationPerImage": "Duration per Image (seconds)"
+      },
+      "validation": {
+        "titleRequired": "Please enter a video title.",
+        "folderUrlRequired": "Please enter a Drive folder URL.",
+        "themesRequired": "Please add at least one theme."
+      },
+      "buttons": {
+        "add": "Add",
+        "generate": "Generate Slideshow",
+        "generating": "Generating...",
+        "advancedOptions": "Advanced Options"
+      },
+      "errors": {
+        "submitFailed": "Failed to start generation."
+      },
+      "loading": {
+        "title": "Generating slideshow...",
+        "overallProgress": "Overall Progress",
+        "currentStep": "Current Step",
+        "cancel": "Cancel",
+        "steps": {
+          "fetchingImages": "Fetching images",
+          "clustering": "Performing clustering",
+          "clusterClassification": "Assigning cluster themes",
+          "pictureClassification": "Classifying picture themes",
+          "finalClassification": "Final classification",
+          "generatingVideo": "Generating video",
+          "downloadedCount": "Downloaded {current} / {total} images"
+        }
+      },
+      "output": {
+        "title": "Slideshow Complete!",
+        "description": "Your slideshow has been successfully generated.",
+        "noVideo": "No video available",
+        "metadata": {
+          "duration": "Duration",
+          "images": "Images",
+          "themes": "Themes",
+          "themesUsed": "Themes Used"
+        },
+        "buttons": {
+          "download": "Download",
+          "createNew": "Create New"
+        },
+        "errors": {
+          "downloadFailed": "Download failed."
+        }
+      }
+    }
+  },
+  "ChessFreizeit": {
+    "items": {
+      "slideshowmaker": {
+        "title": "Slideshow Maker",
+        "subtitle": "Create themed photo slideshows from a public Google Drive folder"
+      }
+    }
+  }
+}

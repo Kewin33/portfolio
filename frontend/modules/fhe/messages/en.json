@@ -1,0 +1,30 @@
+{
+  "Fhe": {
+    "title": "LLMs on encrypted data",
+    "subtitle": "Get an answer without giving away the question.",
+    "label": "Your question",
+    "placeholder": "Write something nobody else should read",
+    "example": "I have had headaches for weeks, what could it be?",
+    "you": "What you see",
+    "server": "What the server sees",
+    "empty": "Nothing yet",
+    "note": "This page only shows the idea. It makes random characters in your browser and sends nothing. Real ciphertexts are far larger.",
+    "tokens": "{count, plural, =0 {no characters} one {# character} other {# characters}}",
+    "leak": "The server still learns the length: {tokens}.",
+    "howTitle": "How it works",
+    "how1Title": "Encrypt",
+    "how1": "Your device encrypts every character. The key never leaves it.",
+    "how2Title": "Compute blindly",
+    "how2": "The server runs the language model directly on the encrypted numbers. Fully homomorphic encryption (FHE) makes this possible: the result is correct, yet unreadable to the server.",
+    "how3Title": "Decrypt",
+    "how3": "Only your device can open the answer.",
+    "hardTitle": "Why nobody uses it yet",
+    "hard": "On encrypted data only additions and multiplications are cheap. Language models also need functions such as softmax. My work is about rebuilding models so that they do without those steps and still answer well.",
+    "resultTitle": "My first attempt: CipherChat",
+    "result": "A very small model with about 78,000 parameters, computed fully encrypted on two processor cores.",
+    "r1": "2.7 s", "r1t": "per generated character",
+    "r2": "8 of 8", "r2t": "test questions answered the same as without encryption",
+    "r3": "225 MB", "r3t": "of evaluation keys, once per session",
+    "code": "CipherChat on GitHub"
+  }
+}

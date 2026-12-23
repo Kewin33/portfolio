@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useUser } from "@/hooks/auth/useUser";
 import type { TimelineEvent } from "@/components/timeline/Timeline";
 
 type StoredTimelineEvent = TimelineEvent & { id?: string; deletedAt?: string | null };
@@ -7,10 +8,11 @@ export default function useTimelineData(defaultEvents: TimelineEvent[] = [], tag
   const [events, setEvents] = useState<StoredTimelineEvent[]>([]);
   const [availableTags, setAvailableTags] = useState<{ tag: string; count: number; color?: string | null }[]>([]);
   const [tagColors, setTagColors] = useState<Record<string, string | null>>({});
-  const [isAdmin, setIsAdmin] = useState<boolean>(false);
+  const { user } = useUser();
+  const isAdmin = user?.role === 'admin';
   const [isLoading, setIsLoading] = useState(true);
 
-  const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8000";
+  const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL ?? "";
 
   const _authHeaders = (extra?: Record<string, string>) => {
     const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
@@ -33,7 +35,7 @@ export default function useTimelineData(defaultEvents: TimelineEvent[] = [], tag
   const fetchEvents = useCallback(async () => {
     setIsLoading(true);
     try {
-      const url = new URL(`${apiBase}/api/storage/timeline/events`);
+      const url = new URL(`${apiBase}/api/storage/timeline/events`, window.location.origin);
       if (tags && tags.length) {
         url.searchParams.set('tags', tags.join(','));
       }
@@ -60,33 +62,8 @@ export default function useTimelineData(defaultEvents: TimelineEvent[] = [], tag
   }, [apiBase, defaultEvents, tags, isAdmin]);
 
   useEffect(() => {
-    const checkAdminServer = async () => {
-      try {
-        const token = localStorage.getItem('token');
-        if (!token) {
-          setIsAdmin(false);
-          return;
-        }
-        const res = await fetch(`${apiBase}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
-        if (!res.ok) { setIsAdmin(false); return; }
-        const data = await res.json();
-        setIsAdmin(data.role === 'admin');
-      } catch {
-        setIsAdmin(false);
-      }
-    };
-
     fetchEvents();
     fetchTagsList();
-    checkAdminServer();
-
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === 'token') {
-        checkAdminServer();
-      }
-    };
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
     // deps allow callers to trigger refetch
   }, [fetchEvents, fetchTagsList, apiBase, ...(deps || []), tags]);
 

@@ -1,0 +1,193 @@
+{
+  "ChessAnalysisPage": {
+    "title": "Chess Analysis",
+    "subtitle": "Build positions, test moves, and evaluate with the engine",
+    "hint": "You can play via drag-and-drop, load positions through FEN/PGN, and enable the engine in the right sidebar."
+  },
+  "ChessBoard": {
+    "promotion": {
+      "title": "Pawn promotion",
+      "subtitle": "Choose a piece for promotion",
+      "cancel": "Cancel",
+      "pieces": {
+        "q": "Queen",
+        "r": "Rook",
+        "b": "Bishop",
+        "n": "Knight"
+      }
+    }
+  },
+  "ChessFenPgnPanel": {
+    "fenLabel": "FEN",
+    "fenPlaceholder": "Paste FEN...",
+    "pgnLabel": "PGN",
+    "pgnPlaceholder": "Paste PGN..."
+  },
+  "ChessPuzzles": {
+    "title": "Chess Puzzles",
+    "subtitle": "Collection of The Most Interesting Puzzles I've Met",
+    "streakLabel": "Streak",
+    "counterLabel": "Total solved",
+    "oneTodayLeft": "You can solve one puzzle today.",
+    "dailyLimitReached": "Daily limit reached: one puzzle already solved today.",
+    "trackingSignedIn": "Progress is saved to your account.",
+    "trackingGuest": "Guest mode: progress is local only.",
+    "register": "Register",
+    "selectPuzzle": "Select a puzzle",
+    "closePuzzle": "Close puzzle",
+    "roadmapTitle": "Roadmap",
+    "loading": "Loading puzzles...",
+    "noPuzzles": "No puzzles available yet.",
+    "loadError": "Could not load puzzles.",
+    "saveError": "Saving failed.",
+    "solvedSaved": "Solved and saved.",
+    "solvedGuest": "Solved locally. Sign in to save progress.",
+    "infinityButton": "Infinity Puzzles (Lichess)",
+    "feedback": {
+      "correct": "Correct!",
+      "wrong": "Wrong move, reverted.",
+      "solved": "Puzzle solved!"
+    },
+    "player": {
+      "confirmPrompt": "Are you really sure that you are better after every line?",
+      "instruction": {
+        "playMove": "Play a move on the board.",
+        "selectGeneratedNode": "Select one generated node.",
+        "solutionTreeCorrect": "Solution tree (correct)"
+      },
+      "actions": {
+        "help": "help",
+        "hideHelp": "hide help",
+        "solution": "show solution",
+        "confirm": "confirm",
+        "verify": "verify",
+        "warning": "Warning",
+        "cancel": "cancel",
+        "reset": "reset",
+        "tryAgain": "try again",
+        "deleteNode": "Delete node"
+      },
+      "help": {
+        "step1": "When \"Play a move on the board\" is shown above, make exactly one move on the board.",
+        "step2": "When \"Select one generated node\" is shown above, do not move on the board and click one critical node in the tree.",
+        "step3": "After clicking a critical node, continue from that position and repeat the flow.",
+        "step4": "You must handle and solve all critical lines, not just one line.",
+        "step5": "Press \"confirm\" only when no critical nodes are left and all paths are completed."
+      },
+      "feedback": {
+        "selectCriticalNodeFirst": "Select one critical move node first.",
+        "nodeSelected": "Node selected. Continue from this position.",
+        "userNodeDeleted": "User node deleted.",
+        "confirmWrong": "That's not correct.",
+        "unsolvedCritical": "There are still unsolved critical lines. Solve all critical moves before confirming."
+      },
+      "source": {
+        "user": "User",
+        "critical": "Critical"
+      },
+      "userMoves": "User moves: {count}"
+    },
+    "admin": {
+      "title": "Admin Puzzle Studio",
+      "setupMode": "Setup position",
+      "recordMode": "Record solution",
+      "save": "Save to Drive",
+      "delete": "Delete",
+      "dashboard": "Puzzle dashboard",
+      "saved": "Puzzle saved.",
+      "loaded": "Puzzle loaded.",
+      "sideToMove": "Side to move",
+      "failedToLoad": "Failed to load admin puzzles",
+      "orderSaved": "Order saved",
+      "orderSaveFailed": "Order save failed",
+      "titlePlaceholder": "Title (EN)",
+      "descriptionPlaceholder": "Description (EN)",
+      "enabled": "enabled",
+      "addCriticalMove": "+ critical move",
+      "addDeeper": "+ deeper",
+      "saveFailed": "Save failed",
+      "criticalMoveTree": "Critical move tree",
+      "criticalMoveTreeHint": "Top-down tree. Select a node and play a move on the board to add a child.",
+      "edit": "edit",
+      "deleteFailed": "Delete failed",
+      "noCriticalMovesYet": "No critical moves yet.",
+      "select": "select",
+      "uciMovePlaceholder": "uci move"
+    }
+  },
+  "ChessSidebar": {
+    "sections": {
+      "options": "Options",
+      "analysis": "Analysis"
+    },
+    "controls": {
+      "depth": "Depth",
+      "lines": "Lines",
+      "threads": "Threads",
+      "memoryMb": "Memory (MB)"
+    },
+    "state": {
+      "active": "active",
+      "off": "off"
+    },
+    "options": {
+      "engine": "Engine {status}",
+      "setupPosition": "Setup position"
+    },
+    "actions": {
+      "resetBoard": "Reset Board",
+      "previous": "Previous",
+      "next": "Next",
+      "menu": "Menu",
+      "rotateBoard": "Rotate board",
+      "openingExplorer": "Opening explorer",
+      "toggleEngine": "Toggle engine",
+      "engineSettings": "Engine settings",
+      "collapseLine": "Collapse line",
+      "expandLine": "Expand line"
+    },
+    "titles": {
+      "openingExplorerTablebase": "Opening Explorer / Tablebase"
+    },
+    "source": {
+      "cloud": "Cloud",
+      "local": "Local",
+      "idle": "Idle"
+    },
+    "noMovesYet": "No moves yet",
+    "explorer": {
+      "title": "Explorer",
+      "loading": "loading...",
+      "actions": {
+        "close": "Close explorer"
+      },
+      "errors": {
+        "enterLichessUsername": "Please enter a Lichess username."
+      },
+      "player": {
+        "usernamePlaceholder": "Lichess Username",
+        "white": "White",
+        "black": "Black"
+      },
+      "tableHeaders": {
+        "move": "Move",
+        "games": "#Games",
+        "wdw": "White/Draw/Black"
+      },
+      "noDataForPosition": "No data for this position.",
+      "tablebase": {
+        "suitable": "Tablebase is suitable for this position.",
+        "usuallyUpTo7": "Tablebase is usually useful up to 7 pieces.",
+        "noMoves": "No tablebase moves available."
+      }
+    }
+  },
+  "Chess": {
+    "controls": "Board Controls",
+    "undo": "Undo Move",
+    "reset": "Reset Board",
+    "engine": "Stockfish Engine",
+    "playing": "Play Mode",
+    "setupMode": "Setup Mode"
+  }
+}

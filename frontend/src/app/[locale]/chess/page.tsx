@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import Timeline from '@/components/timeline/Timeline';
 import type { TimelineEvent } from '@/components/timeline/Timeline';
 import { useEffect, useState } from 'react';
-import ChessBoardComponent from '@/components/chess/ChessBoard';
 import CollectionGrid, { CollectionItem } from '@/components/content/CollectionGrid';
 import { Puzzle, Tent, Wrench } from 'lucide-react';
 
@@ -37,7 +36,7 @@ export default function ChessPage() {
       <div className="mt-16">
         <h3 className="text-xl font-bold mb-6">{t('studyTitle')}</h3>
         <div className="w-full aspect-video md:aspect-[21/9] bg-slate-100 dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-300 dark:border-slate-700 relative flex items-center justify-center">
-          <span className="text-slate-500 dark:text-slate-300 font-mono">{t('studyPlaceholder')}</span>
+          <span className="text-slate-600 dark:text-slate-300 font-mono">{t('studyPlaceholder')}</span>
         </div>
       </div>
       */}
@@ -51,7 +50,7 @@ function EmbeddedTimeline() {
   const [events, setEvents] = useState<TimelineEvent[]>([]);
   const [tagColors, setTagColors] = useState<Record<string, string | null>>({});
   const [loading, setLoading] = useState(true);
-  const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8000";
+  const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL ?? "";
 
   useEffect(() => {
     let mounted = true;
@@ -74,8 +73,8 @@ function EmbeddedTimeline() {
     return () => { mounted = false; };
   }, [apiBase]);
 
-  if (loading) return <div className="text-sm text-slate-500">{t('timelineLoading')}</div>;
-  if (!events.length) return <div className="text-sm text-slate-500">{t('timelineEmpty')}</div>;
+  if (loading) return <div className="text-sm text-slate-600 dark:text-slate-300">{t('timelineLoading')}</div>;
+  if (!events.length) return <div className="text-sm text-slate-600 dark:text-slate-300">{t('timelineEmpty')}</div>;
 
   return <Timeline events={events} tagColors={tagColors} />;
 }

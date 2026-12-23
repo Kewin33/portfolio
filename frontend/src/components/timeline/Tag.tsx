@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { textOn } from "./timelineLayout";
 
 export default function Tag({
   name,
@@ -12,7 +13,7 @@ export default function Tag({
   className?: string;
 }) {
   const bg = color || "#9CA3AF"; // default gray-400
-  const textColor = getContrastColor(bg);
+  const textColor = textOn(bg);
 
   return (
     <span
@@ -22,17 +23,4 @@ export default function Tag({
       {name}
     </span>
   );
-}
-
-function getContrastColor(hex: string) {
-  try {
-    const c = hex.replace("#", "");
-    const r = parseInt(c.substring(0, 2), 16);
-    const g = parseInt(c.substring(2, 4), 16);
-    const b = parseInt(c.substring(4, 6), 16);
-    const yiq = (r * 299 + g * 587 + b * 114) / 1000;
-    return yiq >= 128 ? "#000" : "#fff";
-  } catch (e) {
-    return "#000";
-  }
 }

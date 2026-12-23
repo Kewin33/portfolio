@@ -23,7 +23,7 @@ export default function TagSelect({
 }) {
   const t = useTranslations('Timeline');
   const [open, setOpen] = useState(false);
-  const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8000";
+  const apiBase = process.env.NEXT_PUBLIC_BACKEND_URL ?? "";
 
   const _authHeaders = (extra?: Record<string, string>) => {
     const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
@@ -76,20 +76,20 @@ export default function TagSelect({
     <div ref={rootRef} className="relative inline-block text-left">
       <button
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-2 px-3 py-1 border rounded bg-white dark:bg-gray-900"
+        className="flex items-center gap-2 px-3 py-1 border rounded bg-white dark:bg-slate-900"
         aria-haspopup
       >
-        <span className="text-sm text-gray-700 dark:text-gray-200">{placeholder}</span>
+        <span className="text-sm text-slate-700 dark:text-slate-200">{placeholder}</span>
         <div className="flex gap-1">
           {selected.slice(0,3).map(s => (
             <Tag key={s} name={s} color={availableTags.find(a => a.tag === s)?.color || undefined} />
           ))}
-          {selected.length > 3 && <div className="text-xs text-gray-500">+{selected.length - 3}</div>}
+          {selected.length > 3 && <div className="text-xs text-slate-600 dark:text-slate-300">+{selected.length - 3}</div>}
         </div>
       </button>
 
       {open && (
-        <div className="absolute z-30 mt-2 w-56 bg-white dark:bg-gray-800 rounded shadow p-2">
+        <div className="absolute z-30 mt-2 w-56 bg-white dark:bg-slate-800 rounded shadow p-2">
           <div className="max-h-48 overflow-y-auto space-y-1">
             {availableTags.map(t => {
               const isSelected = selected.includes(t.tag);
@@ -97,13 +97,13 @@ export default function TagSelect({
                 <button
                   key={t.tag}
                   onClick={() => toggle(t.tag)}
-                  className={`w-full text-left flex items-center gap-2 p-2 rounded transition ${isSelected ? 'bg-gray-200 dark:bg-gray-700' : 'hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                  className={`w-full text-left flex items-center gap-2 p-2 rounded transition ${isSelected ? 'bg-slate-200 dark:bg-slate-700' : 'hover:bg-slate-100 dark:hover:bg-slate-700'}`}
                 >
                   <div className="flex-1 flex items-center gap-2">
                       <div style={{ width: 18, height: 18, background: t.color || '#9CA3AF' }} className="rounded-sm" />
-                    <div className="text-sm text-gray-900 dark:text-gray-100">{t.tag}</div>
+                    <div className="text-sm text-slate-900 dark:text-slate-100">{t.tag}</div>
                   </div>
-                  <div className="text-xs text-gray-500 mr-2">{t.count}</div>
+                  <div className="text-xs text-slate-600 mr-2 dark:text-slate-300">{t.count}</div>
                   {isSelected && (
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <circle cx="12" cy="12" r="11" fill="#059669" />
@@ -116,7 +116,7 @@ export default function TagSelect({
           </div>
           {allowCreate && (
             <div className="mt-2 border-t pt-2">
-              <button className="w-full text-left text-sm text-blue-600" onClick={() => createTag()}>{t('newTagButton')}</button>
+              <button className="min-h-11 w-full text-left text-sm text-blue-600" onClick={() => createTag()}>{t('newTagButton')}</button>
             </div>
           )}
         </div>

@@ -9,6 +9,7 @@ import HomeHeroSection from "@/components/home/HomeHeroSection";
 import HomeProjectsLoading from "@/components/home/HomeProjectsLoading";
 import HomeProjectsSection from "@/components/home/HomeProjectsSection";
 import HomeOtherProjectsSection from "@/components/home/HomeOtherProjectsSection";
+import { useUser } from "@/hooks/auth/useUser";
 import type { HomeProject } from "@/components/home/homeTypes";
 
 export default function HomeLanding() {
@@ -20,9 +21,8 @@ export default function HomeLanding() {
   const [isDeleting, setIsDeleting] = useState(false);
   const locale = useLocale();
 
-  const [adminRole, setAdminRole] = useState<string | null>(null);
+  const { user } = useUser();
   const [projects, setProjects] = useState<HomeProject[]>([]);
-  const [mounted, setMounted] = useState(false);
   const [loadingProjects, setLoadingProjects] = useState(true);
   const [showRenderCooldown, setShowRenderCooldown] = useState(false);
 
@@ -56,29 +56,6 @@ export default function HomeLanding() {
   }, [typedText, isDeleting, roleIndex, roleItems]);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const checkRole = async () => {
-        const token = localStorage.getItem('token');
-        if (!token) return;
-        try {
-          const API_BASE = (process.env.NEXT_PUBLIC_API_BASE as string) || (process.env.NEXT_PUBLIC_BACKEND_URL as string) || '';
-          const res = await fetch(`${API_BASE}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` } });
-          if (res.ok) {
-            const data = await res.json();
-            setAdminRole(data.role);
-          } else {
-            localStorage.removeItem('token');
-          }
-        } catch {
-          // ignore
-        }
-      };
-      checkRole();
-      setMounted(true);
-    }
-  }, []);
-
-  useEffect(() => {
     // load projects from backend (Drive)
     const API_BASE = (process.env.NEXT_PUBLIC_API_BASE as string) || (process.env.NEXT_PUBLIC_BACKEND_URL as string) || '';
     let cooldownTimer: number | undefined;
@@ -105,37 +82,10 @@ export default function HomeLanding() {
   }, []);
 
   useEffect(() => {
-    // Resolve Drive folder links into the first file and proxy Drive file URLs via backend
+    // Drive images are served by the backend.
     const API_BASE = (process.env.NEXT_PUBLIC_API_BASE as string) || (process.env.NEXT_PUBLIC_BACKEND_URL as string) || '';
-    async function resolveFolders() {
-      let changed = false;
-      const updated = await Promise.all(projects.map(async (p) => {
-        const img = p.image || '';
-        if (typeof img === 'string' && img.includes('/folders/')) {
-          const m = img.match(/folders\/([a-zA-Z0-9_-]+)/);
-          const fid = m ? m[1] : null;
-          if (fid) {
-            try {
-              const res = await fetch(`${API_BASE}/api/storage/drive/folder-files?folderId=${encodeURIComponent(fid)}`);
-              const json = await res.json();
-              if (json.files && json.files.length) {
-                const firstImage = json.files.find((file: { mimeType?: string }) => file.mimeType?.startsWith('image/')) || json.files[0];
-                const nextImage = `${API_BASE}/api/projects/image/${firstImage.id}`;
-                if (nextImage !== img) changed = true;
-                return { ...p, image: nextImage };
-              }
-            } catch (_) {
-              return p;
-            }
-          }
-        }
-        const nextImage = toProjectImageSrc(img, API_BASE);
-        if (nextImage !== img) changed = true;
-        return { ...p, image: nextImage };
-      }));
-      if (changed) setProjects(updated);
-    }
-    if (projects.length) resolveFolders();
+    const next = projects.map((p) => ({ ...p, image: toProjectImageSrc(p.image, API_BASE) }));
+    if (next.some((p, n) => p.image !== (projects[n].image ?? ''))) setProjects(next);
   }, [projects]);
 
   // sync removed: projects are managed exclusively on Drive
@@ -143,7 +93,7 @@ export default function HomeLanding() {
   return (
     <div className="w-full snap-y snap-mandatory relative">
       <div className="relative z-20">
-        <HomeHeroSection typedText={typedText} locale={locale} mounted={mounted} adminRole={adminRole} />
+        <HomeHeroSection typedText={typedText} locale={locale} isAdmin={user?.role === "admin"} />
         <AboutMeSection />
         {loadingProjects ? (
           <HomeProjectsLoading showRenderCooldown={showRenderCooldown} />

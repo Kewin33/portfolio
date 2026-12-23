@@ -1,0 +1,30 @@
+{
+  "Fhe": {
+    "title": "LLM mit FHE",
+    "subtitle": "Eine Antwort bekommen, ohne die Frage zu verraten.",
+    "label": "Deine Frage",
+    "placeholder": "Schreib etwas, das niemand mitlesen soll",
+    "example": "Ich habe seit Wochen Kopfschmerzen, was kann das sein?",
+    "you": "Was du siehst",
+    "server": "Was der Server sieht",
+    "empty": "Noch nichts",
+    "note": "Diese Seite zeigt nur die Idee. Sie erzeugt Zufallszeichen in deinem Browser und schickt nichts ab. Echte Schlüsseltexte sind viel größer.",
+    "tokens": "{count, plural, =0 {kein Zeichen} one {# Zeichen} other {# Zeichen}}",
+    "leak": "Die Länge verrät der Server trotzdem: {tokens}.",
+    "howTitle": "Wie das geht",
+    "how1Title": "Verschlüsseln",
+    "how1": "Dein Gerät verschlüsselt jedes Zeichen. Der Schlüssel verlässt es nie.",
+    "how2Title": "Blind rechnen",
+    "how2": "Der Server lässt das Sprachmodell direkt auf den verschlüsselten Zahlen laufen. Vollhomomorphe Verschlüsselung (FHE) macht das möglich: Das Ergebnis ist richtig, aber für ihn unlesbar.",
+    "how3Title": "Entschlüsseln",
+    "how3": "Nur dein Gerät kann die Antwort öffnen.",
+    "hardTitle": "Warum das noch niemand benutzt",
+    "hard": "Verschlüsselt sind nur Additionen und Multiplikationen günstig. Sprachmodelle brauchen aber Funktionen wie Softmax. Meine Arbeit dreht sich darum, Modelle so umzubauen, dass sie ohne diese Schritte auskommen und trotzdem gut antworten.",
+    "resultTitle": "Mein erster Versuch: CipherChat",
+    "result": "Ein sehr kleines Modell mit rund 78.000 Parametern, vollständig verschlüsselt gerechnet auf zwei Prozessorkernen.",
+    "r1": "2,7 s", "r1t": "pro erzeugtem Zeichen",
+    "r2": "8 von 8", "r2t": "Testfragen mit derselben Antwort wie unverschlüsselt",
+    "r3": "225 MB", "r3t": "Rechenschlüssel, einmal pro Sitzung",
+    "code": "CipherChat auf GitHub"
+  }
+}

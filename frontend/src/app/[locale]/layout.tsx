@@ -2,9 +2,11 @@ import {NextIntlClientProvider} from 'next-intl';
 import {getMessages} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import {notFound} from 'next/navigation';
+import { GeistMono } from 'geist/font/mono';
+import { GeistSans } from 'geist/font/sans';
 import './globals.css';
-import Sidebar from '@/components/core/navigation/Sidebar';
 import Footer from '@/components/core/navigation/Footer';
+import ChatWidget from '@/components/chat/ChatWidget';
 import TopBar from '@/components/core/navigation/TopBar';
 
 export default async function LocaleLayout({
@@ -28,21 +30,23 @@ export default async function LocaleLayout({
   const siteDescription = 'Portfolio of Alexander Chen';
  
   return (
-    <html lang={typedLocale}>
+    <html lang={typedLocale} className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Before the first paint, so dark mode never flashes white. */}
+        <script dangerouslySetInnerHTML={{__html: "try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}"}} />
         <title>{siteTitle}</title>
         <meta name="description" content={siteDescription} />
         <link rel="icon" href="/favicon.png" />
       </head>
-      <body className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 flex min-h-screen">
+      <body className="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 flex min-h-screen">
         <NextIntlClientProvider messages={messages} locale={locale}>
-          <Sidebar />
           <main className="flex-1 w-full relative min-h-screen flex flex-col overflow-y-auto">
             <TopBar />
             <div className="flex-1">{children}</div>
             <Footer />
           </main>
+          <ChatWidget />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -3,7 +3,7 @@
 import PageLayout from '@/components/core/layout/PageLayout';
 import CollectionGrid from '@/components/content/CollectionGrid';
 import { useTranslations } from 'next-intl';
-import { Puzzle } from 'lucide-react';
+import { Grid2x2, Puzzle, SlidersHorizontal } from 'lucide-react';
 
 
 export default function ChessKjemPage() {
@@ -16,6 +16,20 @@ export default function ChessKjemPage() {
       description: t('items.surveyDesc'),
       badgeIcon: <Puzzle></Puzzle>,
       href: '/chess/kjem/umfrage'
+    },
+    {
+      id: 'bingo-generator',
+      title: t('items.bingoTitle'),
+      description: t('items.bingoDesc'),
+      badgeIcon: <Grid2x2></Grid2x2>,
+      href: '/chess/kjem/bingo-generator'
+    },
+    {
+      id: 'slideshow-maker',
+      title: t('items.slideshowTitle'),
+      description: t('items.slideshowDesc'),
+      badgeIcon: <SlidersHorizontal></SlidersHorizontal>,
+      href: '/chess/kjem/slideshowmaker'
     }
   ];
 

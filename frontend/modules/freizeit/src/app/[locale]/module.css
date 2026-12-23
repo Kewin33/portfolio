@@ -1,0 +1,3 @@
+@import '../../../../../src/app/[locale]/globals.css';
+@source '../../../../../src/components';
+@source '../../../src';

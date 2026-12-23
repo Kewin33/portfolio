@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 
 export default function AdminImageModal({ src, title, onClose }: { src: string; title: string; onClose: () => void }) {
   const t = useTranslations('Admin');
@@ -11,7 +12,7 @@ export default function AdminImageModal({ src, title, onClose }: { src: string; 
           <h3 className="truncate text-sm font-semibold text-slate-900 dark:text-white">{title}</h3>
           <button type="button" onClick={onClose} className="rounded bg-slate-200 px-3 py-1 text-sm dark:bg-slate-700 dark:text-white">{t('actions.close')}</button>
         </div>
-        <img src={src} alt={title} className="max-h-[75vh] w-auto max-w-full rounded object-contain" />
+        <Image src={src} alt={title} className="max-h-[75vh] w-auto max-w-full rounded object-contain" />
       </div>
     </div>
   );

@@ -31,11 +31,6 @@ export default function CVPage() {
   const filtered = (events || []).filter(ev => (ev.tags || []).includes(activeTag) && !ev.deletedAt);
   const timelineEvents = filtered.length > 0 ? filtered : (events || []).filter(ev => !ev.deletedAt);
 
-  const formatZoom = (p: number) => {
-    if (p >= 1) return `${Math.round(p)}%`;
-    return `${Number(p).toPrecision(6).replace(/\.0+$/,'')}%`;
-  };
-
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="w-full px-4 md:px-8 lg:px-12 py-8">
       <SectionHeader title={t('title') || 'CV'} compact />
@@ -45,7 +40,8 @@ export default function CVPage() {
           <button
             key={k}
             onClick={() => setActive(k)}
-            className={`px-4 py-2 rounded ${active === k ? 'bg-blue-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200'}`}
+            aria-pressed={active === k}
+            className={`px-4 py-2 rounded transition-colors ${active === k ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'}`}
           >
             {t(k) || k}
           </button>
@@ -54,14 +50,15 @@ export default function CVPage() {
 
       {/* CV: no filter or zoom controls here; tabs drive the filtered view */}
 
-      <div className="w-full lg:pr-[26rem] overflow-x-auto hide-scrollbar pb-2">
+      <div className="w-full pb-2">
         {isLoading ? (
-          <div className="text-gray-500 dark:text-gray-400">{tt('loading') ?? 'Loading timeline...'}</div>
+          <div className="text-slate-600 dark:text-slate-400">{tt('loading') ?? 'Loading timeline...'}</div>
         ) : (
           <Timeline
               events={timelineEvents}
               tagColors={tagColors}
               zoom={0.001 / 100} // match Timeline page's percent->fraction convention
+              fitWidth
             />
         )}
       </div>

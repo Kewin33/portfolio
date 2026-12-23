@@ -41,3 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# built modules
+/public/modules/
+/modules/*/.next/
+/modules/*/out/
+/modules/*/next-env.d.ts

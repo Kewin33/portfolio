@@ -2,10 +2,11 @@ import os
 import logging
 from pathlib import Path
 
-from fastapi import FastAPI, Depends, HTTPException, status
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from services.auth_service import require_helper
 from routers import storage, auth
-from routers import users, projects, chess, survey, chess_puzzles
+from routers import ai, users, projects, chess, survey, chess_puzzles
 
 
 def _load_env_file(file_path: Path) -> None:
@@ -52,6 +53,13 @@ app.include_router(projects.router, prefix="/api/projects", tags=["Projects"])
 app.include_router(chess.router, prefix="/api/chess", tags=["Chess"])
 app.include_router(chess_puzzles.router, prefix="/api/chess", tags=["Chess Puzzles"])
 app.include_router(survey.router, prefix="/api/survey", tags=["Survey"])
+app.include_router(ai.router, prefix="/api", tags=["AI"])
+
+# Needs PyTorch (requirements-slideshow.txt), far too heavy for the free server.
+if os.getenv("ENABLE_SLIDESHOW") == "1":
+    from routers import slideshow
+
+    app.include_router(slideshow.router, prefix="/api", tags=["Slideshow"], dependencies=[Depends(require_helper)])
 
 @app.get("/")
 def root():

@@ -51,7 +51,7 @@ export default function TechIconSelect({
 
   return (
     <div className="space-y-2">
-      <label className="text-xs text-slate-500 dark:text-slate-400">{t('label')}</label>
+      <label className="text-xs text-slate-600 dark:text-slate-400">{t('label')}</label>
       <div className="flex gap-2">
         <div className="relative flex-1">
           <button
@@ -81,7 +81,7 @@ export default function TechIconSelect({
 
               <div className="max-h-[280px] overflow-auto">
                 {filteredAvailable.length === 0 && (
-                  <div className="p-2 text-sm text-slate-500">{t('noResults')}</div>
+                  <div className="p-2 text-sm text-slate-600 dark:text-slate-300">{t('noResults')}</div>
                 )}
                 {filteredAvailable.map((icon) => (
                   <button

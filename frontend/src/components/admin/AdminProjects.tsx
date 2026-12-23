@@ -115,8 +115,8 @@ export default function AdminProjects() {
       {/* Admin token is read from localStorage silently; UI removed per requirements */}
 
       <div className="flex gap-2 mb-4">
-        <button onClick={load} disabled={loading} className="px-3 py-1 bg-blue-700 text-white rounded text-sm disabled:opacity-50">{t('actions.reload')}</button>
-        <button onClick={() => setEditing({ id: '', title: '' })} className="px-3 py-1 bg-indigo-600 text-white rounded text-sm">{t('actions.newProject')}</button>
+        <button onClick={load} disabled={loading} className="min-h-11 px-3 py-1 bg-blue-700 text-white rounded text-sm disabled:opacity-50">{t('actions.reload')}</button>
+        <button onClick={() => setEditing({ id: '', title: '' })} className="px-3 py-1 bg-blue-600 text-white rounded text-sm">{t('actions.newProject')}</button>
       </div>
 
       {message && <p className="mb-4 text-sm text-slate-600 dark:text-slate-400">{message}</p>}
@@ -156,7 +156,7 @@ export default function AdminProjects() {
         onDrop={(project) => handleDrop(project.id, 'other')}
       />
 
-      {projects.length === 0 && !loading && <p className="text-sm text-slate-400">{t('noProjectsYet')}</p>}
+      {projects.length === 0 && !loading && <p className="text-sm text-slate-600 dark:text-slate-300">{t('noProjectsYet')}</p>}
 
       {selectedImage && (
         <AdminImageModal src={selectedImage.src} title={selectedImage.title} onClose={() => setSelectedImage(null)} />
@@ -205,7 +205,7 @@ function ProjectSectionBlock({
             isDragging={draggedId === project.id}
           />
         ))}
-        {projects.length === 0 && <p className="text-sm text-slate-400">{t('noProjectsInSection')}</p>}
+        {projects.length === 0 && <p className="text-sm text-slate-600 dark:text-slate-300">{t('noProjectsInSection')}</p>}
       </div>
     </div>
   );

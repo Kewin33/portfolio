@@ -1,15 +1,13 @@
+import json
 from typing import Any, Optional
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 
-from services.auth_service import require_admin, verify_access_token
-from services.drive_service import DriveService
+from db.database import Database, get_db
+from services.auth_service import require_admin, require_helper
 
 router = APIRouter()
-
-SCHEMAS_FILE = "survey_schemas.json"
-ALLOWED_ROLES = {"friend", "global", "admin"}
 
 
 class SaveSchemaPayload(BaseModel):
@@ -18,82 +16,38 @@ class SaveSchemaPayload(BaseModel):
     oldFilename: Optional[str] = None
 
 
-def _require_portfolio_access(authorization: str | None = Header(None)) -> dict:
-    if not authorization:
-        raise HTTPException(status_code=401, detail="Missing Authorization header")
-    if not authorization.lower().startswith("bearer "):
-        raise HTTPException(status_code=401, detail="Invalid Authorization header")
-
-    token = authorization.split(" ", 1)[1]
-    try:
-        payload = verify_access_token(token)
-    except Exception:
-        raise HTTPException(status_code=401, detail="Invalid or expired token")
-
-    role = payload.get("role")
-    if role not in ALLOWED_ROLES and payload.get("sub") != "admin":
-        raise HTTPException(status_code=403, detail="Friend/global/admin role required")
-    return payload
-
-
-def _get_drive() -> DriveService:
-    return DriveService()
-
-
-def _load_schema_map(drive: DriveService) -> dict[str, Any]:
-    loaded = drive.read_json_file(SCHEMAS_FILE)
-    if isinstance(loaded, dict):
-        return loaded
-    return {}
-
-
 def _normalize_filename(filename: str) -> str:
     name = (filename or "").strip()
     if not name:
         raise HTTPException(status_code=400, detail="Missing filename")
     if "/" in name or "\\" in name:
         raise HTTPException(status_code=400, detail="Invalid filename")
-    if not name.endswith(".json"):
-        name = f"{name}.json"
-    return name
+    return name if name.endswith(".json") else f"{name}.json"
 
 
-@router.get("/schemas")
-async def list_schemas(
-    _auth=Depends(_require_portfolio_access),
-    drive: DriveService = Depends(_get_drive),
-):
-    data = _load_schema_map(drive)
-    files = sorted(data.keys(), key=lambda x: x.lower())
-    return {"files": files}
+@router.get("/schemas", dependencies=[Depends(require_helper)])
+def list_schemas(db: Database = Depends(get_db)):
+    return {"files": [r["filename"] for r in db.query("SELECT filename FROM survey_schemas ORDER BY lower(filename)")]}
 
 
-@router.get("/schema")
-async def load_schema(
-    filename: str = Query(...),
-    _auth=Depends(_require_portfolio_access),
-    drive: DriveService = Depends(_get_drive),
-):
-    safe_name = _normalize_filename(filename)
-    data = _load_schema_map(drive)
-    if safe_name not in data:
+@router.get("/schema", dependencies=[Depends(require_helper)])
+def load_schema(filename: str = Query(...), db: Database = Depends(get_db)):
+    rows = db.query("SELECT data FROM survey_schemas WHERE filename = ?", [_normalize_filename(filename)])
+    if not rows:
         raise HTTPException(status_code=404, detail="Schema not found")
-    return data[safe_name]
+    return json.loads(rows[0]["data"])
 
 
-@router.post("/schema")
-async def save_schema(
-    payload: SaveSchemaPayload,
-    _admin=Depends(require_admin),
-    drive: DriveService = Depends(_get_drive),
-):
-    safe_name = _normalize_filename(payload.filename)
-    old_name = _normalize_filename(payload.oldFilename) if payload.oldFilename else None
-
-    data = _load_schema_map(drive)
-    if old_name and old_name != safe_name:
-        data.pop(old_name, None)
-
-    data[safe_name] = payload.data
-    drive.write_json_file(SCHEMAS_FILE, data)
-    return {"success": True, "file": safe_name}
+@router.post("/schema", dependencies=[Depends(require_admin)])
+def save_schema(payload: SaveSchemaPayload, db: Database = Depends(get_db)):
+    name = _normalize_filename(payload.filename)
+    statements = []
+    if payload.oldFilename and (old := _normalize_filename(payload.oldFilename)) != name:
+        statements.append(("DELETE FROM survey_schemas WHERE filename = ?", [old]))
+    statements.append((
+        "INSERT INTO survey_schemas (filename, data) VALUES (?, ?) ON CONFLICT(filename) DO UPDATE SET "
+        "data = excluded.data, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')",
+        [name, json.dumps(payload.data, ensure_ascii=False)],
+    ))
+    db.run(*statements)
+    return {"success": True, "file": name}

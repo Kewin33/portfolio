@@ -1,0 +1,12 @@
+-r requirements.txt
+numpy
+scikit-learn
+Pillow
+aiohttp
+torch>=2.0.0
+transformers>=4.30.0
+moviepy>=1.0.3
+imageio-ffmpeg>=0.4.9
+librosa>=0.10.0
+pydub
+scipy

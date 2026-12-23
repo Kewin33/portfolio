@@ -91,7 +91,7 @@ export default function AdminProjectForm({
         </select>
         <TechIconSelect value={state.skills || []} onChange={(next) => set("skills", next)} />
         <div className="space-y-1">
-          <label className="text-xs text-slate-500 dark:text-slate-400">{t('projectImage')}</label>
+          <label className="text-xs text-slate-600 dark:text-slate-400">{t('projectImage')}</label>
           <div className="flex flex-wrap items-center gap-2">
             <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) handleFileSelect(f); }} />
             <button type="button" onClick={() => fileRef.current?.click()} className="rounded bg-slate-200 px-2 py-1 text-sm dark:bg-slate-700">{t('actions.choose')}</button>
@@ -105,7 +105,7 @@ export default function AdminProjectForm({
         {error && <div className="text-sm text-red-600">{error}</div>}
         <div className="flex gap-2">
           <button disabled={saving} onClick={handleSave} className="rounded bg-blue-600 px-3 py-1 text-white">{t('actions.save')}</button>
-          <button onClick={handleCancel} className="rounded bg-gray-200 px-3 py-1">{t('actions.cancel')}</button>
+          <button onClick={handleCancel} className="rounded bg-slate-200 px-3 py-1 dark:bg-slate-800">{t('actions.cancel')}</button>
         </div>
       </div>
     </div>

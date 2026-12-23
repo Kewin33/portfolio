@@ -1,13 +1,17 @@
-import React, { useState, useRef, useEffect } from "react";
-import { createPortal } from "react-dom";
-import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+"use client";
+
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useLocale, useTranslations } from "next-intl";
 import MarkdownContent from "../content/MarkdownContent";
+import TimelinePopup from "./TimelinePopup";
+import { eventRange, placeEvents, readableOn } from "./timelineLayout";
 
 export interface TimelineEvent {
+  id?: string;
   title: string;
   start: string; // ISO date
-  end: string;   // ISO date
+  end: string;   // ISO date, empty = still running
   description?: string;
   tags?: string[];
 }
@@ -15,292 +19,173 @@ export interface TimelineEvent {
 interface TimelineProps {
   events: TimelineEvent[];
   tagColors?: Record<string, string | null>;
+  /** Fraction, 1 = 100 %. */
   zoom?: number;
+  /** Stack events instead of scrolling sideways when the lanes do not fit. */
+  fitWidth?: boolean;
 }
 
-// Zoom is expressed as fraction (1 = 100%).
-// Requested ranges are percentages: min 0.0001% .. max 25%, default 0.001%
-// Convert percentages to fractions: 0.0001% == 0.000001, 0.001% == 0.00001
-const MIN_ZOOM = 0.000001; // 0.0001%
-const MAX_ZOOM = 0.25;     // 25%
-// Thresholds adapted for the very small default zoom scale
-const YEAR_LABEL_THRESHOLD = 0.1; // 10% -> show years when zoom is extremely small
-const COMPACT_THRESHOLD = 0.08;    // 8% -> compact rendering when zoom is very small
+const MIN_ZOOM = 0.000001;
+const MAX_ZOOM = 0.25;
+const YEAR_LABEL_THRESHOLD = 0.1;
+const COMPACT_THRESHOLD = 0.08;
 
-function getTimelineRange(events: TimelineEvent[]) {
-  const dates = events.flatMap(e => [new Date(e.start).getTime(), new Date(e.end).getTime()]);
-  const min = Math.min(...dates);
-  const max = Math.max(...dates);
-  return { min, max };
-}
+const PADDING = { top: 40, bottom: 80 };
+const AXIS_LEFT = 58;
+const LANES_LEFT = 88;
+const BAR_WIDTH = 44;
+const LABEL_LEFT = 52;
+const LABEL_WIDTH = 156;
+const MIN_LANE = LABEL_LEFT + LABEL_WIDTH + 4;
+const MAX_LANE = 420;
 
-export default function Timeline({ events, tagColors, zoom = 0.00001 }: TimelineProps) {
-  const t = useTranslations('Timeline');
+const FALLBACK_COLORS = ["#2563eb", "#16a34a", "#eab308", "#db2777", "#f97316", "#0ea5e9", "#a21caf", "#f43f5e"];
 
-  if (events.length === 0) {
-    return <div className="text-gray-400 text-center">{t('timelineEmpty')}</div>;
-  }
+export default function Timeline({ events, tagColors, zoom = 0.00001, fitWidth = false }: TimelineProps) {
+  const t = useTranslations("Timeline");
+  const locale = useLocale();
+  const reduceMotion = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const [now] = useState(() => Date.now());
+  const [width, setWidth] = useState(0);
+  const [labelHeights, setLabelHeights] = useState<number[]>([]);
+  const [active, setActive] = useState<{ index: number; anchor: HTMLElement } | null>(null);
 
-  const { min, max } = getTimelineRange(events);
-  const total = max - min || 1;
-  const sorted = [...events].sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
-  const normalized = sorted.map((event) => {
-    const start = new Date(event.start).getTime();
-    const end = new Date(event.end).getTime();
-    return {
-      event,
-      start,
-      end: Math.max(start, end)
-    };
-  });
-  const dayMs = 24 * 60 * 60 * 1000;
-  const totalDays = Math.max(1, Math.ceil(total / dayMs));
-  // clamp zoom to allowed range and use `z` for all calculations
-  const z = Math.min(Math.max(zoom ?? 0.001, MIN_ZOOM), MAX_ZOOM);
+  const z = Math.min(Math.max(zoom, MIN_ZOOM), MAX_ZOOM);
   const compact = z <= COMPACT_THRESHOLD;
 
-  const axisHeight = Math.max(760, totalDays * 12 * z);
-  const topPadding = 40;
-  const bottomPadding = 80;
-  const drawableHeight = axisHeight - topPadding - bottomPadding;
-  const barWidth = 44;
-  const descriptionOffset = 70;
-  const descriptionWidth = 180;
-  const laneEndTimes: number[] = [];
-  const eventLanes = normalized.map(({ start, end }) => {
-    let laneIndex = laneEndTimes.findIndex((laneEnd) => laneEnd < start);
-    if (laneIndex === -1) {
-      laneIndex = laneEndTimes.length;
-      laneEndTimes.push(end);
-    } else {
-      laneEndTimes[laneIndex] = end;
-    }
-    return laneIndex;
-  });
-  const laneCount = Math.max(...eventLanes, 0) + 1;
-  const preferredWidth = 980;
-  const fixedOffset = 120 + descriptionOffset + descriptionWidth;
-  const laneSpacing = laneCount > 1
-    // increase minimum spacing so event titles have more room and don't overlap
-    ? Math.max(260, Math.min(460, Math.floor((preferredWidth - fixedOffset) / (laneCount - 1))))
-    : 0;
+  const items = useMemo(
+    () =>
+      events
+        .map((event) => ({ event, ...eventRange(event.start, event.end, now) }))
+        .filter((item) => !Number.isNaN(item.from))
+        .sort((a, b) => a.from - b.from || b.to - a.to),
+    [events, now]
+  );
 
-  // Color palette for events (fallback)
-  const colors = [
-    "#2563eb", // blue
-    "#16a34a", // green
-    "#eab308", // yellow
-    "#db2777", // pink
-    "#f97316", // orange
-    "#0ea5e9", // sky
-    "#a21caf", // purple
-    "#f43f5e"  // red
-  ];
-
-  
-
-  const [hovered, setHovered] = useState<number | null>(null);
-  const elementRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const titleRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const [tooltipPos, setTooltipPos] = useState<{ left: number; top: number } | null>(null);
-  const TOOLTIP_VERTICAL_OFFSET = 20;
-
-  // Keep tooltip sticky to the title while hovered by updating position on scroll/resize
-  useEffect(() => {
-    if (hovered === null) return;
-    let raf = 0;
-    const updatePos = () => {
-      const titleEl = titleRefs.current[hovered] ?? elementRefs.current[hovered];
-      if (titleEl && typeof window !== 'undefined') {
-        const r = titleEl.getBoundingClientRect();
-        const tooltipW = 256;
-        const tooltipH = 120;
-        const padding = 8;
-        const preferRight = r.right + 12;
-        let left: number;
-        if (preferRight + tooltipW + padding <= window.innerWidth) {
-          left = preferRight;
-        } else {
-          left = Math.max(padding, r.left - tooltipW - 12);
-        }
-        let top = r.top + (r.height / 2) - (tooltipH / 2) + TOOLTIP_VERTICAL_OFFSET;
-        top = Math.max(padding, Math.min(top, window.innerHeight - tooltipH - padding));
-        setTooltipPos({ left, top });
-      }
-      raf = 0;
+  // Labels have a fixed width, so their height does not depend on the lane they end up in.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const measure = () => {
+      setWidth(root.parentElement?.clientWidth ?? root.clientWidth);
+      const next = [...root.querySelectorAll<HTMLElement>("[data-label]")].map((el) => el.offsetHeight);
+      setLabelHeights((prev) => (prev.length === next.length && prev.every((h, i) => h === next[i]) ? prev : next));
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(updatePos); };
-    updatePos();
-    window.addEventListener('scroll', onScroll, true);
-    window.addEventListener('resize', onScroll);
-    return () => {
-      if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll, true);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [hovered]);
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (root.parentElement) observer.observe(root.parentElement);
+    root.querySelectorAll("[data-label]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [items, compact]);
+
+  if (items.length === 0) {
+    return <div className="text-center text-slate-500 dark:text-slate-400">{t("timelineEmpty")}</div>;
+  }
+
+  const min = items[0].from;
+  const max = Math.max(...items.map((i) => i.to));
+  const days = Math.max(1, Math.ceil((max - min) / 86400000));
+  const baseHeight = Math.max(760, days * 12 * z);
+  const available = width - LANES_LEFT;
+
+  // A taller axis separates neighbours, so it often saves a lane.
+  const heights = fitWidth ? [baseHeight, baseHeight * 1.3, baseHeight * 1.7] : [baseHeight];
+  let layout = placeEvents(items, labelHeights, heights[0], PADDING);
+  let axisHeight = heights[0];
+  for (const height of heights.slice(1)) {
+    if (layout.lanes * MIN_LANE <= available) break;
+    layout = placeEvents(items, labelHeights, height, PADDING);
+    axisHeight = height;
+  }
+
+  const stacked = width > 0 && (width < 560 || (fitWidth && layout.lanes * MIN_LANE > available));
+  const laneWidth = Math.max(MIN_LANE, Math.min(MAX_LANE, available / layout.lanes));
+
+  const formatDate = (time: number) => new Date(time).toLocaleDateString(locale, { month: "short", year: "numeric" });
+  const formatRange = (item: (typeof items)[number]) => {
+    const from = formatDate(item.from);
+    if (item.open) return t("since", { date: from });
+    const to = formatDate(item.to);
+    return from === to ? from : `${from} – ${to}`;
+  };
+  const colorOf = (event: TimelineEvent, index: number) =>
+    event.tags?.map((tag) => tagColors?.[tag]).find(Boolean) ?? FALLBACK_COLORS[index % FALLBACK_COLORS.length];
+
+  const ticks: { time: number; label: string }[] = [];
+  const cursor = new Date(min);
+  const yearly = z <= YEAR_LABEL_THRESHOLD;
+  const next = yearly
+    ? new Date(cursor.getFullYear() + 1, 0, 1)
+    : new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
+  while (next.getTime() <= max) {
+    ticks.push({ time: next.getTime(), label: yearly ? `${next.getFullYear()}` : formatDate(next.getTime()) });
+    if (yearly) next.setFullYear(next.getFullYear() + 1);
+    else next.setMonth(next.getMonth() + 1);
+  }
 
   return (
     <div
-      className="relative py-8"
-      style={{
-        height: `${axisHeight}px`
-      }}
+      ref={rootRef}
+      className="relative"
+      style={stacked ? undefined : { height: layout.height, minWidth: LANES_LEFT + layout.lanes * laneWidth }}
     >
-      {/* Vertical timeline axis */}
-      <div className="absolute left-[3%] top-0 -translate-x-1/2 w-3 h-full bg-gray-300 dark:bg-gray-700 rounded" />
-      {/* Month labels along axis */}
-      {(() => {
-        const months: { time: number; label: string }[] = [];
-        // if zoom is very small (<= YEAR_LABEL_THRESHOLD) show year labels instead of months
-        if (z <= YEAR_LABEL_THRESHOLD) {
-          const startYear = new Date(min).getFullYear();
-          const endYear = new Date(max).getFullYear();
-          for (let y = startYear; y <= endYear; y++) {
-            const d = new Date(Date.UTC(y, 0, 1));
-            months.push({ time: d.getTime(), label: `${y}` });
-          }
-        } else {
-          const startDate = new Date(min);
-          startDate.setDate(1);
-          startDate.setHours(0,0,0,0);
-          let cur = new Date(startDate.getTime());
-          while (cur.getTime() <= max) {
-            const label = cur.toLocaleString(undefined, { month: 'short', year: 'numeric' });
-            months.push({ time: cur.getTime(), label });
-            cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1);
-          }
-        }
-        return months.map((m, i) => {
-          const top = topPadding + ((m.time - min) / total) * drawableHeight;
-          // year-only labels: shift right by 20px relative to previous left-offset
-          const labelLeft = typeof m.label === 'string' && /^\d{4}$/.test(m.label) ? '-2px' : '8px';
-          return (
-            <React.Fragment key={`m-${i}`}>
-              <div
-                style={{ top: `${top}px` }}
-                className="absolute left-[3%] -translate-x-1/2 w-5 h-[2px] bg-gray-500/70 dark:bg-gray-400/70 z-10"
-              />
-              <div
-                className="absolute z-10 text-xs text-gray-600 dark:text-gray-400 text-right w-16"
-                style={{ top: `${top - 8}px`, left: labelLeft }}
-                title={m.label}
-              >
-                <span className="bg-white/70 dark:bg-gray-900/70 px-1 rounded">{m.label}</span>
+      {!stacked && (
+        <>
+          <div className="absolute top-0 h-full w-3 -translate-x-1/2 rounded-full bg-slate-300 dark:bg-slate-700" style={{ left: AXIS_LEFT }} />
+          {ticks.map((tick) => {
+            const top = PADDING.top + ((tick.time - min) / Math.max(1, max - min)) * (axisHeight - PADDING.top - PADDING.bottom);
+            return (
+              <div key={tick.time} className="absolute left-0 flex -translate-y-1/2 items-center" style={{ top, width: AXIS_LEFT + 10 }}>
+                <span className="flex-1 pr-2 text-right text-xs leading-tight text-slate-600 dark:text-slate-300">{tick.label}</span>
+                <span className="h-0.5 w-5 bg-slate-500 dark:bg-slate-400" />
               </div>
-            </React.Fragment>
-          );
-        });
-      })()}
-      {/* Events as vertical bars */}
-      {normalized.map(({ event, start, end }, idx) => {
-        const top = topPadding + ((start - min) / total) * drawableHeight;
-        const height = Math.max(16, ((end - start) / total) * drawableHeight);
-        const laneIndex = eventLanes[idx];
-        let color = colors[idx % colors.length];
-        // prefer tag color mapping when available
-        try {
-          if ((event as any).tags && tagColors) {
-            const evTags: string[] = (event as any).tags || [];
-            for (const tg of evTags) {
-              const c = tagColors[tg];
-              if (c) {
-                color = c;
-                break;
-              }
-            }
-          }
-        } catch (e) {
-          // ignore
-        }
-          return (
+            );
+          })}
+        </>
+      )}
+
+      {items.map((item, index) => {
+        const { event } = item;
+        const color = colorOf(event, index);
+        const place = layout.items[index];
+        const key = event.id ?? `${event.title}-${event.start}`;
+        const popupId = `timeline-popup-${index}`;
+        const open = (e: { currentTarget: HTMLElement }) =>
+          setActive({ index, anchor: e.currentTarget.querySelector<HTMLElement>("[data-label]") ?? e.currentTarget });
+        const close = () => setActive((prev) => (prev?.index === index ? null : prev));
+
+        return (
           <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 20 }}
+            key={key}
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
-            className="absolute"
-            ref={(el) => { elementRefs.current[idx] = el; }}
-            onMouseEnter={() => {
-              setHovered(idx);
-              const titleEl = titleRefs.current[idx];
-              const el = titleEl ?? elementRefs.current[idx];
-              if (el && typeof window !== 'undefined') {
-                const r = el.getBoundingClientRect();
-                const tooltipW = 256; // approximate tooltip width (px)
-                const tooltipH = 120; // approximate tooltip height
-                const padding = 8;
-                const preferRight = r.right + 12; // candidate to the right of title
-                let left: number;
-                if (preferRight + tooltipW + padding <= window.innerWidth) {
-                  left = preferRight;
-                } else {
-                  // place to the left of the element if right doesn't fit
-                  left = Math.max(padding, r.left - tooltipW - 12);
-                }
-                // center vertically on the title element and shift downward by 20px
-                const TOOLTIP_VERTICAL_OFFSET = 20;
-                let top = r.top + (r.height / 2) - (tooltipH / 2) + TOOLTIP_VERTICAL_OFFSET;
-                // clamp inside viewport
-                top = Math.max(padding, Math.min(top, window.innerHeight - tooltipH - padding));
-                setTooltipPos({ left, top });
-              }
-            }}
-            onMouseLeave={() => {
-              setHovered(null);
-              setTooltipPos(null);
-            }}
-            style={{
-              left: `calc(8% + ${laneIndex * laneSpacing}px)`,
-              top: `${top}px`,
-              width: `${barWidth}px`,
-              height: `${height}px`,
-              zIndex: 2
-            }}
+            transition={{ delay: Math.min(index * 0.06, 0.6) }}
+            tabIndex={compact ? 0 : undefined}
+            aria-describedby={active?.index === index ? popupId : undefined}
+            onMouseEnter={compact ? open : undefined}
+            onMouseLeave={close}
+            onFocus={compact ? open : undefined}
+            onBlur={close}
+            onClick={compact ? open : undefined}
+            className={`rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${stacked ? "relative mb-4 flex min-h-16 gap-4" : "absolute"}`}
+            style={stacked ? undefined : { left: LANES_LEFT + place.lane * laneWidth, top: place.top, width: LABEL_LEFT + LABEL_WIDTH, height: place.height }}
           >
-            {/* Bar */}
-            <div style={{ background: color }} className="w-full h-full rounded-full shadow relative flex items-end z-10">
-              {/* Marker at start */}
-              <div style={{ background: color }} className="absolute left-1/2 -translate-x-1/2 top-0 w-5 h-5 rounded-full border-2 border-white dark:border-gray-900" />
+            <div className="relative h-full shrink-0 rounded-full shadow" style={{ background: color, width: stacked ? 20 : BAR_WIDTH, height: stacked ? "auto" : "100%" }}>
+              <span aria-hidden className="absolute left-1/2 top-0.5 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-white dark:border-slate-950" style={{ background: color }} />
             </div>
-            {/* Description */}
-            <div
-              className="absolute top-0 flex flex-col justify-center h-full z-20"
-              style={{
-                left: `${descriptionOffset}px`,
-                width: `${descriptionWidth}px`
-              }}
-            >
-                <div className="font-bold text-lg" style={{ color }} ref={(el) => { titleRefs.current[idx] = el; }}>{event.title}</div>
-                {!compact && (
-                  <>
-                    <div className="text-sm text-gray-500 mb-1">{event.start} - {event.end}</div>
-                    <MarkdownContent content={event.description} className="text-sm text-gray-700 dark:text-gray-300" />
-                  </>
-                )}
-            </div>
-            {/* Hover tooltip for compact mode: show full details (rendered into body for top layering) */}
-            {compact && hovered === idx && tooltipPos && createPortal(
+            <div data-label className={stacked ? "min-w-0 flex-1 py-1" : "absolute top-0"} style={stacked ? undefined : { left: LABEL_LEFT, width: LABEL_WIDTH }}>
               <div
-                className="z-[9999] w-64 p-3 rounded border shadow"
-                style={{
-                  position: 'fixed',
-                  top: `${tooltipPos.top}px`,
-                  left: `${tooltipPos.left}px`,
-                  background: '#f3f4f6', /* light gray */
-                  color: '#111'
-                }}
+                className="hyphens-auto break-words text-base font-bold leading-snug text-[var(--tl-light)] dark:text-[var(--tl-dark)]"
+                style={{ "--tl-light": readableOn(color, "#f8fafc"), "--tl-dark": readableOn(color, "#0f172a") } as React.CSSProperties}
               >
-                <div className="font-semibold mb-1" style={{ color }}>{event.title}</div>
-                <div className="text-xs text-gray-600 mb-2">{event.start} - {event.end}</div>
-                <MarkdownContent content={event.description} className="mb-2 text-sm text-gray-700 dark:text-gray-200" />
-                <div className="flex flex-wrap gap-1">
-                  {(event.tags || []).map((tg: string) => (
-                    <div key={tg} className="text-xs px-2 py-0.5 rounded text-white" style={{ background: tagColors?.[tg] ?? '#9ca3af' }}>{tg}</div>
-                  ))}
-                </div>
-              </div>,
-              document.body
+                {event.title}
+              </div>
+              <div className="text-sm text-slate-600 dark:text-slate-300">{formatRange(item)}</div>
+              {!compact && event.description?.trim() ? <MarkdownContent content={event.description} className="text-sm" pClassName="text-sm text-slate-700 dark:text-slate-300" /> : null}
+            </div>
+            {compact && active?.index === index && (
+              <TimelinePopup id={popupId} anchor={active.anchor} event={event} dates={formatRange(item)} color={color} tagColors={tagColors} />
             )}
           </motion.div>
         );

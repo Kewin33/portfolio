@@ -10,22 +10,16 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: './',
   },
-  async headers() {
-    return [
-      {
-        source: '/:path*',
-        headers: [
-          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-          { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
-        ],
-      },
-    ];
-  },
   async rewrites() {
     return [
       {
         source: '/api/:path*',
         destination: `${BACKEND_URL}/api/:path*`,
+      },
+      {
+        // Modules are plain files in public/modules, see scripts/build-modules.mjs.
+        source: '/modules/:app/:path*',
+        destination: '/modules/:app/:path*.html',
       },
     ];
   },

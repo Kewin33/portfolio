@@ -1,18 +1,40 @@
 # Portfolio: Alexander Chen
 
-Willkommen in meinem Portfolio-Projekt! Dieses Repository enthält sowohl mein Next.js-basiertes Frontend als auch mein FastAPI-basiertes Backend.
+Persönliche Website mit Projekten, Lebenslauf und Schachwerkzeugen. Next.js-Frontend, FastAPI-Backend, Deutsch und Englisch.
 
-## Vorbereitung & Setup
+## Starten
 
-### Frontend (Next.js)
-1. `cd frontend`
-2. `npm install` oder `yarn install`
-3. `npm run dev`
-Das Frontend nutzt `next-intl` für die Zweisprachigkeit (DE/EN) und Tailwind CSS für das Styling.
+Backend, mit lokaler Testdatenbank und Passwort-Login:
 
-### Backend (FastAPI)
-1. `cd backend`
-2. `python -m venv venv`
-3. `venv\Scripts\activate` (Windows) oder `source venv/bin/activate` (Mac/Linux)
-4. `pip install -r requirements.txt`
-5. `uvicorn main:app --reload` / `uvicorn main:app --reload --host 0.0.0.0 --port 8000`
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate          # macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
+copy env.template .env         # macOS/Linux: cp env.template .env, ADMIN_PASSWORD ausfüllen
+python scripts/dev_local.py
+```
+
+Mit den echten Diensten aus `.env` stattdessen: `uvicorn main:app --reload`.
+
+Frontend, in einem zweiten Terminal:
+
+```bash
+cd frontend
+npm install
+npm run build:modules          # einmal, und nach Änderungen an einem Modul
+npm run dev
+```
+
+In `frontend/.env.local` steht `NEXT_PUBLIC_BACKEND_URL=http://localhost:8000`, für den Passwort-Login zusätzlich `NEXT_PUBLIC_LOGIN=password`. Die Seite läuft auf <http://localhost:3000>.
+
+## Prüfen
+
+```bash
+cd frontend && npx tsc --noEmit && npm run lint && npm run build
+cd backend && pip install pytest httpx && pytest
+```
+
+## Dokumentation
+
+Einstieg: [docs/README.md](docs/README.md). Dort stehen Architektur, Datenbank, Corporate Design, API, Ordnerstruktur, AI, Module, Navigation, Anmeldung, Meilensteine und das Veröffentlichen.

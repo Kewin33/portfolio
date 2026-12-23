@@ -2,6 +2,7 @@ import io
 import json
 import os
 import logging
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -40,6 +41,29 @@ class DriveService:
         self.prefer_description_storage = self.storage_mode == "description"
         self.service = None
         self.credentials: Credentials | None = None
+
+    def _persist_refreshed_oauth_token(self) -> None:
+        """Persist refreshed token/expiry for file-based oauth token configs.
+
+        This reduces forced refresh calls for every new DriveService instance.
+        """
+        if self.token_source != "oauth-file" or not self.oauth_token_path or not self.credentials:
+            return
+        try:
+            existing: dict[str, Any] = {}
+            if os.path.exists(self.oauth_token_path):
+                with open(self.oauth_token_path, "r", encoding="utf-8") as fh:
+                    existing = json.load(fh)
+
+            existing["token"] = self.credentials.token
+            existing["expiry"] = self._normalize_expiry(self.credentials.expiry)
+            if getattr(self.credentials, "scopes", None):
+                existing["scopes"] = list(self.credentials.scopes or [])
+
+            with open(self.oauth_token_path, "w", encoding="utf-8") as fh:
+                json.dump(existing, fh, ensure_ascii=False, indent=2)
+        except Exception:
+            logging.getLogger(__name__).exception("Failed to persist refreshed oauth token to file")
 
     @staticmethod
     def _is_quota_error(message: str) -> bool:
@@ -140,16 +164,26 @@ class DriveService:
         if not should_refresh:
             return False
 
-        try:
-            self.credentials.refresh(GoogleAuthRequest())
-            self.last_oauth_error = None
-            return True
-        except Exception as exc:
-            self.last_oauth_error = self._format_exception_message(exc)
-            logging.getLogger(__name__).exception("Failed to refresh Google Drive OAuth access token")
-            raise RuntimeError(
-                f"Failed to refresh Google Drive OAuth access token: {self.last_oauth_error}"
-            ) from exc
+        last_exc: Exception | None = None
+        for attempt in range(1, 4):
+            try:
+                self.credentials.refresh(GoogleAuthRequest())
+                self.last_oauth_error = None
+                self._persist_refreshed_oauth_token()
+                return True
+            except Exception as exc:
+                last_exc = exc
+                self.last_oauth_error = self._format_exception_message(exc)
+                # Retry only on transient transport/network errors.
+                if "TransportError" not in str(type(exc)) and "Connection" not in str(exc):
+                    break
+                if attempt < 3:
+                    time.sleep(0.8 * attempt)
+
+        logging.getLogger(__name__).exception("Failed to refresh Google Drive OAuth access token")
+        raise RuntimeError(
+            f"Failed to refresh Google Drive OAuth access token: {self.last_oauth_error}"
+        ) from last_exc
 
     def _normalize_expiry(self, value: datetime | None) -> str | None:
         if not isinstance(value, datetime):
