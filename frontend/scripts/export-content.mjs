@@ -6,7 +6,7 @@ import { buildNav, flatten } from '../src/lib/navigation.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const json = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
-const pages = flatten(buildNav([])).filter((n) => !n.draft && !n.access && n.href !== '/projects');
+const pages = flatten(buildNav([])).filter((n) => !n.draft && !n.access);
 const CONTACT = {
   de: 'Kontakt: E-Mail an qingzhi1002@gmail.com, außerdem GitHub und LinkedIn.',
   en: 'Contact: email qingzhi1002@gmail.com, also GitHub and LinkedIn.',

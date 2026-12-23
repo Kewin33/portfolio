@@ -33,6 +33,7 @@ def events(response):
     ("Was ist LLM mit FHE?", "de", "/projects/llm-mit-fhe"), ("Wie funktioniert Verschlüsselung beim Sprachmodell?", "de", "/projects/llm-mit-fhe"),
     ("Ich will Schach analysieren", "de", "/chess/analysis"), ("Gibt es Puzzles?", "de", "/chess/puzzles"), ("Bingo als PDF", "de", "/chess/kjem/bingo-generator"),
     ("Orte in München finden", "de", "/projects/sidequest"), ("TicTacToe spielen", "de", "/projects/ultimate-tic-tac-toe"),
+    ("Was baut Alex gerade?", "de", "/projects"), ("Why should I hire Alex?", "en", "/cv"), ("Which projects has he built?", "en", "/projects"),
     ("What does Alex study?", "en", "/cv"), ("Where does he work?", "en", "/cv"), ("Which awards has he won?", "en", "/cv"),
     ("encrypted language model", "en", "/projects/llm-mit-fhe"), ("places in Munich", "en", "/projects/sidequest"),
     ("chess puzzles", "en", "/chess/puzzles"), ("bingo cards", "en", "/chess/kjem/bingo-generator"),

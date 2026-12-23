@@ -60,9 +60,9 @@ export default function ChatWidget() {
   }
 
   // Questions from the search arrive here.
-  const receive = useEffectEvent((question: string) => {
+  const receive = useEffectEvent((question?: string) => {
     setOpen(true);
-    void send(question);
+    if (question) void send(question);
   });
   useEffect(() => listen('chat', receive), []);
 

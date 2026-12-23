@@ -50,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="mx-auto max-w-3xl space-y-8">
         {text.highlight && <p className="text-xl font-semibold text-blue-800 dark:text-teal-200">{text.highlight}</p>}
         <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-200">{text.description}</p>
-        {text.story && <MarkdownContent content={text.story} className="story" pClassName="text-lg leading-relaxed text-slate-700 dark:text-slate-200" />}
+        {text.story && <MarkdownContent content={text.story} />}
         <TechIcons skills={project.skills} words />
         <div className="flex flex-wrap gap-3">
           {project.demo && !embedded && <a href={project.demo} target="_blank" rel="noreferrer" className={`${link} bg-blue-600 text-white hover:bg-blue-700`}>{t('demo')} <ExternalLink size={18} /></a>}

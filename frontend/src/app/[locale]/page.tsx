@@ -5,6 +5,7 @@ import EncryptTeaser from '@/components/home/EncryptTeaser';
 import Hero from '@/components/home/Hero';
 import MateTeaser from '@/components/home/MateTeaser';
 import Section from '@/components/home/Section';
+import Tools from '@/components/home/Tools';
 import { ProjectCard, ProjectFeature } from '@/components/projects/ProjectCard';
 import { getProjects, type Locale } from '@/lib/content';
 
@@ -39,6 +40,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">{other.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}</div>
       </Section>
       <EncryptTeaser />
+      <Section id="tools" title={t('toolsTitle')} text={t('toolsText')} tone="calm">
+        <Tools />
+      </Section>
       <Section id="mate" title={t('mateTitle')} text={t('mateText')}>
         <MateTeaser />
       </Section>

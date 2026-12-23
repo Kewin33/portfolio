@@ -187,6 +187,7 @@
   },
   "Board": {
     "label": "Pages as chess pieces",
-    "help": "Every piece is a page. Your move!"
+    "help": "Every piece is a page. Your move!",
+    "locked": "only after signing in"
   }
 }

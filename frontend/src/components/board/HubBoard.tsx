@@ -14,7 +14,10 @@ export default function HubBoard({ places, list }: { places: Record<string, [Pie
   const nodes = new Map(flatten(nav).map((n) => [n.href, n]));
   const stops = Object.entries(places).flatMap(([href, [piece, square]]) => {
     const node = nodes.get(href);
-    return node && hasAccess(role, node.access) ? [{ href, piece, square, label: node.label[locale], hint: node.hint[locale] }] : [];
+    if (!node) return [];
+    // Helpers should find their page before they have signed in.
+    const locked = !hasAccess(role, node.access);
+    return [{ href: locked ? '/login' : href, locked, piece, square, label: node.label[locale], hint: node.hint[locale] }];
   });
   return <BoardNav stops={stops} list={list} />;
 }

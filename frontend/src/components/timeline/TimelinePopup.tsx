@@ -2,7 +2,6 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import MarkdownContent from "../content/MarkdownContent";
 import Tag from "./Tag";
 import type { TimelineEvent } from "./Timeline";
 
@@ -60,7 +59,7 @@ export default function TimelinePopup({ id, anchor, event, dates, color, tagColo
         {event.title}
       </div>
       <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">{dates}</div>
-      {event.description?.trim() ? <MarkdownContent content={event.description} pClassName="text-sm text-slate-700 dark:text-slate-200" className="mt-2 text-sm" /> : null}
+      {event.description?.trim() ? <p className="mt-2 whitespace-pre-line text-sm text-slate-700 dark:text-slate-200">{event.description}</p> : null}
       {event.tags?.length ? (
         <div className="mt-3 flex flex-wrap gap-1">
           {event.tags.map((tag) => <Tag key={tag} name={tag} color={tagColors?.[tag]} />)}

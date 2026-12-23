@@ -187,6 +187,7 @@
   },
   "Board": {
     "label": "Seiten als Schachfiguren",
-    "help": "Jede Figur ist eine Seite. Zieh los!"
+    "help": "Jede Figur ist eine Seite. Zieh los!",
+    "locked": "nur nach Anmeldung"
   }
 }

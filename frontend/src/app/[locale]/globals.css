@@ -57,74 +57,6 @@ body {
   color: #cbd5e1;
 }
 
-/* Utility to hide scrollbars while keeping scroll functionality */
-.hide-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-.hide-scrollbar::-webkit-scrollbar {
-  display: none; /* Safari and Chrome */
-  width: 0;
-  height: 0;
-}
-
-.markdown-content {
-  line-height: 1.65;
-}
-
-.markdown-content > * + * {
-  margin-top: 0.75rem;
-}
-
-.markdown-content ul,
-.markdown-content ol {
-  margin-left: 1rem;
-}
-
-.markdown-content ul {
-  list-style: disc;
-}
-
-.markdown-content ol {
-  list-style: decimal;
-}
-
-.markdown-content pre {
-  overflow-x: auto;
-  border-radius: 0.75rem;
-  background: #e2e8f0;
-  padding: 0.875rem 1rem;
-}
-
-.dark .markdown-content pre {
-  background: #0f172a;
-}
-
-.markdown-content pre code {
-  display: block;
-  font-size: 0.875rem;
-  white-space: pre;
-}
-
-.markdown-content pre code[data-language]::before {
-  content: attr(data-language);
-  display: inline-block;
-  margin-bottom: 0.75rem;
-  border-radius: 9999px;
-  background: #cbd5e1;
-  padding: 0.125rem 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #334155;
-}
-
-.dark .markdown-content pre code[data-language]::before {
-  background: #1e293b;
-  color: #cbd5e1;
-}
-
 /* Radix parts: one short, shared motion. */
 @keyframes ui-fade { from { opacity: 0; } }
 @keyframes ui-slide { from { transform: translateX(-100%); } }
@@ -146,8 +78,14 @@ body {
 :focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
 
 /* Longer project texts. */
-.story h2 { margin-top: 2rem; font-size: 1.5rem; font-weight: 700; color: #1d4ed8; }
-.dark .story h2 { color: #99f6e4; }
+.story { font-size: 1.125rem; line-height: 1.625; color: #334155; }
+.story > * + * { margin-top: 0.75rem; }
+.story h2, .story h3 { margin-top: 2rem; font-size: 1.5rem; font-weight: 700; color: #1d4ed8; }
+.story ul, .story ol { padding-left: 1.5rem; list-style: disc; }
+.story ol { list-style: decimal; }
+.story a { color: #1d4ed8; text-decoration: underline; text-underline-offset: 4px; }
+.dark .story { color: #e2e8f0; }
+.dark .story h2, .dark .story h3, .dark .story a { color: #99f6e4; }
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1 !important; transform: none !important; }

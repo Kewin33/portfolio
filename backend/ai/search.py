@@ -29,7 +29,8 @@ SYNONYMS = {
     "arbeitet": ["arbeit", "job", "werkstudent"], "arbeit": ["werkstudent", "praktikum"], "job": ["arbeit", "work"], "work": ["working", "internship"], "jobs": ["work", "arbeit"],
     "preise": ["preis", "auszeichnung"], "auszeichnungen": ["preis"], "gewonnen": ["preis", "meister"], "won": ["awards", "prize", "champion"],
     "stipendien": ["stipendium", "deutschlandstipendium"], "noten": ["note", "abschlussnote"], "grades": ["grade", "graded"],
-    "projekte": ["projekt"], "projects": ["project"], "ki": ["sprachmodell", "sprachmodelle", "pytorch"], "ai": ["model", "learning", "transformer"],
+    "projekt": ["projekte"], "project": ["projects"], "baut": ["projekte"], "gebaut": ["projekte"], "building": ["projects"], "built": ["projects"], "build": ["projects"],
+    "einstellen": ["lebenslauf", "arbeit"], "hire": ["cv", "work"], "ki": ["sprachmodell", "sprachmodelle", "pytorch"], "ai": ["model", "learning", "transformer"],
     "verschlüsselung": ["verschlüsselt", "verschlüsselten"], "encryption": ["encrypted"], "hackathons": ["hackathon", "hack"], "kontakt": ["mail"],
 }
 
