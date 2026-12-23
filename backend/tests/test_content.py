@@ -14,6 +14,28 @@ def test_projects(client, admin):
     assert client.delete(f"/api/projects/{ids[0]}", headers=admin).status_code == 404
 
 
+def test_drafts_and_unsafe_links(client, admin):
+    client.post("/api/projects", json={"title": "Mein Projekt!", "status": "draft"}, headers=admin)
+    again = client.post("/api/projects", json={"title": "Mein Projekt", "kind": "embed", "demo": "https://a.de"}, headers=admin).json()["project"]
+    assert again["slug"] == "mein-projekt-2"
+    assert [p["slug"] for p in client.get("/api/projects").json()["projects"]] == ["mein-projekt-2"]
+    assert len(client.get("/api/projects", headers=admin).json()["projects"]) == 2
+    assert client.post("/api/projects", json={"title": "X", "demo": "javascript:alert(1)"}, headers=admin).status_code == 422
+    assert client.post("/api/projects", json={"title": "X", "slug": "../x"}, headers=admin).status_code == 422
+    assert client.post("/api/projects", json={"title": "X", "slug": "mein-projekt"}, headers=admin).status_code == 409
+
+
+def test_old_databases_get_the_new_columns():
+    from db.database import LocalDatabase, prepare
+
+    old = LocalDatabase(":memory:")
+    old.script("CREATE TABLE projects (id TEXT PRIMARY KEY, title TEXT NOT NULL, section TEXT, position INTEGER); INSERT INTO projects VALUES ('1', 'Alt', 'main', 0);")
+    prepare(old)
+    prepare(old)
+    row = old.query("SELECT title, slug, kind, status FROM projects")[0]
+    assert row == {"title": "Alt", "slug": "", "kind": "link", "status": "live"}
+
+
 def test_timeline(client, admin):
     url = "/api/storage/timeline"
     events = client.put(f"{url}/events", json={"events": [

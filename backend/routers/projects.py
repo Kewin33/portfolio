@@ -6,29 +6,42 @@ from uuid import uuid4
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from db.database import Database, get_db
-from services.auth_service import require_admin
+from services.auth_service import optional_user, require_admin
 from services.drive_service import DriveService
 
 from .storage import get_drive_service
 
 router = APIRouter()
 
-FIELDS = ("title", "description", "image", "github", "demo", "skills", "section", "position")
+TEXTS = ("title", "title_de", "summary", "summary_de", "description", "description_de", "story", "story_de", "highlight", "highlight_de", "period")
+FIELDS = (*TEXTS, "slug", "image", "github", "demo", "skills", "kind", "status", "section", "position")
 
 
 class ProjectPayload(BaseModel):
     id: Optional[str] = None
+    slug: Optional[str] = Field(default=None, pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", max_length=60)
     title: Optional[str] = None
+    title_de: Optional[str] = None
+    summary: Optional[str] = None
+    summary_de: Optional[str] = None
     description: Optional[str] = None
+    description_de: Optional[str] = None
+    story: Optional[str] = None
+    story_de: Optional[str] = None
+    highlight: Optional[str] = None
+    highlight_de: Optional[str] = None
+    period: Optional[str] = None
     image: Optional[str] = None
     github: Optional[str] = None
     demo: Optional[str] = None
     skills: Optional[List[str]] = None
-    index: Optional[int] = None
+    kind: Optional[Literal["link", "embed", "module"]] = None
+    status: Optional[Literal["live", "draft"]] = None
     section: Optional[Literal["main", "other"]] = None
+    index: Optional[int] = None
 
 
 class ProjectOrderItem(BaseModel):
@@ -44,8 +57,9 @@ def to_api(row: dict[str, Any]) -> dict[str, Any]:
     return {**{k: v for k, v in row.items() if k != "position"}, "skills": json.loads(row["skills"]), "index": row["position"]}
 
 
-def all_projects(db: Database) -> list[dict[str, Any]]:
-    return [to_api(r) for r in db.query("SELECT * FROM projects ORDER BY section, position, lower(title)")]
+def all_projects(db: Database, drafts: bool = False) -> list[dict[str, Any]]:
+    where = "" if drafts else "WHERE status = 'live'"
+    return [to_api(r) for r in db.query(f"SELECT * FROM projects {where} ORDER BY section, position, lower(title)")]
 
 
 def _get(db: Database, project_id: str) -> dict[str, Any]:
@@ -55,16 +69,29 @@ def _get(db: Database, project_id: str) -> dict[str, Any]:
     return to_api(rows[0])
 
 
+def _free_slug(db: Database, title: str) -> str:
+    base = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:50] or "projekt"
+    taken = {r["slug"] for r in db.query("SELECT slug FROM projects")}
+    return next(s for s in (base, *(f"{base}-{n}" for n in range(2, 1000))) if s not in taken)
+
+
 def _columns(payload: ProjectPayload) -> dict[str, Any]:
     data = payload.model_dump(exclude_unset=True, exclude={"id"})
     if (index := data.pop("index", None)) is not None:
         data["position"] = index
     if "skills" in data:
         data["skills"] = json.dumps(data["skills"] or [], ensure_ascii=False)
-    if "description" in data:
-        data["description"] = data["description"] or ""
-    if data.get("section") is None:
-        data.pop("section", None)
+    for name in TEXTS:
+        if name in data:
+            data[name] = data[name] or ""
+    # These have a fixed set of values, so "nothing" means "leave as it is".
+    for name in ("slug", "kind", "status", "section"):
+        if data.get(name) is None:
+            data.pop(name, None)
+    # Links end up in href and iframe: never allow javascript: and the like.
+    for name in ("github", "demo"):
+        if data.get(name) and not re.match(r"https?://", data[name]):
+            raise HTTPException(status_code=422, detail=f"{name} must start with https://")
     if "title" in data and not (data["title"] or "").strip():
         raise HTTPException(status_code=422, detail="Title required")
     return {k: v for k, v in data.items() if k in FIELDS}
@@ -122,8 +149,8 @@ def project_image_from_url(url: str, service: DriveService = Depends(get_drive_s
 
 @router.get("")
 @router.get("/")
-def list_projects(db: Database = Depends(get_db)):
-    return {"projects": all_projects(db)}
+def list_projects(user=Depends(optional_user), db: Database = Depends(get_db)):
+    return {"projects": all_projects(db, drafts=bool(user) and user["role"] == "admin")}
 
 
 @router.post("", dependencies=[Depends(require_admin)])
@@ -135,6 +162,8 @@ def create_project(project: ProjectPayload, db: Database = Depends(get_db)):
     section = data.setdefault("section", "main")
     if "position" not in data:
         data["position"] = db.query("SELECT count(*) AS n FROM projects WHERE section = ?", [section])[0]["n"]
+    if "slug" not in data:
+        data["slug"] = _free_slug(db, data["title"])
     project_id = project.id or str(uuid4())
     names = ["id", *data]
     try:
@@ -143,7 +172,7 @@ def create_project(project: ProjectPayload, db: Database = Depends(get_db)):
             [project_id, *data.values()],
         ))
     except Exception:
-        if db.query("SELECT 1 FROM projects WHERE id = ?", [project_id]):
+        if db.query("SELECT 1 FROM projects WHERE id = ? OR slug = ?", [project_id, data["slug"]]):
             raise HTTPException(status_code=409, detail="Project already exists")
         raise
     return {"ok": True, "project": _get(db, project_id)}
@@ -153,7 +182,7 @@ def create_project(project: ProjectPayload, db: Database = Depends(get_db)):
 def reorder_projects(payload: ProjectOrderPayload, db: Database = Depends(get_db)):
     if payload.items:
         db.run(*[("UPDATE projects SET position = ? WHERE id = ?", [i.index, i.id]) for i in payload.items])
-    return {"ok": True, "projects": all_projects(db)}
+    return {"ok": True, "projects": all_projects(db, drafts=True)}
 
 
 @router.patch("/{project_id}", dependencies=[Depends(require_admin)])

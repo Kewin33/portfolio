@@ -13,6 +13,18 @@ SCHEMA = Path(__file__).with_name("schema.sql")
 LOCAL_FILE = Path(__file__).resolve().parents[1] / "data" / "portfolio.db"
 
 
+# Columns that older databases lack. CREATE TABLE IF NOT EXISTS does not add them.
+_TEXT = "TEXT NOT NULL DEFAULT ''"
+ADDED_COLUMNS = {
+    "projects": {
+        **dict.fromkeys(("slug", "title_de", "summary", "summary_de", "description_de", "story", "story_de", "highlight", "highlight_de", "period"), _TEXT),
+        "kind": "TEXT NOT NULL DEFAULT 'link' CHECK (kind IN ('link', 'embed', 'module'))",
+        "status": "TEXT NOT NULL DEFAULT 'live' CHECK (status IN ('live', 'draft'))",
+    },
+    "events": dict.fromkeys(("title_de", "place", "description_de"), _TEXT),
+}
+
+
 class Database(Protocol):
     def query(self, sql: str, params: Iterable[Any] = ()) -> list[dict[str, Any]]: ...
 
@@ -119,12 +131,23 @@ def connect() -> Database:
     return LocalDatabase(os.getenv("DATABASE_FILE") or LOCAL_FILE)
 
 
+def prepare(db: Database) -> None:
+    """Creates missing tables and columns. Existing data stays as it is."""
+    db.script(SCHEMA.read_text(encoding="utf-8"))
+    for table, columns in ADDED_COLUMNS.items():
+        present = {row["name"] for row in db.query(f"SELECT name FROM pragma_table_info('{table}')")}
+        for name, definition in columns.items():
+            if name not in present:
+                db.script(f"ALTER TABLE {table} ADD COLUMN {name} {definition}")
+    db.script("CREATE UNIQUE INDEX IF NOT EXISTS idx_projects_slug ON projects(slug) WHERE slug <> ''")
+
+
 def get_db() -> Database:
-    """FastAPI dependency. Creates missing tables on first use."""
+    """FastAPI dependency. Prepares the database on first use."""
     global _db
     with _db_lock:
         if _db is None:
             db = connect()
-            db.script(SCHEMA.read_text(encoding="utf-8"))
+            prepare(db)
             _db = db
         return _db

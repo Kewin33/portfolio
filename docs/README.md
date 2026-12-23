@@ -14,3 +14,4 @@
 10. [Navigation](10-navigation.md)
 11. [Anmeldung und Rollen](11-anmeldung.md)
 12. [Veröffentlichen](12-veroeffentlichen.md)
+13. [Bewertung und Verbesserungen](13-bewertung.md)

@@ -1,21 +1,37 @@
 -- Turso / SQLite. Times: ISO 8601 in UTC. Lists: JSON. Safe to run again.
+-- Texts without a suffix are English. Columns added later are listed in database.py, too.
 CREATE TABLE IF NOT EXISTS projects (
-  id          TEXT PRIMARY KEY,
-  title       TEXT NOT NULL,
-  description TEXT NOT NULL DEFAULT '',
-  image       TEXT,                 -- link to the file on Google Drive
-  github      TEXT,
-  demo        TEXT,
-  skills      TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(skills)),
-  section     TEXT NOT NULL DEFAULT 'main' CHECK (section IN ('main', 'other')),
-  position    INTEGER NOT NULL DEFAULT 0
+  id             TEXT PRIMARY KEY,
+  slug           TEXT NOT NULL DEFAULT '',
+  title          TEXT NOT NULL,
+  title_de       TEXT NOT NULL DEFAULT '',
+  summary        TEXT NOT NULL DEFAULT '',   -- one sentence for people outside computer science
+  summary_de     TEXT NOT NULL DEFAULT '',
+  description    TEXT NOT NULL DEFAULT '',   -- what makes it technically interesting
+  description_de TEXT NOT NULL DEFAULT '',
+  story          TEXT NOT NULL DEFAULT '',   -- longer text for the project page, Markdown
+  story_de       TEXT NOT NULL DEFAULT '',
+  highlight      TEXT NOT NULL DEFAULT '',   -- one checked result, such as "8 of 8 test questions"
+  highlight_de   TEXT NOT NULL DEFAULT '',
+  period         TEXT NOT NULL DEFAULT '',
+  image          TEXT,                       -- path in the frontend or link to a file on Google Drive
+  github         TEXT,
+  demo           TEXT,
+  skills         TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(skills)),
+  kind           TEXT NOT NULL DEFAULT 'link' CHECK (kind IN ('link', 'embed', 'module')),
+  status         TEXT NOT NULL DEFAULT 'live' CHECK (status IN ('live', 'draft')),
+  section        TEXT NOT NULL DEFAULT 'main' CHECK (section IN ('main', 'other')),
+  position       INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_projects_order ON projects(section, position);
 
 CREATE TABLE IF NOT EXISTS events (
   id          TEXT PRIMARY KEY,
   title       TEXT NOT NULL,
+  title_de    TEXT NOT NULL DEFAULT '',
+  place       TEXT NOT NULL DEFAULT '',   -- organisation or city
   description TEXT NOT NULL DEFAULT '',
+  description_de TEXT NOT NULL DEFAULT '',
   start_date  TEXT NOT NULL,
   end_date    TEXT NOT NULL DEFAULT '',   -- empty = still running
   tags        TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(tags)),

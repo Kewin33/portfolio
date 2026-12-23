@@ -45,4 +45,4 @@ Das Portfolio von Alexander Chen zeigt Projekte, Lebenslauf und Schachwerkzeuge 
 | Turso statt SQLite-Datei | Auf Render gehen lokale Dateien bei jedem Neustart verloren |
 | Ein Google-Login, Rechte über Rollen | Vier Login-Wege waren unübersichtlich |
 
-Weiter: [Architektur](02-architektur.md) · [Datenbank](03-datenbank.md) · [Corporate Design](04-corporate-design.md) · [API](05-api.md) · [Ordnerstruktur](06-ordnerstruktur.md) · [AI](07-ai-integration.md) · [Module](08-projektmodule.md) · [Meilensteine](09-meilensteine.md) · [Navigation](10-navigation.md) · [Anmeldung und Rollen](11-anmeldung.md) · [Veröffentlichen](12-veroeffentlichen.md)
+Weiter: [Architektur](02-architektur.md) · [Datenbank](03-datenbank.md) · [Corporate Design](04-corporate-design.md) · [API](05-api.md) · [Ordnerstruktur](06-ordnerstruktur.md) · [AI](07-ai-integration.md) · [Module](08-projektmodule.md) · [Meilensteine](09-meilensteine.md) · [Navigation](10-navigation.md) · [Anmeldung und Rollen](11-anmeldung.md) · [Veröffentlichen](12-veroeffentlichen.md) · [Bewertung](13-bewertung.md)

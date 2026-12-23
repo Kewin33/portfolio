@@ -1,7 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from db.database import SCHEMA, LocalDatabase, get_db
+from db.database import LocalDatabase, get_db, prepare
 from main import app
 from services import auth_service
 
@@ -12,7 +12,7 @@ ADMIN = "alex@example.com"
 @pytest.fixture
 def db():
     database = LocalDatabase(":memory:")
-    database.script(SCHEMA.read_text(encoding="utf-8"))
+    prepare(database)
     return database
 
 
