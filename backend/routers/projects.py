@@ -190,7 +190,12 @@ def update_project(project_id: str, project: ProjectPayload, db: Database = Depe
     _get(db, project_id)
     data = _columns(project)
     if data:
-        db.run((f"UPDATE projects SET {', '.join(f'{k} = ?' for k in data)} WHERE id = ?", [*data.values(), project_id]))
+        try:
+            db.run((f"UPDATE projects SET {', '.join(f'{k} = ?' for k in data)} WHERE id = ?", [*data.values(), project_id]))
+        except Exception:
+            if "slug" in data and db.query("SELECT 1 FROM projects WHERE slug = ? AND id <> ?", [data["slug"], project_id]):
+                raise HTTPException(status_code=409, detail="Another project already uses this address")
+            raise
     return {"ok": True, "project": _get(db, project_id)}
 
 

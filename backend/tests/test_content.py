@@ -23,6 +23,7 @@ def test_drafts_and_unsafe_links(client, admin):
     assert client.post("/api/projects", json={"title": "X", "demo": "javascript:alert(1)"}, headers=admin).status_code == 422
     assert client.post("/api/projects", json={"title": "X", "slug": "../x"}, headers=admin).status_code == 422
     assert client.post("/api/projects", json={"title": "X", "slug": "mein-projekt"}, headers=admin).status_code == 409
+    assert client.patch(f"/api/projects/{again['id']}", json={"slug": "mein-projekt"}, headers=admin).status_code == 409
 
 
 def test_old_databases_get_the_new_columns():
@@ -84,3 +85,19 @@ def test_a_failing_change_leaves_nothing_behind(db):
     with pytest.raises(Exception):
         db.run(("INSERT INTO tags (name) VALUES ('x')", []), ("INSERT INTO nowhere VALUES (1)", []))
     assert db.query("SELECT * FROM tags") == []
+
+
+def test_push_shows_changes_and_leaves_deleted_entries_alone(db, client, admin, capsys):
+    from scripts.content import FILE, push
+
+    push(db, write=True)
+    capsys.readouterr()
+    push(db, write=False)
+    assert "0 projects and 0 events would change" in capsys.readouterr().out
+    client.patch("/api/projects/sidequest", json={"period": "2027"}, headers=admin)
+    client.patch("/api/storage/timeline/events/sidequest-2026/soft-delete", headers=admin)
+    push(db, write=False)
+    assert "Sidequest: period" in capsys.readouterr().out
+    push(db, write=True)
+    assert "sidequest-2026" not in {e["id"] for e in client.get("/api/storage/timeline/events").json()["events"]}
+    assert FILE.exists()

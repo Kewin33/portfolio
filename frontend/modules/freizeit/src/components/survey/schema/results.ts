@@ -1,9 +1,17 @@
 import type { Question } from '../types';
 
-/** Gives the stored counts the shape of the current question and keeps everything that is there. */
+const isEmpty = (value: unknown): boolean => (Array.isArray(value) ? value.every(isEmpty) : !value);
+const SHAPES = { multiple: Array.isArray, single: (r: unknown) => typeof r === 'number' };
+
+/**
+ * Gives the stored counts the shape of the current question. Answers collected for
+ * another type of question stay untouched, so changing the type back brings them back.
+ */
 export function fitResults(question: Question): Question {
   const choices = question.choice ?? [];
   const results = question.results ?? [];
+  const fits = SHAPES[question.type as keyof typeof SHAPES] ?? ((r: unknown) => typeof r === 'string');
+  if (results.some((r) => !isEmpty(r) && !fits(r))) return question;
   if (question.type === 'multiple') {
     return {
       ...question,

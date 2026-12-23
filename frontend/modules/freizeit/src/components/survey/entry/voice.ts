@@ -29,7 +29,8 @@ export function applyTranscript(question: Question, row: number, transcript: str
   if (skip) {
     matches.push({ row: next, choice: null });
     next += skip[1] ? parseInt(skip[1], 10) : 1;
-    rest = rest.replace(skip[0], ' ');
+    // Same length, because later positions refer to the whole transcript.
+    rest = rest.replace(skip[0], ' '.repeat(skip[0].length));
   }
 
   const commentColumn = choices.findIndex(isCommentChoice);

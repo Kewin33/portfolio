@@ -52,7 +52,7 @@
     }
   },
   "SurveyTool": {
-    "title": "Survey tool",
+    "title": "Survey",
     "subtitle": "Enter and analyse chess camp surveys",
     "cards": {
       "analysis": "Analyse a survey",

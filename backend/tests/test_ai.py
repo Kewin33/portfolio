@@ -96,6 +96,17 @@ def test_same_question_is_answered_from_memory(client, monkeypatch):
     assert [e.get("text") for e in got if e["type"] == "text"] == ["Karte."]
 
 
+def test_answers_vanish_with_their_facts(client, admin, monkeypatch):
+    monkeypatch.setattr(provider, "configured", lambda: True)
+    monkeypatch.setattr(provider, "stream", lambda messages: iter(["Karte."]))
+    client.post("/api/ai/chat", json={"question": "Was ist Sidequest?"})
+    client.patch("/api/projects/sidequest", json={"status": "draft"}, headers=admin)
+    search._index = None
+    monkeypatch.setattr(provider, "stream", lambda messages: iter(["Weiß ich nicht."]))
+    got = events(client.post("/api/ai/chat", json={"question": "Was ist Sidequest?"}))
+    assert [e["text"] for e in got if e["type"] == "text"] == ["Weiß ich nicht."]
+
+
 def test_bingo_ideas(client, monkeypatch):
     assert client.post("/api/ai/bingo", json={}).status_code == 503
     monkeypatch.setattr(provider, "configured", lambda: True)

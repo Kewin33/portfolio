@@ -25,13 +25,13 @@ export default function ModuleFrame({ title, app, url, className = 'h-[calc(100d
   const inBrowser = useSyncExternalStore(() => () => {}, () => true, () => false);
   // Where the module itself went. The frame reloads only when the core navigates elsewhere.
   const inside = useRef(path);
-  const [src, setSrc] = useState(path);
+  const [target, setTarget] = useState({ path, visit: 0 });
 
   useEffect(() => {
     if (path !== inside.current) {
       inside.current = path;
       setLoaded(false);
-      setSrc(path);
+      setTarget((t) => ({ path, visit: t.visit + 1 }));
     }
   }, [path]);
 
@@ -52,7 +52,7 @@ export default function ModuleFrame({ title, app, url, className = 'h-[calc(100d
     return () => window.removeEventListener('message', onMessage);
   }, [locale, app, router]);
 
-  const address = app ? `/modules/${app}/${locale}${src}` : url;
+  const address = app ? `/modules/${app}/${locale}${target.path}` : url;
   return (
     <div className={`relative w-full ${className}`}>
       {/* Own modules carry the tag in the header, where no dialog of theirs can end up below it. */}
@@ -64,6 +64,8 @@ export default function ModuleFrame({ title, app, url, className = 'h-[calc(100d
         </div>
       )}
       {inBrowser && <iframe
+        // A new frame for every visit: the same address again would not load, and so never finish.
+        key={target.visit}
         ref={frame}
         title={title}
         src={address}

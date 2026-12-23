@@ -52,7 +52,7 @@
     }
   },
   "SurveyTool": {
-    "title": "Umfrage-Tool",
+    "title": "Umfrage",
     "subtitle": "Umfragen der Schachfreizeit erfassen und auswerten",
     "cards": {
       "analysis": "Umfrage auswerten",

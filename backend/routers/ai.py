@@ -53,15 +53,15 @@ class BingoRequest(BaseModel):
 
 
 # Answers to questions without a history. The examples in the chat window are asked again and again.
-_answers: dict[tuple[str, str], tuple[float, str]] = {}
+_answers: dict[tuple[str, str, int], tuple[float, str]] = {}
 ANSWER_AGE = 6 * 3600
 LANGUAGE = {"de": "German", "en": "English"}
 
 
 def _check_limit(request: Request) -> None:
-    # Render puts the visitor's address first in this header.
-    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-    if not limits.allow(forwarded or (request.client.host if request.client else "unknown")):
+    # Cloudflare in front of Render sets the first header itself. The other one can be made up by the visitor.
+    visitor = request.headers.get("cf-connecting-ip") or request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    if not limits.allow(visitor or (request.client.host if request.client else "unknown")):
         raise HTTPException(status_code=429, detail="Too many questions, please try again later")
 
 
@@ -90,12 +90,14 @@ def chat(payload: ChatRequest, request: Request, db: Database = Depends(get_db))
     earlier = [m.content for m in payload.history if m.role == "user"][-1:]
     hits = search(db, payload.question, payload.locale, 8) or search(db, " ".join([*earlier, payload.question]), payload.locale, 8)
     system = RULES.format(language=LANGUAGE[payload.locale], today=f"{date.today():%d %B %Y}", now="heute" if payload.locale == "de" else "today")
+    facts = fact_sheet(db, payload.locale)
     messages = [
-        {"role": "system", "content": f"{system}\n<site>\n{fact_sheet(db, payload.locale)}\n</site>"},
+        {"role": "system", "content": f"{system}\n<site>\n{facts}\n</site>"},
         *[m.model_dump() for m in payload.history],
         {"role": "user", "content": payload.question},
     ]
-    key = None if payload.history else (payload.locale, " ".join(payload.question.lower().split()).rstrip("?!. "))
+    # With the facts in the key, an answer disappears together with what it was based on.
+    key = None if payload.history else (payload.locale, " ".join(payload.question.lower().split()).rstrip("?!. "), hash(facts))
 
     def events() -> Iterator[str]:
         yield _event(type="sources", items=_sources(hits, payload.locale))
