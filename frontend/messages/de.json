@@ -8,7 +8,7 @@
     "hello": "Hey, ich heiße",
     "rolePrefix": "Ich bin",
     "roles": "Informatiker, Entwickler, Schachspieler, Musiker",
-    "lead": "Ich studiere Informatik im Master an der TU München und baue KI, die Fragen beantwortet, ohne sie lesen zu können. Fast alles hier kannst du sofort ausprobieren.",
+    "lead": "Ich studiere Informatik im Master an der TU München. Mich interessieren Sprachmodelle, die verschlüsselte Fragen beantworten (LLMs mit FHE), Robotik und KI-Agenten, die in der echten Welt handeln (Embodied AI).",
     "toCv": "Lebenslauf (PDF)",
     "factsLabel": "Einige Ergebnisse",
     "facts": {

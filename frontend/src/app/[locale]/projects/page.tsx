@@ -21,7 +21,7 @@ export default async function ProjectsPage({ params }: Props) {
       </div>
       <EncryptTeaser />
       <h2 className="text-3xl font-bold text-blue-700 dark:text-teal-200">{t('more')}</h2>
-      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {projects.filter((p) => p.section === 'other').map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
       </div>
     </PageLayout>

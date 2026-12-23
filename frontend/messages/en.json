@@ -8,7 +8,7 @@
     "hello": "Hey, my name is",
     "rolePrefix": "I am a",
     "roles": "computer scientist, developer, chess player, musician",
-    "lead": "I am doing my master's in informatics at TU Munich, and I build AI that answers questions without being able to read them. You can try almost everything here right away.",
+    "lead": "I am doing my master's in informatics at TU Munich. I am interested in language models that answer encrypted questions (LLMs with FHE), robotics, and AI agents that act in the real world (embodied AI).",
     "toCv": "CV (PDF)",
     "factsLabel": "Some results",
     "facts": {

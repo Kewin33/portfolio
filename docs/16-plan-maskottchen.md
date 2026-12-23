@@ -1,6 +1,6 @@
 # 16. Kiwin, das Maskottchen
 
-Status: gebaut am 23.12.2026 im Branch `feat/portfolio-polish`, noch nicht live.
+Status: live seit dem 23.12.2026.
 
 ![Kiwin](maskottchen/kiwin.svg)
 

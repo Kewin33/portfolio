@@ -14,9 +14,9 @@ Stand: 23.12.2026. M1 bis M8 sind seit heute live.
 | M7 | Suche und AI | gebaut | Erlaubnis der TUM |
 | M8 | Politur nach der [Bewertung](13-bewertung.md) | live | |
 | M9 | [Zeitstrahl](17-plan-zeitstrahl.md) | live | |
-| M10 | [Hero-Seite](14-plan-hero.md) | gebaut | dein OK zum Livegang |
-| M11 | [Home mit 3D-Brett](15-plan-home.md) | gebaut | Probe auf deinem Handy, dein OK zum Livegang |
-| M12 | [Kiwin](16-plan-maskottchen.md) | gebaut | dein OK zum Livegang |
+| M10 | [Hero-Seite](14-plan-hero.md) | live | |
+| M11 | [Home mit 3D-Brett](15-plan-home.md) | live | Probe auf deinem Handy |
+| M12 | [Kiwin](16-plan-maskottchen.md) | live | |
 
 ## Danach
 

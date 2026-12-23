@@ -23,7 +23,7 @@ export default function Footer() {
   if (path === '/home' || moduleForPath(MODULES, path)) return null;
 
   return (
-    <footer className="border-t border-slate-200 px-4 dark:border-slate-800 sm:px-6 md:px-10">
+    <footer className="pb-24 border-t border-slate-200 px-4 dark:border-slate-800 sm:px-6 md:px-10">
       {/* The space on the right and below belongs to the chat button. */}
       <div className="mx-auto flex max-w-7xl flex-col items-start gap-x-8 pb-20 pt-4 text-sm text-slate-600 dark:text-slate-300 sm:flex-row sm:items-center sm:pb-4 sm:pr-36 min-[1700px]:pr-0">
         <p className="py-2 sm:mr-auto">© {new Date().getFullYear()} Alexander Chen{season && <span className="ml-3 font-semibold text-blue-700 dark:text-teal-200">{t(season)}</span>}</p>

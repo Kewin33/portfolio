@@ -1,6 +1,6 @@
 # 14. Hero-Seite
 
-Status: gebaut am 23.12.2026 im Branch `feat/portfolio-polish`, noch nicht live.
+Status: live seit dem 23.12.2026.
 
 ## Wozu
 
@@ -30,7 +30,7 @@ Der Hintergrund ist dein alter: Farbverlauf mit feinen Punkten, hell in Blau, du
 |---|---|
 | Begrüßung | Name, getippte Rollen, ein Satz, Foto, „Mehr entdecken“, Lebenslauf als PDF, GitHub, LinkedIn, E-Mail |
 | Über mich | zwei kurze Absätze, daneben vier Belege |
-| Projekte | drei große Karten, dann „Alle Projekte“ |
+| Projekte | Diese Website, Sidequest, Ultimate TicTacToe, dann „Alle Projekte“ |
 
 - Eine eigene Seite „Über mich“ gibt es nicht mehr, `/about` leitet hierher.
 - Kommt etwas dazu, fliegt etwas raus.

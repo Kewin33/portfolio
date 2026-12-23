@@ -33,7 +33,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           <span className="mt-5 flex items-center justify-between gap-3">
             <TechIcons skills={project.skills} />
             <span className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-blue-700 dark:text-teal-200">
-              {t(project.kind === 'link' ? 'read' : 'try')}
+              {t(project.kind === 'link' && !project.demo ? 'read' : 'try')}
               <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </span>
@@ -65,7 +65,7 @@ export function ProjectFeature({ project, index }: { project: Project; index: nu
           <div className="mt-5 flex items-center justify-between gap-4">
             <TechIcons skills={project.skills} />
             <span className="flex items-center gap-1.5 font-medium text-blue-700 dark:text-teal-200">
-              {t(project.kind === 'link' ? 'read' : 'try')}
+              {t(project.kind === 'link' && !project.demo ? 'read' : 'try')}
               <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </div>

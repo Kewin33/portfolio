@@ -4,7 +4,7 @@
   "locale": "de",
   "href": "/",
   "title": "Über mich",
-  "body": "Wer ich bin, auf einen Blick. Ich studiere Informatik im Master an der TU München und baue KI, die Fragen beantwortet, ohne sie lesen zu können. Fast alles hier kannst du sofort ausprobieren. Ich bin Alex und studiere in München. Am liebsten bringe ich Dinge zusammen, die auf den ersten Blick nicht zusammengehören, zum Beispiel Schach und neuronale Netze oder Philosophie und Informatik. Ich baue Web-Apps und trainiere Modelle, vor allem mit Next.js und PyTorch. Nebenbei arbeite ich als Werkstudent bei Swiss Life. Ohne Rechner spiele ich Schach oder Klavier und betreue Jugendfreizeiten. Kontakt: E-Mail an qingzhi1002@gmail.com, außerdem GitHub und LinkedIn."
+  "body": "Wer ich bin, auf einen Blick. Ich studiere Informatik im Master an der TU München. Mich interessieren Sprachmodelle, die verschlüsselte Fragen beantworten (LLMs mit FHE), Robotik und KI-Agenten, die in der echten Welt handeln (Embodied AI). Ich bin Alex und studiere in München. Am liebsten bringe ich Dinge zusammen, die auf den ersten Blick nicht zusammengehören, zum Beispiel Schach und neuronale Netze oder Philosophie und Informatik. Ich baue Web-Apps und trainiere Modelle, vor allem mit Next.js und PyTorch. Nebenbei arbeite ich als Werkstudent bei Swiss Life. Ohne Rechner spiele ich Schach oder Klavier und betreue Jugendfreizeiten. Kontakt: E-Mail an qingzhi1002@gmail.com, außerdem GitHub und LinkedIn."
  },
  {
   "kind": "page",
@@ -81,7 +81,7 @@
   "locale": "en",
   "href": "/",
   "title": "About me",
-  "body": "Who I am, at a glance. I am doing my master's in informatics at TU Munich, and I build AI that answers questions without being able to read them. You can try almost everything here right away. I am Alex and I study in Munich. I like to combine things that do not seem to belong together, such as chess and neural networks, or philosophy and computer science. I build web apps and train models, mainly with Next.js and PyTorch. On the side I am a working student at Swiss Life. Away from the computer I play chess or the piano and help run youth camps. Contact: email qingzhi1002@gmail.com, also GitHub and LinkedIn."
+  "body": "Who I am, at a glance. I am doing my master's in informatics at TU Munich. I am interested in language models that answer encrypted questions (LLMs with FHE), robotics, and AI agents that act in the real world (embodied AI). I am Alex and I study in Munich. I like to combine things that do not seem to belong together, such as chess and neural networks, or philosophy and computer science. I build web apps and train models, mainly with Next.js and PyTorch. On the side I am a working student at Swiss Life. Away from the computer I play chess or the piano and help run youth camps. Contact: email qingzhi1002@gmail.com, also GitHub and LinkedIn."
  },
  {
   "kind": "page",
