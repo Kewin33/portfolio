@@ -368,15 +368,15 @@
     "tagHint": "A small app of its own. Click to open it alone."
   },
   "Chat": {
-    "button": "Ask me",
+    "button": "Ask Kiwin",
     "close": "Close",
-    "title": "Ask about Alex",
-    "subtitle": "Answers come from an AI and only from this site.",
+    "title": "Kiwin",
+    "subtitle": "I am an AI and only answer with what is written on this site. I can be wrong.",
     "input": "Your question",
     "send": "Send",
     "thinking": "Looking it up …",
     "limit": "That was a lot of questions. Try again in a few minutes.",
-    "unavailable": "The AI is not available right now. Please try again later.",
+    "unavailable": "I cannot reach my memory right now. Please try again later.",
     "unavailableWithPages": "The AI is not available right now, but these pages match:",
     "examples": {
       "one": "What is Alex building right now?",
@@ -395,10 +395,21 @@
       "impossible": "Your browser does not support this.",
       "failed": "The download did not work."
     },
-    "writing": "These pages match. I am still writing the answer, which can take half a minute …"
+    "writing": "These pages match. I am still writing the answer, which can take half a minute …",
+    "waking": "The server was asleep and is waking up. This takes up to a minute …"
   },
   "Timeline": {
     "timelineEmpty": "Nothing here yet.",
     "since": "since {date}"
+  },
+  "Kiwin": {
+    "quiet": "Kiwin should stop talking on his own",
+    "says": {
+      "other": "Hi, I am Kiwin. I cannot fly, but I can find things. What are you looking for?",
+      "projects": "Shall I explain a project in one sentence?",
+      "cv": "Click a colour above and only that area lights up.",
+      "chess": "Stuck? Ask me where to find things.",
+      "home": "Move a piece with a sign. I will wait here in case you get lost."
+    }
   }
 }

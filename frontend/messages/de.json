@@ -368,15 +368,15 @@
     "tagHint": "Eine eigene kleine App. Klick öffnet sie allein."
   },
   "Chat": {
-    "button": "Frag mich",
+    "button": "Frag Kiwin",
     "close": "Schließen",
-    "title": "Frag nach Alex",
-    "subtitle": "Antworten kommen von einer KI und nur aus dieser Seite.",
+    "title": "Kiwin",
+    "subtitle": "Ich bin eine KI und antworte nur mit dem, was auf dieser Seite steht. Ich kann mich irren.",
     "input": "Deine Frage",
     "send": "Senden",
     "thinking": "Ich schaue nach …",
     "limit": "Das waren viele Fragen. Versuch es in ein paar Minuten noch einmal.",
-    "unavailable": "Die KI ist gerade nicht erreichbar. Versuch es später noch einmal.",
+    "unavailable": "Ich komme gerade nicht an mein Gedächtnis. Versuch es später noch einmal.",
     "unavailableWithPages": "Die KI ist gerade nicht erreichbar, aber diese Seiten passen:",
     "examples": {
       "one": "Was baut Alex gerade?",
@@ -395,10 +395,21 @@
       "impossible": "Dein Browser unterstützt das leider nicht.",
       "failed": "Der Download hat nicht geklappt."
     },
-    "writing": "Diese Seiten passen. Die Antwort schreibe ich noch, das kann eine halbe Minute dauern …"
+    "writing": "Diese Seiten passen. Die Antwort schreibe ich noch, das kann eine halbe Minute dauern …",
+    "waking": "Der Server hat geschlafen und wacht gerade auf. Das dauert bis zu einer Minute …"
   },
   "Timeline": {
     "timelineEmpty": "Hier gibt es noch keine Einträge.",
     "since": "seit {date}"
+  },
+  "Kiwin": {
+    "quiet": "Kiwin soll nicht mehr von selbst reden",
+    "says": {
+      "other": "Hi, ich bin Kiwin. Fliegen kann ich nicht, aber finden. Was suchst du?",
+      "projects": "Soll ich dir ein Projekt in einem Satz erklären?",
+      "cv": "Klick oben auf eine Farbe, dann leuchtet nur dieser Bereich.",
+      "chess": "Steckst du fest? Frag mich, wo was ist.",
+      "home": "Zieh eine Figur mit Schild. Ich warte hier, falls du dich verläufst."
+    }
   }
 }

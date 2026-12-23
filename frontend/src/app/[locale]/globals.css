@@ -81,6 +81,25 @@ body {
 @keyframes git-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .git-line { stroke-dasharray: 1; animation: git-line 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
 
+/* Kiwin. Each mood moves one part of him. */
+.kiwin-body, .kiwin-head { transform-box: view-box; }
+.kiwin-body { transform-origin: 7px 14px; animation: kiwin-breathe 2.6s ease-in-out infinite; }
+.kiwin-head { transform-origin: 8px 7px; }
+.kiwin-eye { animation: kiwin-blink 4.5s infinite; }
+.group:hover .kiwin-idle .kiwin-head { animation: kiwin-nod 700ms ease-in-out 2; }
+.kiwin-think .kiwin-head { animation: kiwin-peck 900ms ease-in-out infinite; }
+.kiwin-happy .kiwin-body { animation: kiwin-hop 600ms ease-out infinite; }
+.kiwin-lost .kiwin-head { transform: rotate(-14deg); }
+.kiwin-sleep .kiwin-head { transform: rotate(16deg); }
+.kiwin-sleep .kiwin-eye { animation: none; }
+.kiwin-z { animation: kiwin-z 2.4s ease-out infinite; }
+@keyframes kiwin-breathe { 50% { transform: scaleY(0.965); } }
+@keyframes kiwin-blink { 0%, 95%, 100% { opacity: 1; } 97% { opacity: 0; } }
+@keyframes kiwin-nod { 50% { transform: rotate(12deg); } }
+@keyframes kiwin-peck { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(38deg); } }
+@keyframes kiwin-hop { 40% { transform: translateY(-3px); } 80% { transform: none; } }
+@keyframes kiwin-z { from { opacity: 0; transform: translateY(2px); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(-4px); } }
+
 /* Bulbs glow a few times and then stay on. */
 @keyframes season-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.05; } }
 .season-glow { opacity: 0.35; animation: season-glow 2.1s ease-in-out 9; }

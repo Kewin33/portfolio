@@ -36,16 +36,6 @@ function Garland({ season }: { season: NonNullable<Season> }) {
   );
 }
 
-/** A Santa hat on the corner of the chat button. */
-const Hat = () => (
-  <svg viewBox="0 0 48 40" className="absolute bottom-[42px] right-[108px] h-10 w-12 -rotate-[18deg] drop-shadow-md">
-    <path d="M8 30C10 12 22 3 34 6c6 2 8 9 9 15-4-4-8-5-10-3 3 4 5 8 6 12z" fill="#dc2626" />
-    <path d="M14 26C16 15 24 8 33 8" fill="none" stroke="#f87171" strokeWidth={2} strokeLinecap="round" />
-    <rect x="4" y="27" width="38" height="9" rx="4.5" fill="#f8fafc" stroke="#cbd5e1" />
-    <circle cx="43" cy="22" r="5" fill="#f8fafc" stroke="#cbd5e1" />
-  </svg>
-);
-
 /** Lights below the header and something in the sky. Never in the way: it ignores the pointer. */
 export default function SeasonDecoration() {
   const season = useSeason();
@@ -54,10 +44,7 @@ export default function SeasonDecoration() {
     <div aria-hidden className="pointer-events-none">
       {/* Hangs at the top of the page and scrolls away with it, so it never covers a text. */}
       <div className="absolute inset-x-0 top-0 z-30"><Garland season={season} /></div>
-      <div className="fixed inset-0 z-[41]">
-        <SeasonSky season={season} />
-        {season === 'christmas' && <Hat />}
-      </div>
+      <div className="fixed inset-0 z-[41]"><SeasonSky season={season} /></div>
     </div>
   );
 }

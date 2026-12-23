@@ -21,7 +21,7 @@ Dies ist meine persönliche Website. Sie zeigt eigene Projekte und kostenlose We
 Für Inhalte auf fremden Seiten sind deren Betreiber verantwortlich. Findest du einen Link, der nicht in Ordnung ist, schreib mir, dann nehme ich ihn heraus.
 
 ## Antworten der KI
-Der Assistent „Frag mich“ antwortet automatisch und kann sich irren. Verbindlich ist, was auf den Seiten selbst steht.`,
+Der Assistent Kiwin ist eine KI. Er antwortet automatisch und kann sich irren. Verbindlich ist, was auf den Seiten selbst steht.`,
     },
     en: {
       title: 'Legal notice',
@@ -41,7 +41,7 @@ This is my personal website. It shows my own projects and free tools, sells noth
 The operators of other sites are responsible for their content. If you find a link that is not all right, write to me and I will remove it.
 
 ## Answers from the AI
-The assistant “Ask me” answers automatically and can be wrong. What counts is what the pages themselves say.`,
+The assistant Kiwin is an AI. He answers automatically and can be wrong. What counts is what the pages themselves say.`,
     },
   },
   datenschutz: {
@@ -59,6 +59,7 @@ Die Seite liegt bei Vercel, der Server für Login, Puzzles und KI bei Render. Be
 - ob du helle oder dunkle Farben magst
 - gelöste Puzzles, wenn du ohne Anmeldung spielst
 - deine Anmeldung, falls du dich anmeldest
+- ob Kiwin still sein soll
 - das KI-Modell, falls du es auf dein Gerät lädst
 
 Das alles braucht die jeweilige Funktion. Du kannst es jederzeit in den Einstellungen deines Browsers löschen.
@@ -66,7 +67,7 @@ Das alles braucht die jeweilige Funktion. Du kannst es jederzeit in den Einstell
 ## Anmeldung mit Google
 Sie ist freiwillig und läuft über Google Firebase. Ich speichere deinen Namen, deine E-Mail-Adresse, deine Rolle, den letzten Login und deine gelösten Puzzles in einer Datenbank bei Turso in Frankfurt. Grundlage ist Art. 6 Abs. 1 Buchst. b DSGVO. Schreib mir, wenn ich dein Konto löschen soll.
 
-## Frag mich und KI-Vorschläge
+## Kiwin und KI-Vorschläge
 Deine Frage, die letzten Nachrichten des Gesprächs und bei Bingo deine Stichworte gehen an ein Sprachmodell, das die Technische Universität München betreibt. Dort gelten die Regeln der TUM. Ich selbst speichere die Fragen nicht dauerhaft. Antworten auf einzelne Fragen bleiben bis zu sechs Stunden im Arbeitsspeicher, damit dieselbe Frage schneller beantwortet wird. Deine IP-Adresse zähle ich kurz mit, um Missbrauch zu begrenzen. Bitte schreib nichts Vertrauliches hinein. Lädst du das Modell auf dein Gerät, kommt es von Hugging Face und GitHub, danach bleibt das Gespräch bei dir. Die Suche nach passenden Seiten läuft weiter über meinen Server.
 
 ## Schach
@@ -100,6 +101,7 @@ The site is hosted by Vercel, the server for sign-in, puzzles and AI by Render. 
 - whether you prefer light or dark colours
 - solved puzzles, if you play without signing in
 - your sign-in, if you sign in
+- whether Kiwin should stay quiet
 - the AI model, if you download it to your device
 
 Each of these is needed for the feature itself. You can delete them at any time in the settings of your browser.
@@ -107,7 +109,7 @@ Each of these is needed for the feature itself. You can delete them at any time 
 ## Signing in with Google
 This is optional and runs through Google Firebase. I store your name, your email address, your role, the last sign-in and your solved puzzles in a database at Turso in Frankfurt, based on Art. 6(1)(b) GDPR. Write to me if you want your account deleted.
 
-## Ask me and AI suggestions
+## Kiwin and AI suggestions
 Your question, the latest messages of the conversation and, for bingo, your keywords go to a language model run by the Technical University of Munich. The rules of TUM apply there. I myself do not keep the questions permanently. Answers to single questions stay in memory for up to six hours, so that the same question is answered faster. I briefly count your IP address to limit abuse. Please do not write anything confidential. If you download the model to your device, it comes from Hugging Face and GitHub, and the conversation then stays with you. The search for matching pages still uses my server.
 
 ## Chess

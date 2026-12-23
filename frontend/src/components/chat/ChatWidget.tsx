@@ -2,12 +2,14 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Popover } from 'radix-ui';
-import { ArrowRight, MessageCircle, Send, X } from 'lucide-react';
+import { ArrowRight, Send } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { api } from '@/lib/api';
 import { ask, TooManyQuestions, type ChatMessage, type Source } from '@/lib/chat';
 import { listen } from '@/lib/signals';
+import Kiwin, { type Mood } from '@/components/kiwin/Kiwin';
+import KiwinBubble from '@/components/kiwin/KiwinBubble';
 import LocalModel from './LocalModel';
 
 type Turn = { question: string; answer: string; sources: Source[]; state: 'thinking' | 'done' | 'unavailable' | 'limit' };
@@ -21,7 +23,21 @@ export default function ChatWidget() {
   const [local, setLocal] = useState(false);
   const running = useRef<AbortController | null>(null);
   const end = useRef<HTMLDivElement | null>(null);
-  const busy = turns.at(-1)?.state === 'thinking';
+  const latest = turns.at(-1);
+  const busy = latest?.state === 'thinking';
+  const silent = busy && !latest?.answer;
+  // No word after a few seconds: the server was asleep and is waking up.
+  const [waking, setWaking] = useState(false);
+  const mood: Mood = silent ? (waking ? 'sleep' : 'think') : latest?.state === 'unavailable' || latest?.state === 'limit' ? 'lost' : 'idle';
+
+  useEffect(() => {
+    if (!silent) return;
+    const timer = setTimeout(() => setWaking(true), 6000);
+    return () => {
+      clearTimeout(timer);
+      setWaking(false);
+    };
+  }, [silent]);
 
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [turns]);
   useEffect(() => () => running.current?.abort(), []);
@@ -68,8 +84,9 @@ export default function ChatWidget() {
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger data-plain className="fixed bottom-3 right-4 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-blue-600 px-5 font-medium text-white shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700">
-        {open ? <X size={20} /> : <MessageCircle size={20} />}
+      {!open && <KiwinBubble onOpen={() => setOpen(true)} />}
+      <Popover.Trigger data-plain className="group fixed bottom-3 right-4 z-40 inline-flex h-12 items-center gap-2 rounded-full border border-slate-200 bg-white pl-2.5 pr-5 font-medium text-slate-900 shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:border-teal-300">
+        <Kiwin mood={mood} className="h-9 w-9" />
         <span>{t(open ? 'close' : 'button')}</span>
       </Popover.Trigger>
       <Popover.Portal>
@@ -83,9 +100,12 @@ export default function ChatWidget() {
           aria-label={t('title')}
           className="ui-pop z-50 flex h-[min(620px,calc(100dvh-7rem))] w-[min(400px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         >
-          <div className="bg-gradient-to-r from-blue-50 to-white px-5 py-4 dark:from-slate-900 dark:to-teal-950">
-            <h2 className="text-lg font-semibold">{t('title')}</h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300">{t('subtitle')}</p>
+          <div className="flex items-center gap-4 bg-gradient-to-r from-blue-50 to-white px-5 py-4 dark:from-slate-900 dark:to-teal-950">
+            <Kiwin mood={mood} className="h-14 w-14 shrink-0" />
+            <div>
+              <h2 className="text-lg font-semibold">{t('title')}</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300">{t('subtitle')}</p>
+            </div>
           </div>
 
           <div className="flex-1 space-y-6 overflow-y-auto px-5 py-4" aria-live="polite">
@@ -102,7 +122,7 @@ export default function ChatWidget() {
               <div key={i} className="space-y-3">
                 <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-blue-600 px-4 py-2 text-white">{turn.question}</p>
                 {turn.answer && <p className="whitespace-pre-wrap leading-relaxed">{turn.answer}</p>}
-                {turn.state === 'thinking' && !turn.answer && <p className="animate-pulse text-slate-600 dark:text-slate-300">{t(turn.sources.length ? 'writing' : 'thinking')}</p>}
+                {turn.state === 'thinking' && !turn.answer && <p className="animate-pulse text-slate-600 dark:text-slate-300">{t(waking ? 'waking' : turn.sources.length ? 'writing' : 'thinking')}</p>}
                 {turn.state === 'limit' && <p>{t('limit')}</p>}
                 {turn.state === 'unavailable' && <p>{t(turn.sources.length ? 'unavailableWithPages' : 'unavailable')}</p>}
                 {turn.sources.length > 0 && (
