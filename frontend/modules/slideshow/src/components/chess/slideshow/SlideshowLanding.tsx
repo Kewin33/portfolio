@@ -11,9 +11,11 @@ interface SlideshowLandingProps {
     confidenceThreshold: number;
     durationPerImage: number;
   }) => Promise<unknown>;
+  /** Why the last job ended, if it failed. */
+  jobError?: string;
 }
 
-export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
+export default function SlideshowLanding({ onStart, jobError }: SlideshowLandingProps) {
   const t = useTranslations("chess.slideshow");
 
   const [videoTitle, setVideoTitle] = useState("");
@@ -23,7 +25,9 @@ export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [confidenceThreshold, setConfidenceThreshold] = useState(0.3);
   const [durationPerImage, setDurationPerImage] = useState(3.0);
-  const [error, setError] = useState<string>("");
+  const [error, setError] = useState<string>(
+    jobError === "jobNotFound" ? t("errors.jobNotFound") : (jobError ?? "")
+  );
   const [loading, setLoading] = useState(false);
 
   const addTheme = () => {
@@ -69,7 +73,7 @@ export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
         durationPerImage,
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : t("errors.submitFailed"));
+      setError((err instanceof Error && err.message) || t("errors.submitFailed"));
     } finally {
       setLoading(false);
     }
@@ -80,25 +84,19 @@ export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
     <div className="rounded-3xl bg-gradient-to-br from-slate-50 to-slate-100 p-3 sm:p-6 dark:from-slate-900 dark:to-slate-800">
       <div className="mx-auto w-full min-w-0 max-w-2xl">
         <div className="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-lg sm:p-8">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
-            {t("title")}
-          </h2>
-          <p className="text-slate-600 dark:text-slate-300 mb-8">
-            {t("description")}
-          </p>
-
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Video Title */}
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+              <label htmlFor="slideshow-title" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                 {t("fields.videoTitle")}
               </label>
               <input
+                id="slideshow-title"
                 type="text"
                 value={videoTitle}
                 onChange={(e) => setVideoTitle(e.target.value)}
                 maxLength={100}
-                className="w-full px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-slate-700 dark:text-white"
+                className="min-h-11 w-full px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-slate-700 dark:text-white"
                 placeholder={t("fields.videoTitlePlaceholder")}
                 disabled={loading}
               />
@@ -106,14 +104,15 @@ export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
 
             {/* Google Drive Folder URL */}
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+              <label htmlFor="slideshow-folder" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                 {t("fields.folderUrl")}
               </label>
               <input
+                id="slideshow-folder"
                 type="url"
                 value={folderUrl}
                 onChange={(e) => setFolderUrl(e.target.value)}
-                className="w-full px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-slate-700 dark:text-white"
+                className="min-h-11 w-full px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-slate-700 dark:text-white"
                 placeholder="https://drive.google.com/drive/folders/..."
                 disabled={loading}
               />
@@ -124,28 +123,29 @@ export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
 
             {/* Themes */}
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+              <label htmlFor="slideshow-theme" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                 {t("fields.themes")}
               </label>
               <div className="flex flex-wrap gap-2 mb-3">
                 <input
+                id="slideshow-theme"
                   type="text"
                   value={currentTheme}
                   onChange={(e) => setCurrentTheme(e.target.value)}
-                  onKeyPress={(e) => {
+                  onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
                       addTheme();
                     }
                   }}
-                  className="min-w-0 flex-1 px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-slate-700 dark:text-white"
+                  className="min-h-11 min-w-0 flex-1 px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-slate-700 dark:text-white"
                   placeholder={t("fields.themesPlaceholder")}
                   disabled={loading}
                 />
                 <button
                   type="button"
                   onClick={addTheme}
-                  className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition disabled:opacity-50"
+                  className="min-h-11 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition disabled:opacity-50"
                   disabled={loading || !currentTheme.trim()}
                 >
                   {t("buttons.add")}
@@ -155,13 +155,14 @@ export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
                 {themes.map((theme) => (
                   <div
                     key={theme}
-                    className="flex items-center gap-2 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-100 px-3 py-1 rounded-full text-sm"
+                    className="flex items-center gap-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-100 pl-3 rounded-full text-sm"
                   >
                     {theme}
                     <button
                       type="button"
                       onClick={() => removeTheme(theme)}
-                      className="text-blue-600 dark:text-blue-300 hover:text-blue-800 dark:hover:text-blue-100"
+                      aria-label={t("buttons.removeTheme", { theme })}
+                      className="h-11 w-11 rounded-full text-blue-800 dark:text-blue-100"
                       disabled={loading}
                     >
                       ✕
@@ -176,9 +177,10 @@ export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
               <button
                 type="button"
                 onClick={() => setShowAdvanced(!showAdvanced)}
-                className="text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-2"
+                aria-expanded={showAdvanced}
+                className="min-h-11 text-sm font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-2"
               >
-                <span>{showAdvanced ? "▼" : "▶"}</span>
+                <span aria-hidden>{showAdvanced ? "▼" : "▶"}</span>
                 {t("buttons.advancedOptions")}
               </button>
 
@@ -186,17 +188,18 @@ export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
                 <div className="mt-4 space-y-4">
                   {/* Confidence Threshold */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                    <label htmlFor="slideshow-confidence" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                       {t("fields.confidenceThreshold")} ({(confidenceThreshold * 100).toFixed(0)}%)
                     </label>
                     <input
+                id="slideshow-confidence"
                       type="range"
                       min="0"
                       max="1"
                       step="0.05"
                       value={confidenceThreshold}
                       onChange={(e) => setConfidenceThreshold(parseFloat(e.target.value))}
-                      className="w-full"
+                      className="h-11 w-full accent-blue-600"
                       disabled={loading}
                     />
                     <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
@@ -206,17 +209,18 @@ export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
 
                   {/* Duration per Image */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                    <label htmlFor="slideshow-duration" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                       {t("fields.durationPerImage")} ({durationPerImage.toFixed(1)}s)
                     </label>
                     <input
+                id="slideshow-duration"
                       type="range"
                       min="1"
                       max="10"
                       step="0.5"
                       value={durationPerImage}
                       onChange={(e) => setDurationPerImage(parseFloat(e.target.value))}
-                      className="w-full"
+                      className="h-11 w-full accent-blue-600"
                       disabled={loading}
                     />
                   </div>
@@ -226,7 +230,7 @@ export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
 
             {/* Error Message */}
             {error && (
-              <div className="p-3 bg-red-50 dark:bg-red-900 border border-red-200 dark:border-red-700 rounded-lg text-red-700 dark:text-red-100 text-sm">
+              <div role="alert" className="p-3 bg-red-50 dark:bg-red-900 border border-red-200 dark:border-red-700 rounded-lg text-red-700 dark:text-red-100 text-sm">
                 {error}
               </div>
             )}
@@ -235,7 +239,7 @@ export default function SlideshowLanding({ onStart }: SlideshowLandingProps) {
             <button
               type="submit"
               disabled={loading || themes.length === 0}
-              className="w-full py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? t("buttons.generating") : t("buttons.generate")}
             </button>

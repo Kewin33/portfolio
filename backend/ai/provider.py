@@ -9,6 +9,7 @@ import requests
 
 FIRST_WORD = 40  # seconds. Morpheus needed about 25 when tested; the links are shown long before.
 WHOLE_ANSWER = 70
+RETRY_PAUSE = 1.5
 
 
 class ProviderError(RuntimeError):
@@ -20,6 +21,20 @@ def configured() -> bool:
 
 
 def stream(messages: list[dict[str, Any]], max_tokens: int = 500) -> Iterator[str]:
+    """Yields the answer in pieces. The service sometimes refuses a request and takes the same one a moment later."""
+    begun = False
+    try:
+        for text in _stream(messages, max_tokens):
+            begun = True
+            yield text
+    except ProviderError as exc:
+        if begun or str(exc) in ("too slow", "ReadTimeout", "HTTP 401", "HTTP 403"):
+            raise
+        time.sleep(RETRY_PAUSE)
+        yield from _stream(messages, max_tokens)
+
+
+def _stream(messages: list[dict[str, Any]], max_tokens: int) -> Iterator[str]:
     started = time.monotonic()
     try:
         with requests.post(

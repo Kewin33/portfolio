@@ -17,9 +17,9 @@ export default function SlideshowOutput({ job, onReset }: SlideshowOutputProps) 
   const [duration, setDuration] = useState(0);
 
   const videoPath = job.result?.video_path || "";
-  const directDriveUrl = (job.result as any)?.video_view_url || "";
-  const downloadPath = (job.result as any)?.video_download_path || videoPath || directDriveUrl;
-  const metadata = (job.result?.metadata ?? {}) as Record<string, any>;
+  const directDriveUrl = job.result?.video_view_url || "";
+  const downloadPath = job.result?.video_download_path || videoPath || directDriveUrl;
+  const metadata = (job.result?.metadata ?? {}) as { title?: string; images_processed?: number; themes?: string[] };
 
   useEffect(() => {
     const video = videoRef.current;
@@ -87,18 +87,17 @@ export default function SlideshowOutput({ job, onReset }: SlideshowOutputProps) 
       link.download = `${metadata.title || "slideshow"}.mp4`;
       link.click();
       window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error("Download failed:", error);
+    } catch {
       alert(t("errors.downloadFailed"));
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 p-6">
+    <div className="rounded-3xl bg-gradient-to-br from-slate-50 to-slate-100 p-3 sm:p-6 dark:from-slate-900 dark:to-slate-800">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
             {t("title")}
           </h2>
           <p className="text-slate-600 dark:text-slate-400">
@@ -138,8 +137,8 @@ export default function SlideshowOutput({ job, onReset }: SlideshowOutputProps) 
                 <button
                   type="button"
                   onClick={togglePlayPause}
-                  className="p-2 rounded-full bg-blue-500 hover:bg-blue-600 text-white transition"
-                  aria-label={isPlaying ? "Pause" : "Play"}
+                  className="h-11 w-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white transition"
+                  aria-label={isPlaying ? t("buttons.pause") : t("buttons.play")}
                 >
                   {isPlaying ? "⏸" : "▶"}
                 </button>
@@ -154,6 +153,7 @@ export default function SlideshowOutput({ job, onReset }: SlideshowOutputProps) 
               <div className="space-y-2">
                 <input
                   type="range"
+                  aria-label={t("position")}
                   min="0"
                   max={duration}
                   value={currentTime}
@@ -163,7 +163,7 @@ export default function SlideshowOutput({ job, onReset }: SlideshowOutputProps) 
                       videoRef.current.currentTime = time;
                     }
                   }}
-                  className="w-full"
+                  className="h-11 w-full accent-blue-600"
                 />
                 <div className="flex justify-between text-xs text-slate-600 dark:text-slate-400">
                   <span>0:00</span>
@@ -224,13 +224,12 @@ export default function SlideshowOutput({ job, onReset }: SlideshowOutputProps) 
         )}
 
         {/* Actions */}
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
           <button
             type="button"
             onClick={handleDownload}
             disabled={!videoPath}
-            className="flex-1 py-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
-            aria-label={t("buttons.download")}
+            className="flex-1 py-3 bg-green-700 hover:bg-green-800 text-white font-semibold rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {t("buttons.download")}
           </button>
@@ -239,7 +238,6 @@ export default function SlideshowOutput({ job, onReset }: SlideshowOutputProps) 
             type="button"
             onClick={onReset}
             className="flex-1 py-3 bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-500 text-slate-900 dark:text-white font-semibold rounded-lg transition"
-            aria-label={t("buttons.createNew")}
           >
             {t("buttons.createNew")}
           </button>

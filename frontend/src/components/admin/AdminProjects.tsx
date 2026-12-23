@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from 'next-intl';
-import { toProjectImageSrc } from "@/utils/projectImages";
+import { toProjectImageSrc } from "@/lib/projectImages";
 import AdminImageModal from "./AdminImageModal";
 import AdminProjectForm from "./AdminProjectForm";
 import AdminProjectRow from "./AdminProjectRow";

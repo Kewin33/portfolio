@@ -1,8 +1,6 @@
 {
   "chess": {
     "slideshow": {
-      "title": "Slideshow Maker",
-      "description": "Create automatic slideshows from Google Drive photos with AI-powered theme classification.",
       "fields": {
         "videoTitle": "Video Title",
         "videoTitlePlaceholder": "e.g., 'KJEM 2024 Highlights'",
@@ -23,10 +21,12 @@
         "add": "Add",
         "generate": "Generate Slideshow",
         "generating": "Generating...",
-        "advancedOptions": "Advanced Options"
+        "advancedOptions": "Advanced Options",
+        "removeTheme": "Remove theme {theme}"
       },
       "errors": {
-        "submitFailed": "Failed to start generation."
+        "submitFailed": "Failed to start generation.",
+        "jobNotFound": "This job no longer exists. Please start it again."
       },
       "loading": {
         "title": "Generating slideshow...",
@@ -39,9 +39,10 @@
           "clusterClassification": "Assigning cluster themes",
           "pictureClassification": "Classifying picture themes",
           "finalClassification": "Final classification",
-          "generatingVideo": "Generating video",
-          "downloadedCount": "Downloaded {current} / {total} images"
-        }
+          "generatingVideo": "Generating video"
+        },
+        "waiting": "Waiting to start",
+        "downloadedCount": "Downloaded {current} / {total} images"
       },
       "output": {
         "title": "Slideshow Complete!",
@@ -55,18 +56,21 @@
         },
         "buttons": {
           "download": "Download",
-          "createNew": "Create New"
+          "createNew": "Create New",
+          "play": "Play",
+          "pause": "Pause"
         },
         "errors": {
           "downloadFailed": "Download failed."
-        }
+        },
+        "position": "Position in the video"
       }
     }
   },
   "ChessFreizeit": {
     "items": {
       "slideshowmaker": {
-        "title": "Slideshow Maker",
+        "title": "Slideshow maker",
         "subtitle": "Create themed photo slideshows from a public Google Drive folder"
       }
     }

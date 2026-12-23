@@ -1,6 +1,6 @@
 class StockfishWorker {
   worker: Worker;
-  onMessage: ((data: any) => void) | null;
+  onMessage: ((data: unknown) => void) | null;
 
   constructor() {
     const workerUrl = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/stockfish/stockfish-worker.js`;
@@ -9,11 +9,6 @@ class StockfishWorker {
     this.worker.onmessage = (e: MessageEvent) => {
       if (this.onMessage) this.onMessage(e.data);
     };
-  }
-
-  evaluate(fen: string, depth: number = 12) {
-    this.worker.postMessage(`position fen ${fen}`);
-    this.worker.postMessage(`go depth ${depth}`);
   }
 
   setOption(name: string, value: string | number | boolean) {

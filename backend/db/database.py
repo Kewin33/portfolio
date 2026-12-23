@@ -21,7 +21,7 @@ ADDED_COLUMNS = {
         "kind": "TEXT NOT NULL DEFAULT 'link' CHECK (kind IN ('link', 'embed', 'module'))",
         "status": "TEXT NOT NULL DEFAULT 'live' CHECK (status IN ('live', 'draft'))",
     },
-    "events": dict.fromkeys(("title_de", "place", "description_de"), _TEXT),
+    "events": dict.fromkeys(("title_de", "place", "place_de", "description_de"), _TEXT),
 }
 
 

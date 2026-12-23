@@ -14,20 +14,13 @@ interface UseStockfishAnalysisParams {
   enabled: boolean;
   depth: number;
   multiPv: number;
-  threads: number;
-  hashMb: number;
-  // fastMode removed
 }
-
-export type { EngineLine };
 
 export function useStockfishAnalysis({
   fen,
   enabled,
   depth,
   multiPv,
-  threads,
-  hashMb,
 }: UseStockfishAnalysisParams) {
   const workerRef = useRef<StockfishWorker | null>(null);
   const [engineDepth, setEngineDepth] = useState<number>(0);
@@ -39,6 +32,8 @@ export function useStockfishAnalysis({
   const [analysisSource, setAnalysisSource] = useState<'idle' | 'cloud' | 'local'>('idle');
   const runIdRef = useRef(0);
   const fenRef = useRef(fen);
+  // False until the engine has confirmed the current position, so that output of an older search is dropped.
+  const acceptRef = useRef(false);
 
   useEffect(() => {
     fenRef.current = fen;
@@ -67,9 +62,12 @@ export function useStockfishAnalysis({
       const text = data.trim();
 
       if (text === 'readyok') {
+        acceptRef.current = true;
         setIsReady(true);
         return;
       }
+
+      if (!acceptRef.current) return;
 
       if (text.startsWith('bestmove')) {
         setIsAnalyzing(false);
@@ -128,6 +126,8 @@ export function useStockfishAnalysis({
     runIdRef.current += 1;
     const runId = runIdRef.current;
     const abortController = new AbortController();
+    acceptRef.current = false;
+    workerRef.current?.stop();
 
     setTargetDepth(depth);
     setLinesMap({});
@@ -165,10 +165,9 @@ export function useStockfishAnalysis({
       setIsAnalyzing(true);
       setAnalysisSource('local');
       worker.worker.postMessage('ucinewgame');
-      worker.worker.postMessage(`setoption name Threads value ${threads}`);
-      worker.worker.postMessage(`setoption name Hash value ${hashMb}`);
       worker.worker.postMessage(`setoption name MultiPV value ${multiPv}`);
       worker.worker.postMessage(`position fen ${fen}`);
+      worker.worker.postMessage('isready');
       worker.worker.postMessage(`go depth ${depth}`);
     };
 
@@ -177,7 +176,7 @@ export function useStockfishAnalysis({
     return () => {
       abortController.abort();
     };
-  }, [enabled, fen, depth, multiPv, isReady, threads, hashMb]);
+  }, [enabled, fen, depth, multiPv, isReady]);
 
   useEffect(() => {
     return () => {

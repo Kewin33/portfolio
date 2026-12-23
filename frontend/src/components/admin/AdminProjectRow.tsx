@@ -2,7 +2,7 @@
 
 import { GripVertical } from "lucide-react";
 import { useTranslations } from 'next-intl';
-import { toProjectImageSrc } from "@/utils/projectImages";
+import { toProjectImageSrc } from "@/lib/projectImages";
 import type { Project } from "./projectTypes";
 
 export default function AdminProjectRow({

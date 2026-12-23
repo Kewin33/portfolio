@@ -1,121 +1,68 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { Chess } from 'chess.js';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import ChessBoardComponent from '@/components/chess/ChessBoard';
+import ChessBoard from '@/components/chess/ChessBoard';
 import AdminTreeGraph from '@/components/chess/puzzles/AdminTreeGraph';
+import PuzzleDashboard from '@/components/chess/puzzles/PuzzleDashboard';
 import { fetchAdminPuzzles, removePuzzle, reorderAdminPuzzles, savePuzzle } from '@/components/chess/puzzles/api';
+import {
+  appendNode,
+  cloneTree,
+  firstLineFromTree,
+  nodeAt,
+  nodesAlongPath,
+  normalizePuzzleTree,
+  removeNode,
+  replayFen,
+} from '@/components/chess/puzzles/tree';
 import { PuzzleItem, PuzzleMoveNode } from '@/components/chess/puzzles/types';
-import { firstLineFromTree, normalizePuzzleTree } from '@/components/chess/puzzles/tree';
+import { button, primaryButton } from '@/components/chess/styles';
 
-const START_FEN = '4k3/8/8/8/8/8/8/4K3 w - - 0 1';
+const EMPTY_BOARD_FEN = '4k3/8/8/8/8/8/8/4K3 w - - 0 1';
 
-interface AdminPuzzleStudioProps {
-  labels: {
-    title: string;
-    setupMode: string;
-    recordMode: string;
-    save: string;
-    delete: string;
-    dashboard: string;
-    saved: string;
-    loaded: string;
-  };
-  onChanged: () => Promise<void>;
-}
+type Status = { text: string; error?: boolean };
 
-export default function AdminPuzzleStudio({ labels, onChanged }: AdminPuzzleStudioProps) {
+export default function AdminPuzzleStudio({ onChanged }: { onChanged: () => Promise<void> }) {
   const t = useTranslations('ChessPuzzles.admin');
   const [items, setItems] = useState<PuzzleItem[]>([]);
-  const [status, setStatus] = useState('');
-  const [statusType, setStatusType] = useState<'idle' | 'success' | 'error'>('idle');
-
+  const [status, setStatus] = useState<Status>({ text: '' });
   const [id, setId] = useState<string | undefined>(undefined);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [enabled, setEnabled] = useState(true);
-
-  const [builderFen, setBuilderFen] = useState(START_FEN);
+  const [builderFen, setBuilderFen] = useState(EMPTY_BOARD_FEN);
   const [tree, setTree] = useState<PuzzleMoveNode[]>([]);
   const [selectedPath, setSelectedPath] = useState<number[]>([]);
   const [boardKey, setBoardKey] = useState(0);
   const [mode, setMode] = useState<'setup' | 'tree'>('setup');
-  const [draggingId, setDraggingId] = useState<string | null>(null);
 
-  const loadItems = async () => {
-    const data = await fetchAdminPuzzles();
-    setItems(data);
-  };
+  const loadItems = useCallback(() => fetchAdminPuzzles().then(setItems), []);
 
   useEffect(() => {
-    loadItems().catch(() => {
-      setStatus(t('failedToLoad'));
-      setStatusType('error');
-    });
-  }, []);
+    loadItems().catch(() => setStatus({ text: t('failedToLoad'), error: true }));
+  }, [loadItems, t]);
 
-  const cloneTree = (nodes: PuzzleMoveNode[]): PuzzleMoveNode[] =>
-    nodes.map((n) => ({ moveUci: n.moveUci, children: cloneTree(n.children || []) }));
+  const treeFen = useMemo(
+    () => replayFen(builderFen, nodesAlongPath(tree, selectedPath).map((node) => node.moveUci)),
+    [builderFen, selectedPath, tree],
+  );
 
-  const updateMoveAtPath = (path: number[], value: string) => {
-    setTree((prev) => {
-      const next = cloneTree(prev);
-      let cursor = next;
-      for (let i = 0; i < path.length; i += 1) {
-        const idx = path[i];
-        if (!cursor[idx]) return prev;
-        if (i === path.length - 1) {
-          cursor[idx].moveUci = value.toLowerCase().trim();
-        } else {
-          cursor = cursor[idx].children;
-        }
-      }
-      return next;
-    });
+  const resetBoard = () => setBoardKey((key) => key + 1);
+
+  const updateMove = (path: number[], value: string) => {
+    const next = cloneTree(tree);
+    const node = nodeAt(next, path);
+    if (!node) return;
+    node.moveUci = value.toLowerCase().trim();
+    setTree(next);
   };
 
-  const addRootMove = () => {
-    setTree((prev) => [...prev, { moveUci: '', children: [] }]);
-  };
-
-  const addChildAtPath = (path: number[]) => {
-    setTree((prev) => {
-      const next = cloneTree(prev);
-      let cursor = next;
-      for (let i = 0; i < path.length; i += 1) {
-        const idx = path[i];
-        if (!cursor[idx]) return prev;
-        if (i === path.length - 1) {
-          cursor[idx].children.push({ moveUci: '', children: [] });
-          setSelectedPath([...path, cursor[idx].children.length - 1]);
-        } else {
-          cursor = cursor[idx].children;
-        }
-      }
-      return next;
-    });
-  };
-
-  const removeAtPath = (path: number[]) => {
-    if (!path.length) return;
-    setTree((prev) => {
-      const next = cloneTree(prev);
-      if (path.length === 1) {
-        next.splice(path[0], 1);
-        return next;
-      }
-
-      let cursor = next;
-      for (let i = 0; i < path.length - 1; i += 1) {
-        const idx = path[i];
-        if (!cursor[idx]) return prev;
-        cursor = cursor[idx].children;
-      }
-      cursor.splice(path[path.length - 1], 1);
-      return next;
-    });
-    setSelectedPath([]);
+  const addMove = (parent: number[], moveUci: string) => {
+    const added = appendNode(tree, parent, { moveUci, children: [] });
+    if (!added) return;
+    setTree(added.tree);
+    setSelectedPath(added.path);
   };
 
   const loadForEdit = (item: PuzzleItem) => {
@@ -123,77 +70,17 @@ export default function AdminPuzzleStudio({ labels, onChanged }: AdminPuzzleStud
     setTitle(item.title || '');
     setDescription(item.description || '');
     setEnabled(item.enabled);
-    setBuilderFen(item.initialFen || START_FEN);
+    setBuilderFen(item.initialFen || EMPTY_BOARD_FEN);
     setTree(normalizePuzzleTree(item));
     setSelectedPath([]);
     setMode('setup');
-    setBoardKey((prev) => prev + 1);
-    setStatus(labels.loaded);
-    setStatusType('success');
+    resetBoard();
+    setStatus({ text: t('loaded') });
   };
 
-  const parseUci = (uci: string) => ({
-    from: uci.slice(0, 2),
-    to: uci.slice(2, 4),
-    promotion: uci.length > 4 ? uci[4] : undefined,
-  });
-
-  const movesFromPath = (nodes: PuzzleMoveNode[], path: number[]): string[] => {
-    const out: string[] = [];
-    let cursor = nodes;
-    for (const idx of path) {
-      if (!cursor[idx]) break;
-      out.push(cursor[idx].moveUci);
-      cursor = cursor[idx].children || [];
-    }
-    return out;
-  };
-
-  const treeFen = useMemo(() => {
-    const game = new Chess(builderFen || START_FEN);
-    const pathMoves = movesFromPath(tree, selectedPath);
-    for (const uci of pathMoves) {
-      if (!uci || uci.length < 4) break;
-      const res = game.move(parseUci(uci));
-      if (!res) break;
-    }
-    return game.fen();
-  }, [builderFen, selectedPath, tree]);
-
-  const appendMoveAtPath = (path: number[], moveUci: string) => {
-    const normalized = moveUci.toLowerCase().trim();
-    if (!normalized) return;
-
-    setTree((prev) => {
-      if (!path.length) {
-        const rootIndex = prev.length;
-        const next = [...cloneTree(prev), { moveUci: normalized, children: [] }];
-        setSelectedPath([rootIndex]);
-        setBoardKey((k) => k + 1);
-        return next;
-      }
-
-      const next = cloneTree(prev);
-      let cursor = next;
-      for (let i = 0; i < path.length; i += 1) {
-        const idx = path[i];
-        if (!cursor[idx]) return prev;
-        if (i === path.length - 1) {
-          cursor[idx].children.push({ moveUci: normalized, children: [] });
-          const newPath = [...path, cursor[idx].children.length - 1];
-          setSelectedPath(newPath);
-          setBoardKey((k) => k + 1);
-        } else {
-          cursor = cursor[idx].children;
-        }
-      }
-      return next;
-    });
-  };
-
-  const onSave = async () => {
-    const existing = id ? items.find((it) => it.id === id) : undefined;
-    const fallbackOrder = items.length ? Math.max(...items.map((it) => it.roadmapOrder || 0)) + 1 : 1;
+  const save = async () => {
+    const existing = id ? items.find((item) => item.id === id) : undefined;
+    const lastOrder = items.length ? Math.max(...items.map((item) => item.roadmapOrder || 0)) : 0;
     const item = await savePuzzle({
       id,
       title,
@@ -201,203 +88,137 @@ export default function AdminPuzzleStudio({ labels, onChanged }: AdminPuzzleStud
       initialFen: builderFen,
       solutionUci: firstLineFromTree(tree),
       solutionTree: tree,
-      roadmapOrder: existing?.roadmapOrder || fallbackOrder,
+      roadmapOrder: existing?.roadmapOrder || lastOrder + 1,
       enabled,
     });
     setId(item.id);
-    setStatus(labels.saved);
-    setStatusType('success');
+    setStatus({ text: t('saved') });
     await loadItems();
     await onChanged();
   };
 
-  const onReorderDrop = async (targetId: string) => {
-    if (!draggingId || draggingId === targetId) return;
-    const sourceIndex = items.findIndex((it) => it.id === draggingId);
-    const targetIndex = items.findIndex((it) => it.id === targetId);
-    if (sourceIndex < 0 || targetIndex < 0) return;
-
-    const next = [...items];
-    const [moved] = next.splice(sourceIndex, 1);
-    next.splice(targetIndex, 0, moved);
-
+  const reorder = async (next: PuzzleItem[]) => {
     setItems(next);
-    setDraggingId(null);
     try {
-      const reordered = await reorderAdminPuzzles(next.map((it) => it.id));
-      setItems(reordered);
-      setStatus(t('orderSaved'));
-      setStatusType('success');
+      setItems(await reorderAdminPuzzles(next.map((item) => item.id)));
+      setStatus({ text: t('orderSaved') });
       await onChanged();
     } catch {
-      setStatus(t('orderSaveFailed'));
-      setStatusType('error');
+      setStatus({ text: t('orderSaveFailed'), error: true });
       await loadItems().catch(() => undefined);
     }
   };
 
-  const onDelete = async (puzzleId: string) => {
+  const remove = async (puzzleId: string) => {
     await removePuzzle(puzzleId);
     if (id === puzzleId) setId(undefined);
-    setStatusType('success');
+    setStatus({ text: '' });
     await loadItems();
     await onChanged();
   };
 
   return (
-    <section className="rounded-2xl border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 p-4 space-y-4">
-      <h2 className="text-xl font-semibold">{labels.title}</h2>
+    <section className="space-y-4 rounded-2xl border border-slate-300 bg-white/70 p-4 dark:border-slate-700 dark:bg-slate-900/70">
+      <h2 className="text-xl font-semibold">{t('title')}</h2>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-2">
           <input
-            className="w-full rounded border px-3 py-2 bg-transparent"
+            className="min-h-11 w-full rounded-lg border border-slate-300 bg-transparent px-3 dark:border-slate-700"
             placeholder={t('titlePlaceholder')}
+            aria-label={t('titlePlaceholder')}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
           <textarea
-            className="w-full rounded border px-3 py-2 bg-transparent"
+            className="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 dark:border-slate-700"
             placeholder={t('descriptionPlaceholder')}
+            aria-label={t('descriptionPlaceholder')}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
-          <div>
-            <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />
-              {t('enabled')}
-            </label>
-          </div>
+          <label className="flex min-h-11 items-center gap-2 text-sm">
+            <input type="checkbox" className="h-5 w-5" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />
+            {t('enabled')}
+          </label>
         </div>
 
         <div className="space-y-2">
           <div className="flex flex-wrap gap-2">
-            <button
-              className={`rounded border px-3 py-2 ${mode === 'setup' ? 'bg-blue-600 text-white border-blue-600' : ''}`}
-              onClick={() => {
-                setMode('setup');
-                setBoardKey((k) => k + 1);
-              }}
-            >
-              {labels.setupMode}
-            </button>
-            <button
-              className={`rounded border px-3 py-2 ${mode === 'tree' ? 'bg-blue-600 text-white border-blue-600' : ''}`}
-              onClick={() => {
-                setMode('tree');
-                setBoardKey((k) => k + 1);
-              }}
-            >
-              {labels.recordMode}
-            </button>
+            {(['setup', 'tree'] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                className={mode === value ? primaryButton : button}
+                aria-pressed={mode === value}
+                onClick={() => {
+                  setMode(value);
+                  resetBoard();
+                }}
+              >
+                {t(value === 'setup' ? 'setupMode' : 'recordMode')}
+              </button>
+            ))}
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <button className="rounded border px-3 py-2" onClick={addRootMove}>
+            <button type="button" className={button} onClick={() => setTree((prev) => [...prev, { moveUci: '', children: [] }])}>
               {t('addCriticalMove')}
             </button>
             {!!selectedPath.length && (
-              <button className="rounded border px-3 py-2" onClick={() => addChildAtPath(selectedPath)}>
+              <button type="button" className={button} onClick={() => addMove(selectedPath, '')}>
                 {t('addDeeper')}
               </button>
             )}
           </div>
 
-          <button
-            className="rounded border px-3 py-2 bg-blue-600 text-white"
-            onClick={() =>
-              onSave().catch(() => {
-                setStatus(t('saveFailed'));
-                setStatusType('error');
-              })
-            }
-          >
-            {labels.save}
+          <button type="button" className={primaryButton} onClick={() => save().catch(() => setStatus({ text: t('saveFailed'), error: true }))}>
+            {t('save')}
           </button>
-          <div
-            className={`text-sm ${
-              statusType === 'error'
-                ? 'text-rose-600'
-                : statusType === 'success'
-                  ? 'text-emerald-600'
-                  : 'text-slate-600 dark:text-slate-300'
-            }`}
-          >
-            {status}
-          </div>
+          <p role="status" className={`text-sm ${status.error ? 'text-red-700 dark:text-red-400' : 'text-emerald-700 dark:text-emerald-400'}`}>
+            {status.text}
+          </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-        <div className="rounded-xl border border-slate-300 dark:border-slate-700 p-3 max-h-[520px] overflow-auto">
-          <div className="text-sm font-semibold mb-2">{t('criticalMoveTree')}</div>
-          <div className="text-xs text-slate-600 mb-2 dark:text-slate-300">{t('criticalMoveTreeHint')}</div>
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <div className="max-h-[520px] overflow-auto rounded-xl border border-slate-300 p-3 dark:border-slate-700">
+          <p className="mb-2 text-sm font-semibold">{t('criticalMoveTree')}</p>
+          <p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{t('criticalMoveTreeHint')}</p>
           <AdminTreeGraph
             nodes={tree}
             selectedPath={selectedPath}
             onSelectPath={setSelectedPath}
-            onUpdateMove={updateMoveAtPath}
-            onAddChild={addChildAtPath}
-            onRemove={removeAtPath}
+            onUpdateMove={updateMove}
+            onAddChild={(path) => addMove(path, '')}
+            onRemove={(path) => {
+              setTree(removeNode(tree, path));
+              setSelectedPath([]);
+            }}
           />
         </div>
-        <div className="rounded-xl border border-slate-300 dark:border-slate-700 overflow-hidden">
-          <ChessBoardComponent
-            key={`mode-${mode}-${treeFen}-${builderFen}-${boardKey}`}
+        <div className="overflow-hidden rounded-xl border border-slate-300 dark:border-slate-700">
+          <ChessBoard
+            key={`${mode}-${treeFen}-${builderFen}-${boardKey}`}
             initialFen={mode === 'setup' ? builderFen : treeFen}
-            showSidebar={false}
-            showFenPgnPanel={false}
-            showAnalysisTools={false}
-            autoEnableSetupMode={mode === 'setup'}
-            onPositionChange={(nextFen) => {
-              if (mode === 'setup') setBuilderFen(nextFen);
+            showPanels={false}
+            initialEditMode={mode === 'setup'}
+            onPositionChange={(fen) => {
+              if (mode === 'setup') setBuilderFen(fen);
             }}
-            onMoveDetailed={(move) => {
-              if (mode !== 'tree') return;
-              appendMoveAtPath(selectedPath, move.uci);
+            onMove={(move) => {
+              if (mode === 'tree') addMove(selectedPath, move.uci);
             }}
           />
         </div>
       </div>
 
-      <div className="pt-2 border-t border-slate-200 dark:border-slate-700">
-        <h3 className="font-semibold mb-2">{labels.dashboard}</h3>
-        <div className="space-y-2 max-h-64 overflow-auto pr-2">
-          {items.map((item) => (
-            <div
-              key={item.id}
-              draggable
-              onDragStart={() => setDraggingId(item.id)}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={() => {
-                void onReorderDrop(item.id);
-              }}
-              className={`flex items-center justify-between rounded border border-slate-200 dark:border-slate-700 px-3 py-2 cursor-move ${draggingId === item.id ? 'opacity-60' : ''}`}
-            >
-              <div>
-                <div className="font-medium">{item.title}</div>
-                <div className="text-xs text-slate-600 dark:text-slate-300">#{item.roadmapOrder}</div>
-              </div>
-              <div className="flex gap-2">
-                <button className="rounded border px-2 py-1 text-sm" onClick={() => loadForEdit(item)}>
-                  {t('edit')}
-                </button>
-                <button
-                  className="rounded border px-2 py-1 text-sm text-rose-600"
-                  onClick={() =>
-                    onDelete(item.id).catch(() => {
-                      setStatus(t('deleteFailed'));
-                      setStatusType('error');
-                    })
-                  }
-                >
-                  {labels.delete}
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      <PuzzleDashboard
+        items={items}
+        onEdit={loadForEdit}
+        onDelete={(puzzleId) => remove(puzzleId).catch(() => setStatus({ text: t('deleteFailed'), error: true }))}
+        onReorder={reorder}
+      />
     </section>
   );
 }

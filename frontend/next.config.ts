@@ -10,6 +10,17 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: './',
   },
+  // Short addresses to type or to put on a poster.
+  async redirects() {
+    return Object.entries({
+      '/bingo': '/chess/kjem/bingo-generator',
+      '/umfrage': '/chess/kjem/umfrage',
+      '/analyse': '/chess/analysis',
+      '/analysis': '/chess/analysis',
+      '/puzzles': '/chess/puzzles',
+      '/lebenslauf': '/de/cv',
+    }).map(([source, destination]) => ({ source, destination, permanent: false }));
+  },
   async rewrites() {
     return [
       {

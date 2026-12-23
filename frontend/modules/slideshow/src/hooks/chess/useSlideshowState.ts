@@ -12,15 +12,11 @@ export interface SlideshowJob {
     total?: number;
     file?: string;
   };
-  debug?: {
-    lastPollAt?: string;
-    base?: string;
-    pollCount?: number;
-    lastError?: string;
-  };
   error?: string;
   result?: {
     video_path: string;
+    video_view_url?: string;
+    video_download_path?: string;
     duration: number;
     metadata: Record<string, unknown>;
     images?: Array<{
@@ -59,77 +55,43 @@ interface SlideshowApiStatus {
   message?: string;
 }
 
-const mapStatus = (api: SlideshowApiStatus, debug?: SlideshowJob["debug"]): SlideshowJob => ({
+const mapStatus = (api: SlideshowApiStatus): SlideshowJob => ({
   jobId: api.job_id,
   status: api.status,
   progress: api.progress,
   error: api.message,
-  debug,
 });
+
+/** The slideshow service. Locally it always is the one on this machine. */
+function getBase() {
+  const local = typeof window !== "undefined" && ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+  if (local) return "http://localhost:8000";
+  return process.env.NEXT_PUBLIC_BACKEND_URL ?? "";
+}
+
+export async function cancelJobApi(jobId: string) {
+  const response = await fetch(`${getBase()}/api/chess/slideshow/cancel/${jobId}`, { method: "POST" });
+  if (!response.ok) throw new Error("Cancel failed");
+}
+
+async function getResult(jobId: string) {
+  const response = await fetch(`${getBase()}/api/chess/slideshow/result/${jobId}?t=${Date.now()}`, { cache: "no-store" });
+  if (!response.ok) throw new Error("Result not ready");
+  return response.json();
+}
 
 export function useSlideshowState() {
   const [currentJob, setCurrentJob] = useState<SlideshowJob | null>(null);
   const currentJobRef = useRef<SlideshowJob | null>(null);
-  const [formData, setFormData] = useState<SlideshowFormData>({
-    videoTitle: "",
-    folderUrl: "",
-    themes: [],
-    confidenceThreshold: 0.3,
-    durationPerImage: 3,
-  });
-  const [pollCount, setPollCount] = useState(0);
-  const pollCountRef = useRef(0);
   const pollingRef = useRef(false);
-  const autoPollingRef = useRef(false);
 
   const updateCurrentJob = useCallback((job: SlideshowJob | null) => {
     currentJobRef.current = job;
     setCurrentJob(job);
   }, []);
 
-  const bumpPollCount = useCallback(() => {
-    pollCountRef.current += 1;
-    setPollCount(pollCountRef.current);
-    return pollCountRef.current;
-  }, []);
-
-  const getBase = () => {
-    let base = process.env.NEXT_PUBLIC_BACKEND_URL ?? "";
-    if (typeof window !== "undefined") {
-      const isLocal =
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1" ||
-        window.location.hostname === "::1";
-      // In local development, force local backend even if env var is set.
-      if (isLocal) {
-        return "http://localhost:8000";
-      }
-      if (!base && process.env.NODE_ENV === "development") {
-        base = "http://localhost:8000";
-      }
-    }
-    return base;
-  };
-
-  const getResult = useCallback(async (jobId: string) => {
-    const base = getBase();
-    console.debug("[slideshow] getResult request", { jobId, base });
-    const response = await fetch(`${base}/api/chess/slideshow/result/${jobId}?t=${Date.now()}`, {
-      cache: "no-store",
-    });
-    if (!response.ok) {
-      console.debug("[slideshow] getResult failed", { jobId, status: response.status });
-      throw new Error("Result not ready");
-    }
-    const payload = await response.json();
-    console.debug("[slideshow] getResult success", { jobId, payload });
-    return payload;
-  }, []);
-
   const startJob = useCallback(async (data: SlideshowFormData) => {
-    const base = getBase();
-    console.debug("[slideshow] startJob request", { base, data });
-    const response = await fetch(`${base}/api/chess/slideshow/generate`, {
+    const response = await fetch(`${getBase()}/api/chess/slideshow/generate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -142,161 +104,50 @@ export function useSlideshowState() {
     });
 
     if (!response.ok) {
-      const error = await response.json();
-      console.debug("[slideshow] startJob failed", { status: response.status, error });
-      throw new Error(error.detail || "Failed to start job");
+      const error = await response.json().catch(() => ({}));
+      // An empty message makes the form show its own, translated text.
+      throw new Error(typeof error.detail === "string" ? error.detail : "");
     }
 
-    const api: SlideshowApiStatus = await response.json();
-    console.debug("[slideshow] startJob success", { api });
-    pollCountRef.current = 0;
-    setPollCount(0);
-    const job = mapStatus(api, { lastPollAt: new Date().toISOString(), base, pollCount: 0 });
+    const job = mapStatus(await response.json());
     updateCurrentJob(job);
-    setFormData(data);
     return job;
   }, [updateCurrentJob]);
 
   const pollStatus = useCallback(
     async (jobId: string) => {
-      if (pollingRef.current) {
-        return currentJobRef.current ?? {
-          jobId,
-          status: "pending",
-          progress: { step: "queued", percent: 0 },
-        };
-      }
+      if (pollingRef.current) return currentJobRef.current;
       pollingRef.current = true;
-      const base = getBase();
-      console.debug("[slideshow] pollStatus request", { jobId, base });
       try {
-        const response = await fetch(`${base}/api/chess/slideshow/status/${jobId}?t=${Date.now()}`, {
+        const response = await fetch(`${getBase()}/api/chess/slideshow/status/${jobId}?t=${Date.now()}`, {
           cache: "no-store",
         });
-
-        if (!response.ok) {
-          console.debug("[slideshow] pollStatus failed", { jobId, status: response.status });
-          if (response.status === 404) {
-            const notFoundJob: SlideshowJob = {
-              jobId,
-              status: "error",
-              progress: { step: "error", percent: 0 },
-              error: "Job not found (server restart or stale job id)",
-            };
-            updateCurrentJob(notFoundJob);
-            return notFoundJob;
-          }
-          throw new Error("Failed to fetch status");
-        }
-
-        const api: SlideshowApiStatus = await response.json();
-        console.debug("[slideshow] pollStatus success", { jobId, api });
-        const nextPollCount = bumpPollCount();
-        const mapped = mapStatus(api, { lastPollAt: new Date().toISOString(), base, pollCount: nextPollCount, lastError: "" });
-
-        if (mapped.status === "completed") {
-          try {
-            const result = await getResult(mapped.jobId);
-            const enriched = { ...mapped, result };
-            updateCurrentJob(enriched);
-            return enriched;
-          } catch {
-            updateCurrentJob(mapped);
-            return mapped;
+        let next: SlideshowJob;
+        if (response.status === 404) {
+          // The service restarted or the job is too old.
+          next = { jobId, status: "error", progress: { step: "error", percent: 0 }, error: "jobNotFound" };
+        } else if (!response.ok) {
+          return currentJobRef.current;
+        } else {
+          next = mapStatus(await response.json());
+          if (next.status === "completed") {
+            next = { ...next, result: await getResult(jobId).catch(() => undefined) };
           }
         }
-        await new Promise((r) => setTimeout(r, 3000));
-        updateCurrentJob(mapped);
-        return mapped;
-      } catch (error) {
-        console.debug("[slideshow] pollStatus network error", { jobId, error });
-        // Keep current state and continue with next polling tick.
-        const nextJob = currentJobRef.current ?? {
-          jobId,
-          status: "pending",
-          progress: { step: "queued", percent: 0 },
-        };
-        const updated = {
-          ...nextJob,
-          debug: {
-            ...(nextJob.debug ?? {}),
-            lastError: String(error),
-            lastPollAt: new Date().toISOString(),
-            base,
-            pollCount: bumpPollCount(),
-          },
-        };
-        updateCurrentJob(updated);
-        return updated;
+        // A late answer must not bring back a job that was reset.
+        if (currentJobRef.current?.jobId === jobId) updateCurrentJob(next);
+        return next;
+      } catch {
+        // Network hiccup: keep the state, the next poll tries again.
+        return currentJobRef.current;
       } finally {
         pollingRef.current = false;
       }
     },
-    [bumpPollCount, getResult, updateCurrentJob],
+    [updateCurrentJob],
   );
 
-    const startAutoPoll = useCallback(
-      (jobId: string) => {
-        if (autoPollingRef.current) return;
-        autoPollingRef.current = true;
+  const reset = useCallback(() => updateCurrentJob(null), [updateCurrentJob]);
 
-        (async () => {
-          while (autoPollingRef.current) {
-            try {
-              const job = await pollStatus(jobId);
-              if (job.status === "completed" || job.status === "error") {
-                autoPollingRef.current = false;
-                break;
-              }
-            } catch (e) {
-              console.debug("[slideshow] autoPoll error", e);
-            }
-            await new Promise((r) => setTimeout(r, 3000));
-          }
-        })();
-      },
-      [pollStatus],
-    );
-
-    const stopAutoPoll = useCallback(() => {
-      autoPollingRef.current = false;
-    }, []);
-
-  const reset = useCallback(() => {
-    updateCurrentJob(null);
-    setFormData({
-      videoTitle: "",
-      folderUrl: "",
-      themes: [],
-      confidenceThreshold: 0.3,
-      durationPerImage: 3,
-    });
-  }, [updateCurrentJob]);
-
-  return { currentJob, formData, setFormData, startJob, pollStatus, getResult, reset, startAutoPoll, stopAutoPoll };
-}
-
-export async function cancelJobApi(jobId: string) {
-  const base = (() => {
-    let b = process.env.NEXT_PUBLIC_BACKEND_URL ?? "";
-    if (typeof window !== "undefined") {
-      const isLocal =
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1" ||
-        window.location.hostname === "::1";
-      if (isLocal) {
-        return "http://localhost:8000";
-      }
-      if (!b && process.env.NODE_ENV === "development") {
-        b = "http://localhost:8000";
-      }
-    }
-    return b;
-  })();
-
-  const resp = await fetch(`${base}/api/chess/slideshow/cancel/${jobId}`, {
-    method: "POST",
-  });
-  if (!resp.ok) throw new Error("Cancel failed");
-  return resp.json();
+  return { currentJob, startJob, pollStatus, reset };
 }

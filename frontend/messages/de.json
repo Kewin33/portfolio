@@ -1,33 +1,193 @@
 {
-  "Index": {
-    "title": "Willkommen zu meinem Portfolio",
+  "Meta": {
+    "title": "Alexander Chen, Informatiker in München",
+    "description": "Ich baue KI, die mit verschlüsselten Daten rechnet, Roboter und Werkzeuge für Schachspieler. Projekte zum Ausprobieren und Lebenslauf.",
+    "image": "KI auf verschlüsselten Daten, Roboter und Schach. Zum Ausprobieren."
+  },
+  "Home": {
     "hello": "Hey, ich heiße",
-    "rolePrefix": "Ich bin ein",
-    "roles": "Informatik-Student, Entwickler, Schachspieler, Musiker",
-    "about": {
-      "eyebrow": "Über mich",
-      "shortTitle": "## Bauen, Ausprobieren, Lernen — repeat.",
-      "imageAlt": "Porträt von Alexander Chen",
-      "shortBio": "Hey, ich bin Alex. Ich bin Informatik-Student, aktuell in München. Ich brenne fürs Erschaffen und Bauen und dafür, Ideen und Interessen miteinander zu kombinieren. Ich mag es, kreativ zu denken und non-triviale Lösungen für meine Probleme zu finden :) \n Heutzutage arbeite ich hauptsächlich an Web-Apps oder neuen Machine-Learning-Technologien, primär mit PyTorch oder Next.js. Es ist interessant, wie viele Dinge es da draußen gibt!",
-      "highlights": {
-        "student": "Informatik-Student",
-        "fullstack": "Full-Stack-Entwicklung",
-        "chess": "Schach & Strategie",
-        "music": "Musik & Kreativität"
+    "rolePrefix": "Ich bin",
+    "roles": "Informatiker, Entwickler, Schachspieler, Musiker",
+    "lead": "Ich studiere Informatik im Master an der TU München und baue KI, die Fragen beantwortet, ohne sie lesen zu können. Fast alles hier kannst du sofort ausprobieren.",
+    "toProjects": "Projekte ansehen",
+    "toCv": "Lebenslauf",
+    "factsLabel": "Einige Ergebnisse",
+    "facts": {
+      "thesis": {
+        "title": "Bachelorarbeit mit 1,7",
+        "text": "Über Märkte, in denen Programme für uns einkaufen"
+      },
+      "scholarship": {
+        "title": "Deutschlandstipendium",
+        "text": "2026/27, davor GenDev-Stipendium von CHECK24"
+      },
+      "maths": {
+        "title": "Preis im Bundeswettbewerb Mathematik",
+        "text": "Dazu 1. Preis im Landeswettbewerb"
+      },
+      "chess": {
+        "title": "Württembergischer Meister",
+        "text": "Im Schach, U18, 2022"
       }
     },
-    "projects": "Projekte",
-    "projectLoading": {
-      "title": "Projekte werden geladen...",
-      "renderCooldown": "Das dauert gerade etwas länger. Wahrscheinlich ist das der Render-Cooldown, das Aufwachen kann etwa 30 Sekunden brauchen."
+    "projectsTitle": "Projekte",
+    "projectsText": "Forschung, Roboter, Apps und Spiele. Jede Karte führt zur ganzen Geschichte.",
+    "moreProjects": "Und außerdem",
+    "mateTitle": "Findest du das Matt?",
+    "mateText": "Ein Zug genügt. Die Stellungen stammen aus echten Partien, jeden Tag beginnt eine andere.",
+    "aboutTitle": "Über mich",
+    "about1": "Ich bin Alex und lebe in München. Am liebsten bringe ich Dinge zusammen, die auf den ersten Blick nicht zusammengehören, zum Beispiel Schach und neuronale Netze oder Philosophie und Informatik.",
+    "about2": "Meistens baue ich Web-Apps und trainiere Modelle, vor allem mit Next.js und PyTorch. Nebenbei arbeite ich als Werkstudent bei Swiss Life und studiere Philosophie an der LMU.",
+    "about3": "Wenn der Rechner aus ist, spiele ich Schach oder Klavier und betreue Jugendfreizeiten. Einige Werkzeuge auf dieser Seite sind genau dafür entstanden.",
+    "logoAlt": "Logo Kewin33, mein Name in Spielen und auf GitHub"
+  },
+  "Board": {
+    "label": "Seiten als Schachfiguren",
+    "help": "Jede Figur ist eine Seite. Zieh los!"
+  },
+  "Mate": {
+    "white": "Weiß setzt in einem Zug matt.",
+    "black": "Schwarz setzt in einem Zug matt.",
+    "wrong": "Noch kein Matt, der König kommt davon.",
+    "solved": "{count, plural, one {Matt! Sauber gesehen.} other {Matt! Schon # gelöst.}}",
+    "next": "Nächste Stellung",
+    "again": "Noch einmal",
+    "hint": "Tipp zeigen",
+    "game": "Partie auf Lichess ansehen",
+    "pieces": {
+      "wk": "weißer König",
+      "wq": "weiße Dame",
+      "wr": "weißer Turm",
+      "wb": "weißer Läufer",
+      "wn": "weißer Springer",
+      "wp": "weißer Bauer",
+      "bk": "schwarzer König",
+      "bq": "schwarze Dame",
+      "br": "schwarzer Turm",
+      "bb": "schwarzer Läufer",
+      "bn": "schwarzer Springer",
+      "bp": "schwarzer Bauer"
+    }
+  },
+  "Encrypt": {
+    "title": "Was, wenn der Server das hier nicht lesen könnte?",
+    "text": "Mit vollhomomorpher Verschlüsselung rechnet ein Server mit deinen Daten, sieht aber nur Zeichensalat. Drück den Knopf und sieh diese Seite mit seinen Augen.",
+    "button": "Seite verschlüsseln",
+    "more": "So funktioniert es",
+    "bar": "So sieht der Server deine Daten. Den Schlüssel hast nur du.",
+    "honest": "Nachgestellt mit Zufallszeichen, nur in deinem Browser.",
+    "unlock": "Entschlüsseln"
+  },
+  "Footer": {
+    "label": "Kontakt",
+    "mail": "E-Mail",
+    "donate": "Kaffee spendieren"
+  },
+  "Hubs": {
+    "chessTitle": "Schach",
+    "chessText": "Nimm eine Figur und leg los.",
+    "campTitle": "Schachfreizeit",
+    "campText": "Kleine Helfer für unsere Jugendfreizeiten. Bingo kann jeder benutzen."
+  },
+  "Problems": {
+    "errorTitle": "Der Server schläft noch",
+    "errorText": "Er wacht gerade auf. In etwa einer Minute klappt es.",
+    "again": "Noch einmal versuchen",
+    "missingTitle": "Dieses Feld ist leer",
+    "missingText": "Die Seite gibt es nicht. Von hier kommst du weiter:"
+  },
+  "Palette": {
+    "open": "Seiten und Befehle suchen",
+    "short": "Suchen",
+    "key": "Strg K",
+    "placeholder": "Wohin willst du?",
+    "results": "Treffer",
+    "nothing": "Nichts gefunden. Tipp noch etwas weiter, dann kannst du die KI fragen.",
+    "ask": "Die KI fragen: „{query}“",
+    "askHint": "Antwortet mit dem, was auf dieser Seite steht",
+    "commands": {
+      "pdf": {
+        "label": "Lebenslauf als PDF",
+        "hint": "Öffnet die aktuelle Fassung"
+      },
+      "mail": {
+        "label": "Alex schreiben",
+        "hint": "Öffnet dein Mailprogramm"
+      },
+      "theme": {
+        "label": "Hell oder dunkel",
+        "hint": "Wechselt die Farben"
+      },
+      "language": {
+        "label": "Switch to English",
+        "hint": "Diese Seite auf Englisch"
+      },
+      "encrypt": {
+        "label": "Seite verschlüsseln",
+        "hint": "Sieh die Seite mit den Augen des Servers"
+      },
+      "terminal": {
+        "label": "Terminal öffnen",
+        "hint": "Für alle, die lieber tippen"
+      }
+    }
+  },
+  "Terminal": {
+    "welcome": "Willkommen. Tipp help, wenn du nicht weiterweißt.",
+    "input": "Befehl",
+    "close": "Terminal schließen",
+    "help": "whoami          wer hier wohnt\nls              alle Seiten\nopen <seite>    Seite öffnen, zum Beispiel open bingo\ncv              Lebenslauf als PDF\nencrypt         Seite verschlüsseln\nknights         besser nicht\nsudo hire alex  gute Idee\nclear, exit     aufräumen, gehen",
+    "whoami": "Alexander Chen. Master Informatik an der TU München, Werkstudent bei Swiss Life,\nWürttembergischer U18-Meister im Schach 2022.",
+    "noPage": "Keine Seite namens {name}. ls zeigt alle.",
+    "opening": "Öffne {name} …",
+    "hire": "Zugriff gewährt. Schreib an qingzhi1002@gmail.com, Alex freut sich.",
+    "sudo": "Du stehst nicht in der sudoers-Datei. Der Vorfall wird Stockfish gemeldet.\nVersuch es mit: sudo hire alex",
+    "rm": "Netter Versuch. Die Datenbank hat ein Backup.",
+    "vim": "Du bist jetzt in vim. Kleiner Scherz, hier kommst du wieder raus.",
+    "unknown": "{name}: Befehl nicht gefunden. help zeigt alle.",
+    "console": "Schön, dass du hier nachschaust. Der Code liegt auf https://github.com/Kewin33/portfolio\nTipp: Strg K, dann „Terminal“."
+  },
+  "CV": {
+    "title": "Lebenslauf",
+    "subtitle": "Studium, Arbeit und was dabei herausgekommen ist",
+    "view": "Ansicht",
+    "list": "Liste",
+    "timeline": "Zeitstrahl",
+    "download": "Als PDF",
+    "since": "seit",
+    "more": "{count, plural, one {Eine weitere Station zeigen} other {# weitere Stationen zeigen}}",
+    "less": "Nur das Wichtigste zeigen",
+    "filter": "Nach Bereich filtern",
+    "sections": {
+      "work": "Arbeit",
+      "education": "Studium und Schule",
+      "projects": "Projekte",
+      "awards": "Auszeichnungen",
+      "engagement": "Engagement und Schach"
     },
-    "otherProjects": "Weitere Projekte",
-    "otherProjectsNote": "Kleiner Hinweis: Das Portfolio ist noch im Aufbau — hier sind noch nicht alle Projekte. Ich werde nach und nach mehr hinzufügen.",
-    "adminPanel": "Admin Panel",
-    "scrollToAbout": "Zum Über-mich-Bereich scrollen",
-    "close": "Schließen",
-    "github": "GitHub",
-    "demo": "Demo"
+    "tags": {
+      "Work": "Arbeit",
+      "Studium": "Studium",
+      "Education": "Ausbildung",
+      "Project": "Projekte",
+      "Awards": "Auszeichnungen",
+      "Schach": "Schach",
+      "Soft Skills": "Engagement"
+    },
+    "profile": "Informatik-Masterstudent an der TU München. Schwerpunkte: Machine Learning, Sprachmodelle auf verschlüsselten Daten und Webentwicklung.",
+    "skillsTitle": "Technik",
+    "skills": "Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git",
+    "languagesTitle": "Sprachen",
+    "languages": "Deutsch und Chinesisch (Muttersprachen), Englisch (B2), Latein (B1)"
+  },
+  "Projects": {
+    "title": "Projekte",
+    "subtitle": "Was ich gebaut und erforscht habe. Manches kannst du gleich hier ausprobieren.",
+    "try": "Ausprobieren",
+    "read": "Mehr erfahren",
+    "demo": "Selbst ansehen",
+    "code": "Code auf GitHub",
+    "next": "Nächstes Projekt:"
   },
   "Navigation": {
     "label": "Hauptnavigation",
@@ -36,25 +196,11 @@
     "expand": "{name}: Unterseiten zeigen",
     "collapse": "{name}: Unterseiten ausblenden",
     "locked": "nur mit passender Rolle",
-    "home": "Startseite",
-    "timeline": "Zeitstrahl",
-    "cv": "CV",
-    "chess": "Schach",
-    "music": "Musik",
-    "studies": "Studium",
-    "sports": "Sport",
-    "hobbies": "Hobbies",
-    "portfolioTitle": "Mein Portfolio",
-    "roleLabel": "Rolle",
-    "lockedTitle": "Gesperrte Bereiche",
-    "lockedDescription": "Diese Bereiche sind noch in Entwicklung und aktuell nur für Admins freigeschaltet."
+    "title": "Wohin?",
+    "skip": "Zum Inhalt springen"
   },
   "Breadcrumb": {
-    "ariaLabel": "Brotkrumen-Navigation",
-    "puzzles": "Puzzles",
-    "admin": "Admin",
-    "profile": "Profil",
-    "survey": "Umfrage"
+    "ariaLabel": "Wo du gerade bist"
   },
   "Timeline": {
     "timelineEmpty": "Hier gibt es noch keine Einträge.",
@@ -87,59 +233,6 @@
     "loading": "Zeitstrahl wird geladen...",
     "events": {}
   },
-  "ChessPage": {
-    "title": "Schach & Lichess",
-    "subtitle": "Entdecke meinen Schachweg, Puzzles und Studien.",
-    "sections": {
-      "puzzlesTitle": "Puzzles",
-      "puzzlesDesc": "Interaktive Schachpuzzles-Sammlung",
-      "variantsTitle": "Varianten & Studien",
-      "variantsDesc": "Meine besten Partien aus Lichess",
-      "tournamentsTitle": "Turniere",
-      "tournamentsDesc": "Schachturnier-Tagebuch",
-      "freizeitTitle": "Schachfreizeit",
-      "freizeitDesc": "Tools und Erinnerungen aus Schachcamps",
-      "toolsTitle": "Tools",
-      "toolsDesc": "Nützliche Schach-Tools, Analyse-Utilities und Engines",
-      "analysisTitle": "Analysebrett",
-      "analysisDesc": "Interaktives Brett, FEN/PGN und Stockfish-Analyse",
-      "collectionTitle": "Sammlung",
-      "collectionDesc": "Gespeicherte Partien, Puzzles und kommentierte Studien"
-    },
-    "studyTitle": "Aktuelles Studien-Beispiel",
-    "studyPlaceholder": "Lichess-Iframe-Platzhalter",
-    "boardTitle": "Interaktives Analysebrett",
-    "timelineTitle": "Aktuelle Zeitleiste",
-    "timelineLoading": "Zeitleiste wird geladen...",
-    "timelineEmpty": "Noch keine Ereignisse vorhanden."
-  },
-  "ChessFreizeit": {
-    "title": "Schachfreizeit",
-    "subtitle": "Tools und Erinnerungen aus Schachcamps",
-    "collectionTitle": "Tools",
-    "items": {
-      "analysisTitle": "Analysebrett",
-      "analysisDesc": "Interaktives Brett mit Engine-Analyse",
-      "openingsTitle": "Eröffnungs-Explorer",
-      "openingsDesc": "Eröffnungsvarianten durchsuchen und filtern",
-      "tacticsTitle": "Taktiktrainer",
-      "tacticsDesc": "Taktikaufgaben lösen und Fortschritt verfolgen",
-      "surveyTitle": "KJEM Umfrage Tool",
-      "surveyDesc": "Umfragen erstellen, Antworten pflegen und Ergebnisse auswerten",
-      "bingoTitle": "Bingo Generator",
-      "bingoDesc": "Fragen eingeben, KI-Vorschläge holen und Bingo-Karten als PDF erzeugen",
-      "slideshowTitle": "Slideshow Maker",
-      "slideshowDesc": "Erzeuge thematische Diashows aus Google-Drive-Fotos mit Musik und Video-Export",
-      "engineTitle": "Gegen Engine spielen",
-      "engineDesc": "Leichte Online-Stockfish-Oberfläche",
-      "slideshowmaker": {
-        "title": "Slideshow Maker",
-        "subtitle": "Erstelle thematische Foto-Diashows aus einem öffentlichen Google-Drive-Ordner"
-      },
-      "studyTitle": "Studienbibliothek",
-      "studyDesc": "Kommentierte Studien und Lesezeichen durchsuchen"
-    }
-  },
   "MusicPage": {
     "title": "Musik",
     "subtitle": "Meine eigenen Songs, Covers und Audio-Uploads",
@@ -169,13 +262,20 @@
     }
   },
   "AccountControls": {
-    "toggleTheme": "Theme wechseln",
-    "switchLanguage": "Sprache wechseln",
-    "dark": "Dunkel",
-    "light": "Hell",
-    "logout": "Logout",
-    "login": "Login",
-    "userFallback": "Benutzer"
+    "toDark": "Dunkle Farben",
+    "toLight": "Helle Farben",
+    "switchLanguage": "Switch to English",
+    "logout": "Abmelden",
+    "login": "Anmelden",
+    "userFallback": "Konto",
+    "account": "Konto von {name}",
+    "admin": "Verwaltung",
+    "roles": {
+      "pending": "Wartet auf Freischaltung",
+      "helper": "Helfer",
+      "friend": "Freund",
+      "admin": "Admin"
+    }
   },
   "Admin": {
     "tabs": {
@@ -290,54 +390,10 @@
     "passwordLabel": "Admin-Passwort",
     "submit": "Anmelden"
   },
-  "CV": {
-    "title": "CV",
-    "education": "Ausbildung",
-    "projects": "Projekte",
-    "hardskills": "Hard Skills",
-    "awards": "Auszeichnungen",
-    "softskills": "Soft Skills"
-  },
   "Module": {
-    "loading": "{name} wird geladen"
-  },
-  "Projects": {
-    "title": "Projekte",
-    "subtitle": "Zum Ausprobieren, Ansehen und Nachlesen.",
-    "try": "Ausprobieren",
-    "read": "Mehr erfahren",
-    "draft": "Entwurf, nur für dich sichtbar"
-  },
-  "ProjectStories": {
-    "open": "Projekt öffnen",
-    "sidequest": [
-      {
-        "title": "Die Idee",
-        "text": "Du beschreibst, worauf du Lust hast, zum Beispiel „Date bei Regen, nicht zu teuer“. Sidequest zeigt dir passende Orte auf einer Karte. Start ist München."
-      },
-      {
-        "title": "Wie es funktioniert",
-        "text": "Die Orte stammen aus kurzen Videos. Ein Sprachmodell erkennt, welcher Ort gezeigt wird. Vorgeschlagen wird er erst, wenn mehrere Quellen ihn unabhängig empfehlen. Die Suche verbindet Filter, Entfernung und Bedeutung."
-      },
-      {
-        "title": "Stand",
-        "text": "Suche, Karte und Verwaltung laufen. Als Nächstes kommt eine geschlossene Beta."
-      }
-    ],
-    "imdl": [
-      {
-        "title": "Die Aufgabe",
-        "text": "Im Team bauen wir an der TUM einen mobilen Roboter, der seine Umgebung kartiert, sich darin bewegt und Gegenstände greift."
-      },
-      {
-        "title": "Mein Anteil",
-        "text": "Projektleitung und Software mit ROS 2."
-      },
-      {
-        "title": "Stand",
-        "text": "Der Roboter fährt in der Simulation einzelne Ziele an. Die vollständige Mission mit Greifen gelingt noch nicht."
-      }
-    ]
+    "loading": "{name} wird geladen",
+    "tag": "Eingebettet",
+    "tagHint": "Eine eigene kleine App. Klick öffnet sie allein."
   },
   "Chat": {
     "button": "Frag mich",
@@ -350,7 +406,6 @@
     "limit": "Das waren viele Fragen. Versuch es in ein paar Minuten noch einmal.",
     "unavailable": "Die KI ist gerade nicht erreichbar. Versuch es später noch einmal.",
     "unavailableWithPages": "Die KI ist gerade nicht erreichbar, aber diese Seiten passen:",
-    "projectOnHome": "{title} auf der Startseite",
     "examples": {
       "one": "Was baut Alex gerade?",
       "two": "Was studiert er und wo arbeitet er?",
@@ -368,7 +423,6 @@
       "impossible": "Dein Browser unterstützt das leider nicht.",
       "failed": "Der Download hat nicht geklappt."
     },
-    "nothing": "Dazu steht auf dieser Seite nichts. Frag mich nach Projekten, Studium, Arbeit oder Schach.",
     "writing": "Diese Seiten passen. Die Antwort schreibe ich noch, das kann eine halbe Minute dauern …"
   }
 }

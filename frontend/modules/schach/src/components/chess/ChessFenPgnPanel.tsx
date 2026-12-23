@@ -20,8 +20,9 @@ export default function ChessFenPgnPanel({
   return (
     <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 space-y-3 w-full">
       <div className="space-y-1">
-        <label className="text-xs uppercase tracking-wide text-slate-600 dark:text-slate-300">{t('fenLabel')}</label>
+        <label htmlFor="chess-fen" className="text-xs uppercase tracking-wide text-slate-600 dark:text-slate-300">{t('fenLabel')}</label>
         <textarea
+          id="chess-fen"
           value={inputFen}
           onChange={(e) => onInputFenChange(e.target.value)}
           className="w-full min-h-[72px] px-3 py-2 text-sm border rounded dark:bg-slate-800 dark:border-slate-700 font-mono"
@@ -30,8 +31,9 @@ export default function ChessFenPgnPanel({
       </div>
 
       <div className="space-y-1">
-        <label className="text-xs uppercase tracking-wide text-slate-600 dark:text-slate-300">{t('pgnLabel')}</label>
+        <label htmlFor="chess-pgn" className="text-xs uppercase tracking-wide text-slate-600 dark:text-slate-300">{t('pgnLabel')}</label>
         <textarea
+          id="chess-pgn"
           value={inputPgn}
           onChange={(e) => onInputPgnChange(e.target.value)}
           className="w-full min-h-[120px] px-3 py-2 text-sm border rounded dark:bg-slate-800 dark:border-slate-700 font-mono"

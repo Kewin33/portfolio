@@ -1,33 +1,193 @@
 {
-  "Index": {
-    "title": "Welcome to my Portfolio",
+  "Meta": {
+    "title": "Alexander Chen, computer scientist in Munich",
+    "description": "I build AI that computes on encrypted data, robots, and tools for chess players. Projects you can try, and my CV.",
+    "image": "AI on encrypted data, robots and chess. Try it yourself."
+  },
+  "Home": {
     "hello": "Hey, my name is",
-    "rolePrefix": "I'm a",
-    "roles": "CS Student, Developer, Chess Player, Musician",
-    "about": {
-      "eyebrow": "About Me",
-      "shortTitle": "## Building, experimenting, learning — repeat.",
-      "shortBio": "Hey, I am Alex. I'm a Computer Science student currently based in Munich, Germany. I'm passionate about creating, building, and combining ideas and interests. I like to think creatively and find non-trivial solutions to my problems :) \n These days, I primarily like to work on web apps or new machine learning technologies, mainly using PyTorch or Next.js. It's interesting how many things there are out there!",
-      "imageAlt": "Portrait of Alexander Chen",
-      "highlights": {
-        "student": "CS Student",
-        "fullstack": "Full-Stack Development",
-        "chess": "Chess & Strategy",
-        "music": "Music & Creativity"
+    "rolePrefix": "I am a",
+    "roles": "computer scientist, developer, chess player, musician",
+    "lead": "I am doing my master's in informatics at TU Munich, and I build AI that answers questions without being able to read them. You can try almost everything here right away.",
+    "toProjects": "See the projects",
+    "toCv": "CV",
+    "factsLabel": "Some results",
+    "facts": {
+      "thesis": {
+        "title": "Bachelor's thesis, graded 1.7",
+        "text": "On markets where software shops for us (best grade is 1.0)"
+      },
+      "scholarship": {
+        "title": "Deutschlandstipendium",
+        "text": "National scholarship 2026/27, before that CHECK24 GenDev"
+      },
+      "maths": {
+        "title": "Federal mathematics prize",
+        "text": "Plus a first prize at state level"
+      },
+      "chess": {
+        "title": "Chess champion of Württemberg",
+        "text": "Under 18, 2022"
       }
     },
-    "projects": "Projects",
-    "projectLoading": {
-      "title": "Loading projects...",
-      "renderCooldown": "This is taking longer than usual. It is likely the Render cooldown, and waking up can take around 30 seconds."
+    "projectsTitle": "Projects",
+    "projectsText": "Research, robots, apps and games. Every card leads to the whole story.",
+    "moreProjects": "And there is more",
+    "mateTitle": "Can you find the mate?",
+    "mateText": "One move is enough. The positions come from real games, and every day starts with a different one.",
+    "aboutTitle": "About me",
+    "about1": "I am Alex and I live in Munich. I like to combine things that do not seem to belong together, such as chess and neural networks, or philosophy and computer science.",
+    "about2": "Most of the time I build web apps and train models, mainly with Next.js and PyTorch. On the side I am a working student at Swiss Life and study philosophy at LMU.",
+    "about3": "Away from the computer I play chess or the piano and help run youth camps. Some of the tools on this site were made for exactly that.",
+    "logoAlt": "Kewin33 logo, my name in games and on GitHub"
+  },
+  "Board": {
+    "label": "Pages as chess pieces",
+    "help": "Every piece is a page. Your move!"
+  },
+  "Mate": {
+    "white": "White mates in one move.",
+    "black": "Black mates in one move.",
+    "wrong": "Not mate yet, the king gets away.",
+    "solved": "{count, plural, one {Checkmate! Well spotted.} other {Checkmate! # solved so far.}}",
+    "next": "Next position",
+    "again": "Try again",
+    "hint": "Show a hint",
+    "game": "See the game on Lichess",
+    "pieces": {
+      "wk": "white king",
+      "wq": "white queen",
+      "wr": "white rook",
+      "wb": "white bishop",
+      "wn": "white knight",
+      "wp": "white pawn",
+      "bk": "black king",
+      "bq": "black queen",
+      "br": "black rook",
+      "bb": "black bishop",
+      "bn": "black knight",
+      "bp": "black pawn"
+    }
+  },
+  "Encrypt": {
+    "title": "What if the server could not read this?",
+    "text": "With fully homomorphic encryption a server computes on your data and still sees nothing but gibberish. Press the button and look at this page through its eyes.",
+    "button": "Encrypt this page",
+    "more": "How it works",
+    "bar": "This is how the server sees your data. Only you hold the key.",
+    "honest": "A simulation with random characters, in your browser only.",
+    "unlock": "Decrypt"
+  },
+  "Footer": {
+    "label": "Contact",
+    "mail": "Email",
+    "donate": "Buy me a coffee"
+  },
+  "Hubs": {
+    "chessTitle": "Chess",
+    "chessText": "Pick a piece and start.",
+    "campTitle": "Chess camp",
+    "campText": "Small helpers for our youth camps. Bingo is open to everyone."
+  },
+  "Problems": {
+    "errorTitle": "The server is still asleep",
+    "errorText": "It is waking up. Try again in about a minute.",
+    "again": "Try again",
+    "missingTitle": "This square is empty",
+    "missingText": "There is no such page. These will take you further:"
+  },
+  "Palette": {
+    "open": "Search pages and commands",
+    "short": "Search",
+    "key": "Ctrl K",
+    "placeholder": "Where to?",
+    "results": "Results",
+    "nothing": "Nothing found. Type a little more and you can ask the AI.",
+    "ask": "Ask the AI: “{query}”",
+    "askHint": "Answers with what is written on this site",
+    "commands": {
+      "pdf": {
+        "label": "CV as a PDF",
+        "hint": "Opens the current version"
+      },
+      "mail": {
+        "label": "Write to Alex",
+        "hint": "Opens your mail program"
+      },
+      "theme": {
+        "label": "Light or dark",
+        "hint": "Switches the colours"
+      },
+      "language": {
+        "label": "Auf Deutsch wechseln",
+        "hint": "This page in German"
+      },
+      "encrypt": {
+        "label": "Encrypt this page",
+        "hint": "See the page through the eyes of the server"
+      },
+      "terminal": {
+        "label": "Open the terminal",
+        "hint": "For everyone who prefers typing"
+      }
+    }
+  },
+  "Terminal": {
+    "welcome": "Welcome. Type help if you are lost.",
+    "input": "Command",
+    "close": "Close the terminal",
+    "help": "whoami          who lives here\nls              all pages\nopen <page>     open a page, for example open bingo\ncv              CV as a PDF\nencrypt         encrypt this page\nknights         better not\nsudo hire alex  good idea\nclear, exit     tidy up, leave",
+    "whoami": "Alexander Chen. Master's student in informatics at TU Munich, working student at Swiss Life,\nchess champion of Württemberg U18 in 2022.",
+    "noPage": "No page called {name}. ls lists them all.",
+    "opening": "Opening {name} …",
+    "hire": "Access granted. Write to qingzhi1002@gmail.com, Alex will be happy.",
+    "sudo": "You are not in the sudoers file. This incident will be reported to Stockfish.\nTry: sudo hire alex",
+    "rm": "Nice try. The database has a backup.",
+    "vim": "You are now in vim. Just kidding, you can leave this one.",
+    "unknown": "{name}: command not found. help lists them all.",
+    "console": "Nice to see you down here. The code is on https://github.com/Kewin33/portfolio\nHint: Ctrl K, then “terminal”."
+  },
+  "CV": {
+    "title": "CV",
+    "subtitle": "Studies, work and what came out of it",
+    "view": "View",
+    "list": "List",
+    "timeline": "Timeline",
+    "download": "As a PDF",
+    "since": "since",
+    "more": "{count, plural, one {Show one more entry} other {Show # more entries}}",
+    "less": "Show only the essentials",
+    "filter": "Filter by area",
+    "sections": {
+      "work": "Work",
+      "education": "Education",
+      "projects": "Projects",
+      "awards": "Awards",
+      "engagement": "Volunteering and chess"
     },
-    "otherProjects": "Other Projects",
-    "otherProjectsNote": "Quick note: The portfolio is still a work in progress — not all projects are listed yet. I'll be adding more over time.",
-    "adminPanel": "Admin Panel",
-    "scrollToAbout": "Scroll to about section",
-    "close": "Close",
-    "github": "GitHub",
-    "demo": "Demo"
+    "tags": {
+      "Work": "Work",
+      "Studium": "University",
+      "Education": "Education",
+      "Project": "Projects",
+      "Awards": "Awards",
+      "Schach": "Chess",
+      "Soft Skills": "Volunteering"
+    },
+    "profile": "Master's student in informatics at TU Munich. Focus: machine learning, language models on encrypted data and web development.",
+    "skillsTitle": "Skills",
+    "skills": "Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git",
+    "languagesTitle": "Languages",
+    "languages": "German and Chinese (native), English (B2), Latin (B1)"
+  },
+  "Projects": {
+    "title": "Projects",
+    "subtitle": "What I have built and researched. Some of it you can try right here.",
+    "try": "Try it",
+    "read": "Read more",
+    "demo": "See it live",
+    "code": "Code on GitHub",
+    "next": "Next project:"
   },
   "Navigation": {
     "label": "Main navigation",
@@ -36,25 +196,11 @@
     "expand": "Show pages in {name}",
     "collapse": "Hide pages in {name}",
     "locked": "needs a matching role",
-    "home": "Home",
-    "timeline": "Timeline",
-    "cv": "CV",
-    "chess": "Chess",
-    "music": "Music",
-    "studies": "Studies",
-    "sports": "Sports",
-    "hobbies": "Hobbies",
-    "portfolioTitle": "My portfolio",
-    "roleLabel": "Role",
-    "lockedTitle": "Locked sections",
-    "lockedDescription": "These areas are still under development and are currently available to admins only."
+    "title": "Where to?",
+    "skip": "Skip to content"
   },
   "Breadcrumb": {
-    "ariaLabel": "Breadcrumb",
-    "puzzles": "Puzzles",
-    "admin": "Admin",
-    "profile": "Profile",
-    "survey": "Survey"
+    "ariaLabel": "Where you are"
   },
   "Timeline": {
     "timelineEmpty": "Nothing here yet.",
@@ -104,59 +250,6 @@
       }
     }
   },
-  "ChessPage": {
-    "title": "Chess",
-    "subtitle": "Explore my chess journey, puzzles, and studies.",
-    "sections": {
-      "puzzlesTitle": "Puzzles",
-      "puzzlesDesc": "Interactive chess puzzles collection",
-      "variantsTitle": "Variants & Studies",
-      "variantsDesc": "My best games embedded from Lichess",
-      "tournamentsTitle": "Tournaments",
-      "tournamentsDesc": "Chess tournament diary",
-      "freizeitTitle": "Chess Camp",
-      "freizeitDesc": "Tools and memories from chess camps",
-      "toolsTitle": "Tools",
-      "toolsDesc": "Useful chess tools, analysis utilities and engines",
-      "analysisTitle": "Analysis Board",
-      "analysisDesc": "Interactive board, FEN/PGN tools, and Stockfish analysis",
-      "collectionTitle": "Collection",
-      "collectionDesc": "Saved games, puzzles, and annotated studies"
-    },
-    "studyTitle": "Recent Study Example",
-    "studyPlaceholder": "Lichess Iframe Embed Placeholder",
-    "boardTitle": "Interactive Analysis Board",
-    "timelineTitle": "Recent Timeline",
-    "timelineLoading": "Loading timeline...",
-    "timelineEmpty": "No events yet."
-  },
-  "ChessFreizeit": {
-    "title": "Chess Camp",
-    "subtitle": "Tools and memories from chess camps",
-    "collectionTitle": "Tools",
-    "items": {
-      "analysisTitle": "Analysis Board",
-      "analysisDesc": "Interactive board with engine analysis",
-      "openingsTitle": "Opening Explorer",
-      "openingsDesc": "Search and filter opening lines",
-      "tacticsTitle": "Tactics Trainer",
-      "tacticsDesc": "Solve tactical puzzles and track progress",
-      "surveyTitle": "KJEM Survey Tool",
-      "surveyDesc": "Create surveys, maintain responses, and analyze results",
-      "bingoTitle": "Bingo Generator",
-      "bingoDesc": "Enter prompts, get AI suggestions, and export bingo cards as PDF",
-      "slideshowTitle": "Slideshow Maker",
-      "slideshowDesc": "Generate themed slideshows from Google Drive photos with music and video export",
-      "engineTitle": "Play vs Engine",
-      "engineDesc": "Lightweight online Stockfish interface",
-      "slideshowmaker": {
-        "title": "Slideshow Maker",
-        "subtitle": "Create themed photo slideshows from a public Google Drive folder"
-      },
-      "studyTitle": "Study Library",
-      "studyDesc": "Browse annotated studies and bookmarks"
-    }
-  },
   "MusicPage": {
     "title": "Music",
     "subtitle": "My original songs, covers, and audio uploads",
@@ -186,13 +279,20 @@
     }
   },
   "AccountControls": {
-    "toggleTheme": "Toggle theme",
-    "switchLanguage": "Switch language",
-    "dark": "Dark",
-    "light": "Light",
-    "logout": "Logout",
-    "login": "Login",
-    "userFallback": "user"
+    "toDark": "Dark colours",
+    "toLight": "Light colours",
+    "switchLanguage": "Auf Deutsch wechseln",
+    "logout": "Sign out",
+    "login": "Sign in",
+    "userFallback": "Account",
+    "account": "Account of {name}",
+    "admin": "Administration",
+    "roles": {
+      "pending": "Waiting for approval",
+      "helper": "Helper",
+      "friend": "Friend",
+      "admin": "Admin"
+    }
   },
   "Admin": {
     "tabs": {
@@ -307,54 +407,10 @@
     "passwordLabel": "Admin password",
     "submit": "Sign in"
   },
-  "CV": {
-    "title": "CV",
-    "education": "Education",
-    "projects": "Projects",
-    "hardskills": "Hard Skills",
-    "awards": "Awards",
-    "softskills": "Soft Skills"
-  },
   "Module": {
-    "loading": "Loading {name}"
-  },
-  "Projects": {
-    "title": "Projects",
-    "subtitle": "Things to try, look at and read about.",
-    "try": "Try it",
-    "read": "Read more",
-    "draft": "Draft, visible to you only"
-  },
-  "ProjectStories": {
-    "open": "Open project",
-    "sidequest": [
-      {
-        "title": "The idea",
-        "text": "Describe what you are in the mood for, such as “a rainy day date, not too expensive”. Sidequest shows matching places on a map. It starts in Munich."
-      },
-      {
-        "title": "How it works",
-        "text": "The places come from short videos. A language model works out which place is shown. It is only suggested once several sources recommend it independently. The search combines filters, distance and meaning."
-      },
-      {
-        "title": "Status",
-        "text": "Search, map and admin tools are running. A closed beta comes next."
-      }
-    ],
-    "imdl": [
-      {
-        "title": "The task",
-        "text": "As a team at TUM we are building a mobile robot that maps its surroundings, moves through them and picks up objects."
-      },
-      {
-        "title": "My part",
-        "text": "Project management and software with ROS 2."
-      },
-      {
-        "title": "Status",
-        "text": "In simulation the robot reaches single targets. The full mission with grasping does not succeed yet."
-      }
-    ]
+    "loading": "Loading {name}",
+    "tag": "Embedded",
+    "tagHint": "A small app of its own. Click to open it alone."
   },
   "Chat": {
     "button": "Ask me",
@@ -367,7 +423,6 @@
     "limit": "That was a lot of questions. Try again in a few minutes.",
     "unavailable": "The AI is not available right now. Please try again later.",
     "unavailableWithPages": "The AI is not available right now, but these pages match:",
-    "projectOnHome": "{title} on the home page",
     "examples": {
       "one": "What is Alex building right now?",
       "two": "What does he study and where does he work?",
@@ -385,7 +440,6 @@
       "impossible": "Your browser does not support this.",
       "failed": "The download did not work."
     },
-    "nothing": "This site has nothing on that. Ask me about projects, studies, work or chess.",
     "writing": "These pages match. I am still writing the answer, which can take half a minute …"
   }
 }

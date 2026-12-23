@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Popover } from 'radix-ui';
 import { ArrowRight, MessageCircle, Send, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { api } from '@/lib/api';
 import { ask, TooManyQuestions, type ChatMessage, type Source } from '@/lib/chat';
+import { listen } from '@/lib/signals';
 import LocalModel from './LocalModel';
 
-type Turn = { question: string; answer: string; sources: Source[]; state: 'thinking' | 'done' | 'nothing' | 'unavailable' | 'limit' };
+type Turn = { question: string; answer: string; sources: Source[]; state: 'thinking' | 'done' | 'unavailable' | 'limit' };
 
 export default function ChatWidget() {
   const t = useTranslations('Chat');
@@ -49,7 +50,7 @@ export default function ChatWidget() {
         await ask(question, history, locale, (event) => {
           if (event.type === 'sources') patch(() => ({ sources: event.items }));
           if (event.type === 'text') add(event.text);
-          if (event.type === 'unavailable' || event.type === 'nothing') patch(() => ({ state: event.type }));
+          if (event.type === 'unavailable') patch(() => ({ state: 'unavailable' }));
         }, running.current.signal);
       }
       patch((turn) => ({ state: turn.state === 'thinking' ? 'done' : turn.state }));
@@ -58,9 +59,16 @@ export default function ChatWidget() {
     }
   }
 
+  // Questions from the search arrive here.
+  const receive = useEffectEvent((question: string) => {
+    setOpen(true);
+    void send(question);
+  });
+  useEffect(() => listen('chat', receive), []);
+
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger className="fixed bottom-4 right-4 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-blue-600 px-5 font-medium text-white shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700">
+      <Popover.Trigger data-plain className="fixed bottom-3 right-4 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-blue-600 px-5 font-medium text-white shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700">
         {open ? <X size={20} /> : <MessageCircle size={20} />}
         <span>{t(open ? 'close' : 'button')}</span>
       </Popover.Trigger>
@@ -96,14 +104,13 @@ export default function ChatWidget() {
                 {turn.answer && <p className="whitespace-pre-wrap leading-relaxed">{turn.answer}</p>}
                 {turn.state === 'thinking' && !turn.answer && <p className="animate-pulse text-slate-600 dark:text-slate-300">{t(turn.sources.length ? 'writing' : 'thinking')}</p>}
                 {turn.state === 'limit' && <p>{t('limit')}</p>}
-                {turn.state === 'nothing' && <p>{t('nothing')}</p>}
                 {turn.state === 'unavailable' && <p>{t(turn.sources.length ? 'unavailableWithPages' : 'unavailable')}</p>}
                 {turn.sources.length > 0 && (
                   <ul className="flex flex-col items-start gap-1">
                     {turn.sources.map((source) => (
                       <li key={source.href}>
                         <Link href={source.href} className="group inline-flex min-h-11 items-center gap-2 font-medium text-blue-700 dark:text-blue-300">
-                          {source.href === '/#projects' ? t('projectOnHome', { title: source.title }) : source.title}
+                          {source.title}
                           <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                         </Link>
                       </li>

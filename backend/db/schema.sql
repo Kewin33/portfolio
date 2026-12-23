@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS events (
   title       TEXT NOT NULL,
   title_de    TEXT NOT NULL DEFAULT '',
   place       TEXT NOT NULL DEFAULT '',   -- organisation or city
+  place_de    TEXT NOT NULL DEFAULT '',   -- only if it differs
   description TEXT NOT NULL DEFAULT '',
   description_de TEXT NOT NULL DEFAULT '',
   start_date  TEXT NOT NULL,

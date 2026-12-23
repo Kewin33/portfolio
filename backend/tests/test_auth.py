@@ -71,7 +71,7 @@ def test_token_signed_with_the_old_public_key_is_refused(client):
 def test_every_changing_route_needs_a_login(client):
     from main import app
 
-    public = {"/api/auth/admin", "/api/users/register", "/api/users/login", "/api/users/global", "/api/ai/chat", "/api/chess/puzzles/{puzzle_id}/attempt"}
+    public = {"/api/auth/admin", "/api/users/register", "/api/users/login", "/api/users/global", "/api/ai/chat", "/api/ai/bingo", "/api/chess/puzzles/{puzzle_id}/attempt"}
     open_routes = []
     for route in app.routes:
         for method in getattr(route, "methods", set()) & {"POST", "PUT", "PATCH", "DELETE"}:

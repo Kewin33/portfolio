@@ -1,82 +1,38 @@
 "use client";
 
-import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/routing';
-import { LayoutGrid, BarChart3, PencilLine, Workflow, Compass } from 'lucide-react';
+import { BarChart3, Compass, LayoutGrid, PencilLine, Workflow } from 'lucide-react';
+import { Link, usePathname } from '@/i18n/routing';
+import { useUser } from '@/hooks/auth/useUser';
+import { hasAccess } from '@/lib/access';
+import { secondary } from './styles';
 
-const API_BASE =
-  (process.env.NEXT_PUBLIC_API_BASE as string) ||
-  (process.env.NEXT_PUBLIC_BACKEND_URL as string) ||
-  '';
+const ITEMS = [
+  { href: '/chess/kjem/umfrage', key: 'dashboard', Icon: LayoutGrid, access: 'public' },
+  { href: '/chess/kjem/umfrage/auswertung', key: 'analysis', Icon: BarChart3, access: 'public' },
+  { href: '/chess/kjem/umfrage/eingeben', key: 'data', Icon: PencilLine, access: 'admin' },
+  { href: '/chess/kjem/umfrage/schema', key: 'schema', Icon: Workflow, access: 'admin' },
+  { href: '/chess/kjem', key: 'backToKjem', Icon: Compass, access: 'public' },
+] as const;
 
 export default function SurveyQuickNav() {
   const t = useTranslations('SurveyTool.nav');
-  const [isAdmin, setIsAdmin] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const token = localStorage.getItem('token');
-    if (!token) return;
-
-    fetch(`${API_BASE}/api/auth/me`, {
-      headers: { Authorization: `Bearer ${token}` },
-      cache: 'no-store',
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => setIsAdmin(data?.role === 'admin'))
-      .catch(() => setIsAdmin(false));
-  }, []);
-
-  const items = useMemo(
-    () => [
-      {
-        href: '/chess/kjem/umfrage',
-        label: t('dashboard'),
-        icon: <LayoutGrid className="w-4 h-4" strokeWidth={2} />,
-        adminOnly: false,
-      },
-      {
-        href: '/chess/kjem/umfrage/auswertung',
-        label: t('analysis'),
-        icon: <BarChart3 className="w-4 h-4" strokeWidth={2} />,
-        adminOnly: false,
-      },
-      {
-        href: '/chess/kjem/umfrage/eingeben',
-        label: t('data'),
-        icon: <PencilLine className="w-4 h-4" strokeWidth={2} />,
-        adminOnly: true,
-      },
-      {
-        href: '/chess/kjem/umfrage/schema',
-        label: t('schema'),
-        icon: <Workflow className="w-4 h-4" strokeWidth={2} />,
-        adminOnly: true,
-      },
-      {
-        href: '/chess/kjem',
-        label: t('backToKjem'),
-        icon: <Compass className="w-4 h-4" strokeWidth={2} />,
-        adminOnly: false,
-      },
-    ],
-    [t]
-  );
+  const path = usePathname();
+  const { user } = useUser();
 
   return (
-    <section className="survey-shell mb-8">
-      <div className="survey-shell-badge">{t('externalHint')}</div>
-      <nav className="survey-shell-links" aria-label={t('label')}>
-        {items
-          .filter((item) => !item.adminOnly || isAdmin)
-          .map((item) => (
-            <Link key={item.href} href={item.href} className="survey-shell-link">
-              {item.icon}
-              <span>{item.label}</span>
-            </Link>
-          ))}
-      </nav>
-    </section>
+    <nav className="flex flex-wrap justify-center gap-2" aria-label={t('label')}>
+      {ITEMS.filter((item) => hasAccess(user?.role, item.access)).map(({ href, key, Icon }) => (
+        <Link
+          key={href}
+          href={href}
+          aria-current={path === href ? 'page' : undefined}
+          className={`${secondary} rounded-full aria-[current=page]:border-blue-600 aria-[current=page]:bg-blue-100 aria-[current=page]:text-blue-800 dark:aria-[current=page]:bg-blue-900 dark:aria-[current=page]:text-blue-100`}
+        >
+          <Icon size={16} aria-hidden />
+          {t(key)}
+        </Link>
+      ))}
+    </nav>
   );
 }

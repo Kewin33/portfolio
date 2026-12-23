@@ -1,23 +1,27 @@
 import json
+from pathlib import Path
 
 import pytest
 
 from ai import limits, provider, search
+from routers import ai
+
+
+SITE = Path(__file__).resolve().parents[2] / "frontend" / "src" / "content" / "site.json"
 
 
 @pytest.fixture(autouse=True)
-def fresh(db):
+def site(db, client, admin):
+    """The real public content, plus one deleted entry and one draft."""
     limits._visitors.clear()
     limits._day[:] = [0, 0]
+    ai._answers.clear()
     search._index = None
-    for i, (title, start, end, tags) in enumerate([
-        ("Master Informatics @ TUM", "2026-10-16", "2028-10-15", ["Education"]),
-        ("Working Student for SwissLife", "2026-05-01", "", ["Work"]),
-        ("WJEM 2022", "2022-04-20", "2022-04-24", ["Awards"]),
-        ("Geheim", "2022-04-20", "2022-04-24", ["Awards"]),
-    ]):
-        db.run(("INSERT INTO events (id, title, start_date, end_date, tags, deleted_at) VALUES (?, ?, ?, ?, ?, ?)",
-                [str(i), title, start, end, json.dumps(tags), "2023" if title == "Geheim" else None]))
+    content = json.loads(SITE.read_text(encoding="utf-8"))
+    secret = {"id": "x", "title": "Geheim", "start": "2022-01-01", "deletedAt": "2023-01-01"}
+    for project in [*content["projects"], {"title": "Entwurf", "status": "draft"}]:
+        assert client.post("/api/projects", json=project, headers=admin).status_code == 200
+    assert client.put("/api/storage/timeline/events", json={"events": [*content["events"], secret]}, headers=admin).status_code == 200
 
 
 def events(response):
@@ -44,7 +48,7 @@ def test_search_admits_when_there_is_nothing(db, question):
 
 def test_private_things_stay_out(db):
     everything = json.dumps(search.documents(db), ensure_ascii=False)
-    assert "Geheim" not in everything and "Slideshow-Maker" not in everything and "IMDL" not in everything
+    assert "Geheim" not in everything and "Entwurf" not in everything and "Foto-Film" not in everything
     assert "/umfrage" not in everything
 
 
@@ -59,8 +63,8 @@ def test_chat_streams_answer_and_sources(client, monkeypatch):
     monkeypatch.setattr(provider, "stream", lambda messages: seen.update(m=messages) or iter(["Er studiert ", "Informatik."]))
     got = events(client.post("/api/ai/chat", json={"question": "Was studiert Alex?", "locale": "de"}))
     assert [e["type"] for e in got] == ["sources", "text", "text", "done"]
-    assert got[0]["items"][0] == {"href": "/cv", "title": "CV", "kind": "cv"}
-    assert "Master Informatics" in seen["m"][0]["content"] and "German" in seen["m"][0]["content"]
+    assert got[0]["items"][0]["href"] == "/cv" and got[0]["items"][0]["title"] == "Lebenslauf"
+    assert "M.Sc. Informatik" in seen["m"][0]["content"] and "German" in seen["m"][0]["content"]
 
 
 def test_chat_still_helps_when_the_model_is_down(client, monkeypatch):
@@ -74,11 +78,43 @@ def test_chat_still_helps_when_the_model_is_down(client, monkeypatch):
     assert got[0]["items"][0]["href"] == "/projects/sidequest" and got[-1]["type"] == "unavailable"
 
 
-def test_chat_says_at_once_when_the_site_has_no_answer(client, monkeypatch):
+def test_model_always_knows_the_whole_site(client, monkeypatch):
+    seen = {}
     monkeypatch.setattr(provider, "configured", lambda: True)
-    monkeypatch.setattr(provider, "stream", lambda messages: pytest.fail("the model must not be asked"))
-    got = events(client.post("/api/ai/chat", json={"question": "Lieblingsessen Pizza?"}))
-    assert [e["type"] for e in got] == ["sources", "nothing"]
+    monkeypatch.setattr(provider, "stream", lambda messages: seen.update(m=messages) or iter(["Ja."]))
+    client.post("/api/ai/chat", json={"question": "Kannst du ihn empfehlen?"})
+    assert "Sidequest" in seen["m"][0]["content"] and "Werkstudent" in seen["m"][0]["content"]
+
+
+def test_same_question_is_answered_from_memory(client, monkeypatch):
+    monkeypatch.setattr(provider, "configured", lambda: True)
+    monkeypatch.setattr(provider, "stream", lambda messages: iter(["Karte."]))
+    client.post("/api/ai/chat", json={"question": "Was ist Sidequest?"})
+    monkeypatch.setattr(provider, "stream", lambda messages: pytest.fail("the model must not be asked again"))
+    got = events(client.post("/api/ai/chat", json={"question": " was ist  sidequest"}))
+    assert [e.get("text") for e in got if e["type"] == "text"] == ["Karte."]
+
+
+def test_bingo_ideas(client, monkeypatch):
+    assert client.post("/api/ai/bingo", json={}).status_code == 503
+    monkeypatch.setattr(provider, "configured", lambda: True)
+    monkeypatch.setattr(provider, "stream", lambda messages: iter(["1. pfeifen kann\n- Schach mag\n", "schon in Rom war."]))
+    got = client.post("/api/ai/bingo", json={"existing": ["Schach mag"], "count": 5}).json()
+    assert got == {"items": ["pfeifen kann", "schon in Rom war"]}
+
+
+def test_provider_tries_a_second_time(monkeypatch):
+    calls = []
+
+    def flaky(messages, max_tokens):
+        calls.append(1)
+        if len(calls) == 1:
+            raise provider.ProviderError("HTTP 400")
+        yield "Hallo"
+
+    monkeypatch.setattr(provider, "RETRY_PAUSE", 0)
+    monkeypatch.setattr(provider, "_stream", flaky)
+    assert list(provider.stream([])) == ["Hallo"] and len(calls) == 2
 
 
 def test_limits(client):

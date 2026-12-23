@@ -1,22 +1,15 @@
 "use client";
 
-import AuthGuard from '@/components/core/auth/AuthGuard';
-import PageLayout from '@/components/core/layout/PageLayout';
-import SurveyAnalysis from '@/components/survey/auswertung/page';
-import SurveyQuickNav from '@/components/survey/SurveyQuickNav';
 import { useTranslations } from 'next-intl';
+import Analysis from '@/components/survey/analysis/Analysis';
+import SurveyPage from '@/components/survey/SurveyPage';
 
-export default function KjemSurveyAnalysisPage() {
+export default function Page() {
   const t = useTranslations('SurveyTool');
 
   return (
-    <AuthGuard requiredRole="friend">
-      <PageLayout title={t('analysisTitle')} subtitle={t('analysisSubtitle')}>
-        <div className="survey-tool">
-          <SurveyQuickNav />
-          <SurveyAnalysis />
-        </div>
-      </PageLayout>
-    </AuthGuard>
+    <SurveyPage title={t('analysisTitle')} subtitle={t('analysisSubtitle')} access="helper">
+      <Analysis />
+    </SurveyPage>
   );
 }

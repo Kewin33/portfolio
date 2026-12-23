@@ -40,27 +40,9 @@ export async function recordSolvedAttempt(puzzleId: string): Promise<PuzzleProgr
     headers: { 'Content-Type': 'application/json', ...authHeaders() },
     body: JSON.stringify({ solved: true }),
   });
-  if (!res.ok) {
-    if (res.status === 429) {
-      throw new Error('DAILY_LIMIT');
-    }
-    throw new Error('Failed to register solved puzzle');
-  }
+  if (!res.ok) throw new Error('Failed to register solved puzzle');
   const data = await res.json();
   return data.progress as PuzzleProgress;
-}
-
-export async function fetchInfinityUrl(): Promise<string> {
-  const res = await fetch(`${API_BASE}/api/chess/puzzles/infinity/source`, { cache: 'no-store' });
-  if (!res.ok) return 'https://lichess.org/training';
-  const data = await res.json();
-  return typeof data.url === 'string' && data.url ? data.url : 'https://lichess.org/training';
-}
-
-export async function fetchInfinityPuzzle(): Promise<PuzzleItem> {
-  const res = await fetch(`${API_BASE}/api/chess/puzzles/infinity/next`, { cache: 'no-store' });
-  if (!res.ok) throw new Error('Failed to fetch next Lichess puzzle');
-  return (await res.json()) as PuzzleItem;
 }
 
 export async function fetchRole(): Promise<string | null> {

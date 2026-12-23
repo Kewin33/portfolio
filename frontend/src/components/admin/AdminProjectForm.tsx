@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useTranslations } from 'next-intl';
 import TechIconSelect from "@/components/admin/TechIconSelect";
-import { toProjectImageSrc } from "@/utils/projectImages";
+import { toProjectImageSrc } from "@/lib/projectImages";
 import type { Project, ProjectSection } from "./projectTypes";
 
 export default function AdminProjectForm({

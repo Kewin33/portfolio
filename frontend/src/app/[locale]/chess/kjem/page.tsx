@@ -1,44 +1,20 @@
-"use client";
-
+import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import HubBoard from '@/components/board/HubBoard';
 import PageLayout from '@/components/core/layout/PageLayout';
-import CollectionGrid from '@/components/content/CollectionGrid';
-import { useTranslations } from 'next-intl';
-import { Grid2x2, Puzzle, SlidersHorizontal } from 'lucide-react';
+import type { Locale } from '@/lib/content';
+import { pageMetadata } from '@/lib/metadata';
 
+type Props = { params: Promise<{ locale: Locale }> };
 
-export default function ChessKjemPage() {
-  const t = useTranslations('ChessFreizeit');
+export const generateMetadata = async ({ params }: Props): Promise<Metadata> => pageMetadata((await params).locale, '/chess/kjem');
 
-  const apps = [
-    {
-      id: 'survey-tool',
-      title: t('items.surveyTitle'),
-      description: t('items.surveyDesc'),
-      badgeIcon: <Puzzle></Puzzle>,
-      href: '/chess/kjem/umfrage'
-    },
-    {
-      id: 'bingo-generator',
-      title: t('items.bingoTitle'),
-      description: t('items.bingoDesc'),
-      badgeIcon: <Grid2x2></Grid2x2>,
-      href: '/chess/kjem/bingo-generator'
-    },
-    {
-      id: 'slideshow-maker',
-      title: t('items.slideshowTitle'),
-      description: t('items.slideshowDesc'),
-      badgeIcon: <SlidersHorizontal></SlidersHorizontal>,
-      href: '/chess/kjem/slideshowmaker'
-    }
-  ];
-
+export default async function ChessCampPage({ params }: Props) {
+  setRequestLocale((await params).locale);
+  const t = await getTranslations('Hubs');
   return (
-    <PageLayout title={t('title')} subtitle={t('subtitle')}>
-      <section>
-        <h2 className="text-xl font-semibold mb-4">{t('collectionTitle')}</h2>
-        <CollectionGrid items={apps} columns={6} variant='dense'/>
-      </section>
+    <PageLayout title={t('campTitle')} subtitle={t('campText')}>
+      <HubBoard places={{ '/chess/kjem/bingo-generator': ['b', 'c5'], '/chess/kjem/umfrage': ['r', 'f3'], '/chess/kjem/slideshowmaker': ['n', 'e7'] }} />
     </PageLayout>
   );
 }

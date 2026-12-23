@@ -3,13 +3,19 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/routing';
-import { moduleForPath, type ModuleDef } from '@/modules/types';
+import { moduleForPath } from '@/modules/types';
 import { MODULES } from '@/modules';
+import EmbedTag from './EmbedTag';
 
-type Embedded = Exclude<ModuleDef, { kind: 'link' }>;
+type Props = { title: string; className?: string } & (
+  /** Own app from frontend/modules. */
+  | { app: string; url?: never }
+  /** Someone else's page, isolated: it gets no access to the login. */
+  | { url: string; app?: never }
+);
 
-export default function ModuleFrame({ module }: { module: Embedded }) {
-  const locale = useLocale() as 'de' | 'en';
+export default function ModuleFrame({ title, app, url, className = 'h-[calc(100dvh-3.5rem)]' }: Props) {
+  const locale = useLocale();
   const t = useTranslations('Module');
   const path = usePathname();
   const router = useRouter();
@@ -30,13 +36,13 @@ export default function ModuleFrame({ module }: { module: Embedded }) {
   }, [path]);
 
   useEffect(() => {
-    if (module.kind !== 'module') return;
+    if (!app) return;
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.source !== frame.current?.contentWindow) return;
       const { type, path: next } = (e.data ?? {}) as { type?: string; path?: string };
       if (typeof next !== 'string' || !next.startsWith('/') || next.startsWith('//')) return;
       if (type === 'module:leave') router.push(next);
-      if (type === 'module:path' && next !== inside.current && moduleForPath(MODULES, next)?.app === module.app) {
+      if (type === 'module:path' && next !== inside.current && moduleForPath(MODULES, next)?.app === app) {
         inside.current = next;
         // null lets Next pick up the new address for breadcrumbs and sidebar.
         window.history.replaceState(null, '', `/${locale}${next}`);
@@ -44,24 +50,25 @@ export default function ModuleFrame({ module }: { module: Embedded }) {
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [locale, module, router]);
+  }, [locale, app, router]);
 
-  const own = module.kind === 'module';
+  const address = app ? `/modules/${app}/${locale}${src}` : url;
   return (
-    <div className="relative h-[calc(100dvh-3.5rem)] w-full">
+    <div className={`relative w-full ${className}`}>
+      <EmbedTag href={url ?? `/modules/${app}/${locale}${path}`} />
       {!loaded && (
         <div role="status" className="absolute inset-0 flex items-center justify-center gap-3 text-slate-600 dark:text-slate-300">
           <span aria-hidden className="h-3 w-3 animate-pulse rounded-full bg-blue-600" />
-          {t('loading', { name: module.title[locale] })}
+          {t('loading', { name: title })}
         </div>
       )}
       {inBrowser && <iframe
         ref={frame}
-        title={module.title[locale]}
-        src={own ? `/modules/${module.app}/${locale}${src}` : module.url}
+        title={title}
+        src={address}
         // Foreign pages keep their own origin, so they never see the login of this site.
-        sandbox={own ? undefined : 'allow-scripts allow-same-origin allow-forms allow-popups'}
-        referrerPolicy={own ? undefined : 'no-referrer'}
+        sandbox={app ? undefined : 'allow-scripts allow-same-origin allow-forms allow-popups'}
+        referrerPolicy={app ? undefined : 'no-referrer'}
         onLoad={() => setLoaded(true)}
         className={`h-full w-full border-0 transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}
       />}

@@ -1,7 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { samePath } from '@/components/chess/puzzles/tree';
 import { PuzzleMoveNode } from '@/components/chess/puzzles/types';
+
+const small = 'min-h-11 min-w-11 rounded-lg border border-slate-300 px-2 text-xs dark:border-slate-700';
 
 interface AdminTreeGraphProps {
   nodes: PuzzleMoveNode[];
@@ -69,13 +72,13 @@ function TreeRow({
           <div key={currentPath.join('.')} className="flex flex-col items-center">
             <div className={`rounded-xl border p-2 w-52 bg-white/80 dark:bg-slate-900/80 ${selected ? 'border-blue-500' : 'border-slate-300 dark:border-slate-700'}`}>
               <div className="flex gap-1 mb-2">
-                <button className="text-xs rounded border px-2 py-1" onClick={() => onSelectPath(currentPath)}>
+                <button type="button" className={small} onClick={() => onSelectPath(currentPath)} aria-pressed={selected}>
                   {t('select')}
                 </button>
-                <button className="text-xs rounded border px-2 py-1" onClick={() => onAddChild(currentPath)}>
+                <button type="button" className={small} onClick={() => onAddChild(currentPath)} aria-label={t('addChild')}>
                   +
                 </button>
-                <button className="text-xs rounded border px-2 py-1 text-rose-600" onClick={() => onRemove(currentPath)}>
+                <button type="button" className={`${small} text-red-700 dark:text-red-400`} onClick={() => onRemove(currentPath)} aria-label={t('removeMove')}>
                   x
                 </button>
               </div>
@@ -83,7 +86,8 @@ function TreeRow({
                 value={node.moveUci}
                 onChange={(e) => onUpdateMove(currentPath, e.target.value)}
                 placeholder={t('uciMovePlaceholder')}
-                className="w-full rounded border px-2 py-1 bg-transparent text-sm"
+                aria-label={t('uciMovePlaceholder')}
+                className="min-h-11 w-full rounded-lg border border-slate-300 bg-transparent px-2 text-sm dark:border-slate-700"
               />
             </div>
 
@@ -105,8 +109,4 @@ function TreeRow({
       })}
     </div>
   );
-}
-
-function samePath(a: number[], b: number[]) {
-  return a.length === b.length && a.every((value, idx) => value === b[idx]);
 }

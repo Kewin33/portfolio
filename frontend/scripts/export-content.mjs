@@ -1,32 +1,33 @@
-// Writes the public texts of the site to backend/data/site_content.json.
+// Writes the public texts that are not in the database to backend/data/site_content.json.
 // Search and the assistant read that file. Needs Node 22.18 or newer (runs TypeScript directly).
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { PROJECTS, TOOLS } from '../src/modules/index.ts';
+import { buildNav, flatten } from '../src/lib/navigation.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const json = async (file) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
+const pages = flatten(buildNav([])).filter((n) => !n.draft && !n.access && n.href !== '/projects');
+const CONTACT = {
+  de: 'Kontakt: E-Mail an qingzhi1002@gmail.com, außerdem GitHub und LinkedIn.',
+  en: 'Contact: email qingzhi1002@gmail.com, also GitHub and LinkedIn.',
+};
 const entries = [];
 
 for (const locale of ['de', 'en']) {
-  const texts = await json(`messages/${locale}.json`);
-  const fhe = (await json(`modules/fhe/messages/${locale}.json`)).Fhe;
-  const add = (kind, href, title, ...body) => entries.push({ kind, locale, href, title, body: body.filter(Boolean).join(' ') });
-
-  add('page', '/', texts.Index.about.eyebrow, texts.Index.about.shortBio, texts.Index.roles);
-  add('page', '/cv', 'CV', locale === 'de' ? 'Lebenslauf: Ausbildung, Arbeit, Projekte und Auszeichnungen.' : 'Curriculum vitae: education, work, projects and awards.');
-  for (const project of PROJECTS.filter((p) => p.status === 'live' && p.access === 'public')) {
-    const story = texts.ProjectStories[project.slug]?.map((s) => `${s.title}: ${s.text}`) ?? [];
-    const extra = project.slug === 'llm-mit-fhe' ? [fhe.subtitle, fhe.how1, fhe.how2, fhe.how3, fhe.hard, `${fhe.resultTitle}: ${fhe.result} ${fhe.r1} ${fhe.r1t}. ${fhe.r2} ${fhe.r2t}.`] : [];
-    add('project', `/projects/${project.slug}`, project.title[locale], project.summary[locale], ...story, ...extra);
+  const { Home, CV } = await json(`messages/${locale}.json`);
+  const { Fhe } = await json(`modules/fhe/messages/${locale}.json`);
+  const more = {
+    '/': [Home.lead, Home.about1, Home.about2, Home.about3, CONTACT[locale]],
+    '/cv': [CV.profile, `${CV.skillsTitle}: ${CV.skills}.`, `${CV.languagesTitle}: ${CV.languages}.`],
+  };
+  for (const { href, label, hint } of pages) {
+    entries.push({ kind: 'page', locale, href, title: href === '/' ? Home.aboutTitle : label[locale], body: [`${hint[locale]}.`, ...(more[href] ?? [])].join(' ') });
   }
-  for (const tool of TOOLS.filter((m) => m.status === 'live' && m.access === 'public')) {
-    if (tool.slug === 'schach') continue;
-    add('tool', tool.paths[0], tool.title[locale], tool.summary[locale]);
-  }
-  add('tool', '/chess/analysis', texts.ChessPage.sections.analysisTitle, texts.ChessPage.sections.analysisDesc);
-  add('tool', '/chess/puzzles', texts.ChessPage.sections.puzzlesTitle, texts.ChessPage.sections.puzzlesDesc);
+  entries.push({
+    kind: 'project', locale, href: '/projects/llm-mit-fhe', title: Fhe.title,
+    body: [Fhe.how1, Fhe.how2, Fhe.how3, Fhe.hard, `${Fhe.resultTitle}: ${Fhe.result} ${Fhe.r1} ${Fhe.r1t}. ${Fhe.r2} ${Fhe.r2t}.`].join(' '),
+  });
 }
 
-await writeFile(path.join(root, '../backend/data/site_content.json'), `${JSON.stringify(entries, null, 2)}\n`);
+await writeFile(path.join(root, '../backend/data/site_content.json'), `${JSON.stringify(entries, null, 1)}\n`);
 console.log(`${entries.length} entries`);

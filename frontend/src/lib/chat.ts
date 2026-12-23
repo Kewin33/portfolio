@@ -5,7 +5,6 @@ type Event =
   | { type: 'sources'; items: Source[] }
   | { type: 'text'; text: string }
   | { type: 'done' }
-  | { type: 'nothing' }
   | { type: 'unavailable' };
 
 export class TooManyQuestions extends Error {}

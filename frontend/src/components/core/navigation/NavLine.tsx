@@ -29,6 +29,7 @@ export default function NavLine({ nodes, role, path, open, onToggle, onNavigate,
     <ul className="relative">
       {nodes.map((node, index) => {
         const label = node.label[locale];
+        const hint = <span className="block text-[13px] font-normal leading-snug text-slate-600 dark:text-slate-400">{node.hint[locale]}</span>;
         const locked = !hasAccess(role, node.access);
         const current = path === node.href;
         const onWay = current || (node.href !== '/' && path.startsWith(`${node.href}/`));
@@ -38,17 +39,17 @@ export default function NavLine({ nodes, role, path, open, onToggle, onNavigate,
         return (
           <li key={node.href} className="relative">
             {/* Line: runs on past an opened branch unless this is the last stop. */}
-            <span aria-hidden className="absolute left-[9px] w-1 rounded-full bg-slate-300 dark:bg-slate-600" style={{ top: index === 0 ? 24 : 0, ...(last ? { height: index === 0 ? 0 : 24 } : { bottom: 0 }) }} />
-            <div className="relative flex min-h-12 items-center">
+            <span aria-hidden className="absolute left-[9px] w-1 rounded-full bg-slate-300 dark:bg-slate-600" style={{ top: index === 0 ? 20 : 0, ...(last ? { height: index === 0 ? 0 : 20 } : { bottom: 0 }) }} />
+            <div className="relative flex min-h-14 items-center">
               <span
                 aria-hidden
-                className={`absolute left-[2px] z-10 h-[18px] w-[18px] rounded-full border-4 transition-colors duration-200 ${
+                className={`absolute left-[2px] top-[11px] z-10 h-[18px] w-[18px] rounded-full border-4 transition-colors duration-200 ${
                   onWay ? 'border-blue-600 dark:border-blue-400' : 'border-slate-300 dark:border-slate-600'
                 } ${current ? 'bg-blue-600 dark:bg-blue-400' : 'bg-white dark:bg-slate-900'}`}
               />
               {locked ? (
-                <span className="ml-8 flex flex-1 items-center justify-between gap-2 px-3 text-[17px] text-slate-600 dark:text-slate-400">
-                  {label}
+                <span className="ml-8 flex flex-1 items-center justify-between gap-2 px-3 py-1.5 text-[17px] text-slate-600 dark:text-slate-400">
+                  <span>{label}{hint}</span>
                   <Lock size={16} role="img" aria-label={t('locked')} />
                 </span>
               ) : (
@@ -56,11 +57,12 @@ export default function NavLine({ nodes, role, path, open, onToggle, onNavigate,
                   href={node.href}
                   onClick={onNavigate}
                   aria-current={current ? 'page' : undefined}
-                  className={`ml-8 flex min-h-11 flex-1 items-center rounded-xl px-3 text-[17px] font-medium transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-900/20 dark:hover:text-blue-400 ${
+                  className={`ml-8 flex min-h-11 flex-1 flex-col justify-center rounded-xl px-3 py-1.5 text-[17px] font-medium transition-all duration-200 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-900/20 dark:hover:text-blue-400 ${
                     onWay ? 'text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-200'
                   }`}
                 >
                   {label}
+                  {hint}
                 </Link>
               )}
               {node.children && !locked && (

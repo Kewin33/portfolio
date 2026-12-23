@@ -1,0 +1,811 @@
+{
+ "projects": [
+  {
+   "id": "llm-mit-fhe",
+   "slug": "llm-mit-fhe",
+   "section": "main",
+   "index": 0,
+   "kind": "module",
+   "period": "2026",
+   "title": "LLMs on encrypted data",
+   "title_de": "Sprachmodelle auf verschlüsselten Daten",
+   "summary": "A chatbot answers you, yet its server can never read what you asked.",
+   "summary_de": "Ein Chatbot antwortet dir, aber sein Server kann nie lesen, was du gefragt hast.",
+   "description": "A small transformer with polynomial attention, computed entirely on encrypted numbers (CKKS, OpenFHE).",
+   "description_de": "Ein kleiner Transformer mit polynomieller Attention, vollständig auf verschlüsselten Zahlen gerechnet (CKKS, OpenFHE).",
+   "story": "",
+   "story_de": "",
+   "highlight": "8 of 8 test questions answered the same as without encryption",
+   "highlight_de": "8 von 8 Testfragen gleich beantwortet wie unverschlüsselt",
+   "image": "/img/llm-mit-fhe.svg",
+   "github": "https://github.com/Kewin33/cipherchat",
+   "demo": null,
+   "skills": [
+    "/tech/python.svg",
+    "/tech/pytorch.svg",
+    "/tech/cplusplus.svg"
+   ],
+   "status": "live"
+  },
+  {
+   "id": "sidequest",
+   "slug": "sidequest",
+   "section": "main",
+   "index": 1,
+   "kind": "link",
+   "period": "2026",
+   "title": "Sidequest",
+   "title_de": "Sidequest",
+   "summary": "Type what you are in the mood for, and a map shows places in Munich that really fit.",
+   "summary_de": "Du schreibst, worauf du Lust hast, und eine Karte zeigt dir Orte in München, die wirklich passen.",
+   "description": "A pipeline watches short videos, recognises the place and rates it. Search combines meaning, filters and distance. Everything runs on a Raspberry Pi 5 at home.",
+   "description_de": "Eine Pipeline wertet kurze Videos aus, erkennt den Ort und bewertet ihn. Die Suche verbindet Bedeutung, Filter und Entfernung. Alles läuft auf einem Raspberry Pi 5 zu Hause.",
+   "story": "## The idea\nYou write something like \"a date in the rain, not too expensive\". Sidequest answers with places on a map instead of ten browser tabs. It starts with Munich.\n\n## How it works\nThe places come from short videos. A language model recognises which place is shown. It is only suggested once it passes a quality check, so a single excited clip is not enough. Search then combines filters, distance and the meaning of your sentence.\n\n## What I did\nEverything, from the data pipeline to search, map, admin area and hosting on my own Raspberry Pi.\n\n## Where it stands\nSearch, map and administration work. A small closed beta comes next, so there is no public link yet.",
+   "story_de": "## Die Idee\nDu schreibst zum Beispiel „Date bei Regen, nicht zu teuer“. Sidequest antwortet mit Orten auf einer Karte statt mit zehn offenen Browsertabs. Los geht es mit München.\n\n## Wie es funktioniert\nDie Orte stammen aus kurzen Videos. Ein Sprachmodell erkennt, welcher Ort zu sehen ist. Vorgeschlagen wird er erst, wenn er eine Qualitätsprüfung besteht. Ein einzelner begeisterter Clip reicht also nicht. Die Suche verbindet dann Filter, Entfernung und die Bedeutung deines Satzes.\n\n## Mein Anteil\nAlles, von der Datenpipeline über Suche, Karte und Verwaltung bis zum Betrieb auf meinem eigenen Raspberry Pi.\n\n## Stand\nSuche, Karte und Verwaltung laufen. Als Nächstes kommt eine kleine geschlossene Beta, deshalb gibt es noch keinen öffentlichen Link.",
+   "highlight": "About 2,000 videos analysed, 105 places passed the check",
+   "highlight_de": "Rund 2.000 Videos ausgewertet, 105 Orte haben die Prüfung bestanden",
+   "image": "/img/sidequest.svg",
+   "github": null,
+   "demo": null,
+   "skills": [
+    "/tech/python.svg",
+    "/tech/typescript.svg",
+    "/tech/raspberrypi.svg"
+   ],
+   "status": "live"
+  },
+  {
+   "id": "imdl",
+   "slug": "imdl",
+   "section": "main",
+   "index": 2,
+   "kind": "link",
+   "period": "2026",
+   "title": "IMDL rescue robot",
+   "title_de": "IMDL-Rettungsroboter",
+   "summary": "A robot that finds its own way, looks for an object, picks it up and brings it back.",
+   "summary_de": "Ein Roboter, der sich selbst zurechtfindet, einen Gegenstand sucht, ihn greift und zurückbringt.",
+   "description": "University team project with ROS 2 on an iRobot Create 3 and an NVIDIA Jetson: mapping, navigation, object detection and a gripper arm.",
+   "description_de": "Uni-Projekt im Team mit ROS 2 auf einem iRobot Create 3 und einem NVIDIA Jetson: Karte erstellen, navigieren, Objekte erkennen, greifen.",
+   "story": "## The task\nIn a team at TUM we are building a mobile robot that maps its surroundings, finds an object, grabs it and drives back to the start.\n\n## My part\nProject management and software with ROS 2.\n\n## Where it stands\nIn simulation one complete run has succeeded, from the search to putting the object down about five centimetres off target. Most other runs still fail somewhere along the way. The real robot can already map a room.",
+   "story_de": "## Die Aufgabe\nIm Team bauen wir an der TUM einen fahrenden Roboter, der seine Umgebung kartiert, einen Gegenstand findet, ihn greift und zum Start zurückfährt.\n\n## Mein Anteil\nProjektleitung und Software mit ROS 2.\n\n## Stand\nIn der Simulation ist ein kompletter Durchlauf geglückt, vom Suchen bis zum Ablegen, etwa fünf Zentimeter neben dem Ziel. Die meisten anderen Läufe scheitern noch unterwegs. Der echte Roboter kann schon einen Raum kartieren.",
+   "highlight": "One complete mission in simulation, now on to the real robot",
+   "highlight_de": "Eine komplette Mission in der Simulation geschafft, jetzt kommt der echte Roboter",
+   "image": "/img/imdl.svg",
+   "github": null,
+   "demo": null,
+   "skills": [
+    "/tech/python.svg",
+    "/tech/cplusplus.svg"
+   ],
+   "status": "live"
+  },
+  {
+   "id": "bachelorarbeit",
+   "slug": "bachelorarbeit",
+   "section": "main",
+   "index": 3,
+   "kind": "link",
+   "period": "2026",
+   "title": "Bachelor's thesis: when software goes shopping",
+   "title_de": "Bachelorarbeit: Wenn Programme einkaufen gehen",
+   "summary": "What happens to prices when software buys on our behalf and misjudges quality?",
+   "summary_de": "Was passiert mit Preisen, wenn Programme für uns einkaufen und Qualität falsch einschätzen?",
+   "description": "Algorithmic Evaluation Bias in Agentic Markets: equilibrium prices in a consumer search model, solved numerically with PyTorch.",
+   "description_de": "Algorithmic Evaluation Bias in Agentic Markets: Gleichgewichtspreise in einem Suchmodell, numerisch gelöst mit PyTorch.",
+   "story": "## The question\nMore and more people let software search and choose for them. But such an assistant can rate products in a slightly skewed way. My thesis asks what that does to the prices everyone pays.\n\n## The approach\nI modelled a market in which buyers search through offers and sellers set their prices accordingly. There is no simple formula for the result, so I computed the equilibrium with PyTorch and then changed one assumption at a time to see what matters.\n\n## The result\nSubmitted at TUM in August 2026 as \"Algorithmic Evaluation Bias in Agentic Markets\", graded 1.7. The presentation received a 1.0.",
+   "story_de": "## Die Frage\nImmer mehr Menschen lassen Programme für sich suchen und auswählen. So ein Assistent kann Produkte aber leicht verzerrt bewerten. Meine Arbeit fragt, was das mit den Preisen macht, die am Ende alle zahlen.\n\n## Der Weg\nIch habe einen Markt modelliert, in dem Käufer Angebote durchsuchen und Verkäufer ihre Preise danach richten. Für das Ergebnis gibt es keine einfache Formel. Deshalb habe ich das Gleichgewicht mit PyTorch berechnet und dann eine Annahme nach der anderen verändert, um zu sehen, worauf es ankommt.\n\n## Das Ergebnis\nAbgegeben an der TUM im August 2026 unter dem Titel „Algorithmic Evaluation Bias in Agentic Markets“, Note 1,7. Für den Vortrag gab es eine 1,0.",
+   "highlight": "Graded 1.7, presentation 1.0",
+   "highlight_de": "Note 1,7, Vortrag 1,0",
+   "image": "/img/bachelorarbeit.svg",
+   "github": null,
+   "demo": null,
+   "skills": [
+    "/tech/python.svg",
+    "/tech/pytorch.svg"
+   ],
+   "status": "live"
+  },
+  {
+   "id": "cf196b03-4d54-4f3e-af83-ef1fe32cf003",
+   "slug": "ultimate-tic-tac-toe",
+   "section": "main",
+   "index": 4,
+   "kind": "embed",
+   "period": "2025",
+   "title": "Ultimate Tic-Tac-Toe",
+   "title_de": "Ultimate TicTacToe",
+   "summary": "Nine boards of tic-tac-toe at once, and an opponent that taught itself to play.",
+   "summary_de": "Neun TicTacToe-Bretter auf einmal, und ein Gegner, der sich das Spielen selbst beigebracht hat.",
+   "description": "The agent combines reinforcement learning with tree search. Built at a hackathon in Vienna.",
+   "description_de": "Der Agent verbindet Reinforcement Learning mit Baumsuche. Entstanden auf einem Hackathon in Wien.",
+   "story": "## The game\nYour move decides on which of the nine small boards your opponent has to play next. That makes a children's game surprisingly hard.\n\n## The opponent\nThe agent learned by playing and looks several moves ahead with tree search. It was built within three days at the GenDev hackathon in Vienna in May 2025.",
+   "story_de": "## Das Spiel\nDein Zug bestimmt, auf welchem der neun kleinen Bretter dein Gegner als Nächstes spielen muss. So wird aus einem Kinderspiel ein erstaunlich schweres.\n\n## Der Gegner\nDer Agent hat durch Spielen gelernt und schaut mit einer Baumsuche mehrere Züge voraus. Entstanden ist er im Mai 2025 in drei Tagen auf dem GenDev-Hackathon in Wien.",
+   "highlight": "",
+   "highlight_de": "",
+   "image": "/img/ultimate-tic-tac-toe.webp",
+   "github": null,
+   "demo": "https://uttt-lovat.vercel.app/",
+   "skills": [
+    "/next.svg",
+    "/tech/python.svg",
+    "/tech/pytorch.svg"
+   ],
+   "status": "live"
+  },
+  {
+   "id": "85256ad9-5d67-4b54-9c0a-c9ef70ea2fb5",
+   "slug": "micromouse",
+   "section": "other",
+   "index": 0,
+   "kind": "link",
+   "period": "2023 – 2024",
+   "title": "Micromouse Jerre",
+   "title_de": "Micromouse Jerre",
+   "summary": "A small robot, built from scratch, that solves a maze on its own.",
+   "summary_de": "Ein kleiner, komplett selbst gebauter Roboter, der allein durch ein Labyrinth findet.",
+   "description": "Hardware and firmware in C++ on an ESP32, built in the TUM course \"advisor\".",
+   "description_de": "Hardware und Firmware in C++ auf einem ESP32, gebaut im TUM-Kurs „advisor“.",
+   "story": "",
+   "story_de": "",
+   "highlight": "",
+   "highlight_de": "",
+   "image": "/img/micromouse.webp",
+   "github": "https://github.com/aettum/advisor",
+   "demo": null,
+   "skills": [
+    "/tech/cplusplus.svg",
+    "/tech/esp32.svg",
+    "/tech/python.svg"
+   ],
+   "status": "live"
+  },
+  {
+   "id": "af87f0fc-659a-4f5b-8896-f560090ba8e7",
+   "slug": "ballwatch",
+   "section": "other",
+   "index": 1,
+   "kind": "link",
+   "period": "2024",
+   "title": "Ballwatch",
+   "title_de": "Ballwatch",
+   "summary": "Pick your football teams and see the cheapest mix of streaming services for all their matches.",
+   "summary_de": "Du wählst deine Fußballteams und siehst die günstigste Kombination aus Streamingdiensten für alle Spiele.",
+   "description": "My entry for the CHECK24 GenDev challenge 2024, in which every participant solves the same task.",
+   "description_de": "Mein Beitrag zur CHECK24 GenDev Challenge 2024, bei der alle dieselbe Aufgabe lösen.",
+   "story": "",
+   "story_de": "",
+   "highlight": "",
+   "highlight_de": "",
+   "image": "/img/ballwatch.webp",
+   "github": "https://github.com/Kewin33/GenDev2024",
+   "demo": "https://gen-dev2024.vercel.app/",
+   "skills": [
+    "/next.svg",
+    "/tech/javascript.svg",
+    "/tech/nodejs.svg"
+   ],
+   "status": "live"
+  },
+  {
+   "id": "7e1c3168-9a0b-4003-b326-ccf2877d5b2b",
+   "slug": "checkwtf",
+   "section": "other",
+   "index": 2,
+   "kind": "link",
+   "period": "2026",
+   "title": "CheckWTF",
+   "title_de": "CheckWTF",
+   "summary": "Makes the digital ID cards that websites use readable and explains them.",
+   "summary_de": "Macht die digitalen Ausweise lesbar, mit denen Websites dich wiedererkennen, und erklärt sie.",
+   "description": "Decodes, creates and verifies JWT and JWE. Built in a team at a CHECK24 hackathon.",
+   "description_de": "Liest, erstellt und prüft JWT und JWE. Gebaut im Team auf einem CHECK24-Hackathon.",
+   "story": "",
+   "story_de": "",
+   "highlight": "",
+   "highlight_de": "",
+   "image": "/img/checkwtf.webp",
+   "github": "https://github.com/Kewin33/checkwt",
+   "demo": "https://checkwtf.vercel.app/home",
+   "skills": [
+    "/next.svg"
+   ],
+   "status": "live"
+  },
+  {
+   "id": "636ebdbe-4cb1-4f29-a3c4-67002c8afd6e",
+   "slug": "portfolio",
+   "section": "other",
+   "index": 3,
+   "kind": "link",
+   "period": "2026",
+   "title": "This website",
+   "title_de": "Diese Website",
+   "summary": "My home on the web, with chess tools, an assistant and a few hidden surprises.",
+   "summary_de": "Mein Zuhause im Netz, mit Schachwerkzeugen, einem Assistenten und ein paar versteckten Überraschungen.",
+   "description": "Next.js and FastAPI. Every tool is a small app of its own that the core embeds.",
+   "description_de": "Next.js und FastAPI. Jedes Werkzeug ist eine eigene kleine App, die der Kern nur einbettet.",
+   "story": "",
+   "story_de": "",
+   "highlight": "",
+   "highlight_de": "",
+   "image": "/img/portfolio.webp",
+   "github": "https://github.com/Kewin33/portfolio",
+   "demo": null,
+   "skills": [
+    "/next.svg",
+    "/tech/typescript.svg",
+    "/tech/python.svg"
+   ],
+   "status": "live"
+  }
+ ],
+ "events": [
+  {
+   "id": "543734ad-6a82-478a-b283-bda869353229",
+   "title": "Montessori school",
+   "titleDe": "Montessori-Schule",
+   "place": "",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2011-09-15",
+   "end": "2012-09-14",
+   "tags": [
+    "Education"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "56e03343-ce87-43c8-9a0e-c97b6ad1238c",
+   "title": "Pestalozzi primary school",
+   "titleDe": "Pestalozzi-Schule",
+   "place": "",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2012-09-15",
+   "end": "2015-09-14",
+   "tags": [
+    "Education"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "27000277-986c-45f7-b9bc-4c657fc67c98",
+   "title": "Kangaroo maths competition",
+   "titleDe": "Känguru-Wettbewerb",
+   "place": "",
+   "description": "Several prizes over the years",
+   "descriptionDe": "Mehrere Preise über die Jahre",
+   "start": "2014-10-15",
+   "end": "2018-10-15",
+   "tags": [
+    "Awards"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "b2a68e31-f712-4482-9d3d-d6ca077175e1",
+   "title": "Abitur, Hegel-Gymnasium",
+   "titleDe": "Abitur, Hegel-Gymnasium",
+   "place": "Stuttgart",
+   "description": "Focus on mathematics, physics and chemistry. Final grade 1.5",
+   "descriptionDe": "Schwerpunkte Mathematik, Physik und Chemie. Abschlussnote 1,5",
+   "start": "2015-09-15",
+   "end": "2023-09-14",
+   "tags": [
+    "Education",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "d0b1c504-d224-4f59-9120-3f3e75a16b24",
+   "title": "State mathematics competition",
+   "titleDe": "Landeswettbewerb Mathematik",
+   "place": "Baden-Württemberg",
+   "description": "First prize in the second round",
+   "descriptionDe": "1. Preis in der zweiten Runde",
+   "start": "2018-10-15",
+   "end": "2020-10-15",
+   "tags": [
+    "Awards",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "c38df8b5-4950-4b09-ab09-60d299a939a2",
+   "title": "Youth leader at the chess club",
+   "titleDe": "Jugendleiter im Schachverein",
+   "place": "",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2019-10-15",
+   "end": "2023-10-15",
+   "tags": [
+    "Soft Skills",
+    "Schach"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "3363d3b3-d8f9-4961-9d63-ef48a7b99b98",
+   "title": "Mathematical Olympiad",
+   "titleDe": "Mathematik-Olympiade",
+   "place": "",
+   "description": "First and third prize in the first two rounds",
+   "descriptionDe": "1. und 3. Preis in den ersten beiden Runden",
+   "start": "2019-10-15",
+   "end": "2020-10-15",
+   "tags": [
+    "Awards"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "7d31aa19-c721-496e-a971-901be7e3dd36",
+   "title": "Mentor of the robotics club",
+   "titleDe": "Mentor der Robotik-AG",
+   "place": "Hegel-Gymnasium, Stuttgart",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2021-09-15",
+   "end": "2023-09-15",
+   "tags": [
+    "Soft Skills"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "0be5da52-c70e-4658-8f09-83cd8541aee2",
+   "title": "Federal mathematics competition",
+   "titleDe": "Bundeswettbewerb Mathematik",
+   "place": "",
+   "description": "2nd prize",
+   "descriptionDe": "2. Preis",
+   "start": "2021-10-15",
+   "end": "2023-10-15",
+   "tags": [
+    "Awards",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "53bcfb62-c23b-4703-baf0-45a8e9625be0",
+   "title": "Chemistry competition \"Chemie, die stimmt\"",
+   "titleDe": "Chemie, die stimmt",
+   "place": "",
+   "description": "First and second round, two years in a row",
+   "descriptionDe": "Erste und zweite Runde, zwei Jahre in Folge",
+   "start": "2021-10-15",
+   "end": "2022-10-15",
+   "tags": [
+    "Awards"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "34de3b33-2b2e-40af-9b40-a3c0c809d70b",
+   "title": "Jugend musiziert, piano",
+   "titleDe": "Jugend musiziert, Klavier",
+   "place": "",
+   "description": "First prize in the regional round",
+   "descriptionDe": "1. Preis beim Regionalwettbewerb",
+   "start": "2021-10-15",
+   "end": "2022-05-01",
+   "tags": [
+    "Awards",
+    "Musik"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "f6841bf1-dda7-413e-9f53-b70ae5b54de8",
+   "title": "Chess champion of Württemberg, U18",
+   "titleDe": "Württembergischer Meister im Schach, U18",
+   "place": "",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2022-04-20",
+   "end": "2022-04-24",
+   "tags": [
+    "Awards",
+    "Schach",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "53e20126-0f19-4394-a13c-988a896935e8",
+   "title": "German Youth Chess Championship",
+   "titleDe": "Deutsche Jugend-Einzelmeisterschaft im Schach",
+   "place": "",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2022-06-04",
+   "end": "2022-06-12",
+   "tags": [
+    "Schach"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "85db3734-7da0-4850-a88a-7457b7cdf5ec",
+   "title": "B.Sc. Informatics",
+   "titleDe": "B.Sc. Informatik",
+   "place": "Technical University of Munich",
+   "description": "Grade 1.8. Courses include deep learning, artificial intelligence, business analytics and machine learning, and a seminar on decision-making algorithms",
+   "descriptionDe": "Note 1,8. Unter anderem Deep Learning, Künstliche Intelligenz, Business Analytics und Machine Learning, Seminar zu Entscheidungsalgorithmen",
+   "start": "2023-10-15",
+   "end": "2026-10-14",
+   "tags": [
+    "Studium",
+    "Education",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": "Technische Universität München"
+  },
+  {
+   "id": "764dd816-feb4-4aa2-bcc0-8eb5cfdbf8b3",
+   "title": "Micromouse",
+   "titleDe": "Micromouse",
+   "place": "TUM, course \"advisor\"",
+   "description": "Built a maze-solving robot from scratch",
+   "descriptionDe": "Einen Labyrinth-Roboter von Grund auf gebaut",
+   "start": "2023-10-15",
+   "end": "2024-10-15",
+   "tags": [
+    "Project",
+    "Robotics"
+   ],
+   "deletedAt": null,
+   "placeDe": "TUM, Kurs „advisor“"
+  },
+  {
+   "id": "938a7d4d-b442-437a-a081-6d00a06f3833",
+   "title": "Tutor",
+   "titleDe": "Nachhilfelehrer",
+   "place": "Studienkreis, heurekaaa",
+   "description": "School subjects and chess",
+   "descriptionDe": "Schulfächer und Schach",
+   "start": "2023-10-15",
+   "end": "2026-10-15",
+   "tags": [
+    "Work",
+    "Soft Skills",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "3fb74616-9835-484a-b4ed-2b5e0f0ec740",
+   "title": "Organiser of chess camps",
+   "titleDe": "Betreuer von Schachfreizeiten",
+   "place": "Stuttgart district",
+   "description": "Team member with a youth leader card (Juleica)",
+   "descriptionDe": "Im Eventteam, mit Jugendleiterkarte (Juleica)",
+   "start": "2023-10-31",
+   "end": "",
+   "tags": [
+    "Soft Skills",
+    "Schach",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": "Bezirk Stuttgart"
+  },
+  {
+   "id": "013b3bb9-3bf0-4bb2-85b8-70c20548996b",
+   "title": "GenDev scholarship",
+   "titleDe": "GenDev-Stipendium",
+   "place": "CHECK24",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2025-02-01",
+   "end": "2026-02-01",
+   "tags": [
+    "Awards",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "11f42b81-b8da-48cc-8cd1-2a975715dfcf",
+   "title": "Perceptron vs. Banditron",
+   "titleDe": "Perceptron vs. Banditron",
+   "place": "",
+   "description": "Reproduced a paper on learning from limited feedback",
+   "descriptionDe": "Eine Arbeit über Lernen aus wenig Rückmeldung nachgebaut",
+   "start": "2025-04-15",
+   "end": "2025-10-15",
+   "tags": [
+    "Project"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "cb82a08e-0bc3-4cc4-b143-d46f4fb03629",
+   "title": "Ultimate Tic-Tac-Toe",
+   "titleDe": "Ultimate TicTacToe",
+   "place": "GenDev hackathon, Vienna",
+   "description": "Game agent with reinforcement learning and tree search",
+   "descriptionDe": "Spielagent mit Reinforcement Learning und Baumsuche",
+   "start": "2025-05-01",
+   "end": "2025-05-03",
+   "tags": [
+    "Project"
+   ],
+   "deletedAt": null,
+   "placeDe": "GenDev-Hackathon, Wien"
+  },
+  {
+   "id": "43ef81fe-e617-4ae4-9908-42f56d209a0d",
+   "title": "Internship in web development",
+   "titleDe": "Praktikum Webentwicklung",
+   "place": "Siemens, through the TUM/CSEE course",
+   "description": "Practical project with Angular as part of my studies",
+   "descriptionDe": "Praxisprojekt mit Angular im Rahmen des Studiums",
+   "start": "2025-10-15",
+   "end": "2026-02-15",
+   "tags": [
+    "Work",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": "Siemens, über den TUM-Kurs der CSEE"
+  },
+  {
+   "id": "650c8092-9882-41d0-b758-05b8df6a80a2",
+   "title": "nanoGPT",
+   "titleDe": "nanoGPT",
+   "place": "",
+   "description": "Trained a small transformer of my own in PyTorch",
+   "descriptionDe": "Einen eigenen kleinen Transformer in PyTorch trainiert",
+   "start": "2025-12-26",
+   "end": "2025-12-30",
+   "tags": [
+    "Project"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "b2ff1a09-9f43-4e3e-aa3d-2e2e567b27af",
+   "title": "This website",
+   "titleDe": "Diese Website",
+   "place": "",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2026-03-02",
+   "end": "",
+   "tags": [
+    "Project"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "cc103866-316e-487e-9ded-f2a3cf9a84b6",
+   "title": "Bachelor's thesis",
+   "titleDe": "Bachelorarbeit",
+   "place": "Technical University of Munich",
+   "description": "Algorithmic Evaluation Bias in Agentic Markets. Grade 1.7, presentation 1.0",
+   "descriptionDe": "Algorithmic Evaluation Bias in Agentic Markets. Note 1,7, Vortrag 1,0",
+   "start": "2026-03-04",
+   "end": "2026-08-03",
+   "tags": [
+    "Studium",
+    "Project",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": "Technische Universität München"
+  },
+  {
+   "id": "oskar-karl-forster-2026",
+   "title": "Oskar Karl Forster scholarship",
+   "titleDe": "Oskar-Karl-Forster-Stipendium",
+   "place": "",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2026-04-01",
+   "end": "2026-09-30",
+   "tags": [
+    "Awards"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "5187375e-7198-4050-9644-f423517242ca",
+   "title": "Grenke Chess Open 2026",
+   "titleDe": "Grenke Chess Open 2026",
+   "place": "Karlsruhe",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2026-04-02",
+   "end": "2026-04-06",
+   "tags": [
+    "Schach"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "a7082bb3-a598-458c-bf17-02e651139360",
+   "title": "Working student, backend development",
+   "titleDe": "Werkstudent Backend-Entwicklung",
+   "place": "Swiss Life",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2026-05-13",
+   "end": "",
+   "tags": [
+    "Work",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "makerspace-2026",
+   "title": "MakerSpace scholarship",
+   "titleDe": "MakerSpace-Stipendium",
+   "place": "",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2026-06-01",
+   "end": "2026-12-31",
+   "tags": [
+    "Awards"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "lmu-philosophy",
+   "title": "B.A. Philosophy",
+   "titleDe": "B.A. Philosophie",
+   "place": "LMU Munich",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2026-10-01",
+   "end": "",
+   "tags": [
+    "Studium",
+    "Education",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": "LMU München"
+  },
+  {
+   "id": "deutschlandstipendium-2026",
+   "title": "Deutschlandstipendium 2026/27",
+   "titleDe": "Deutschlandstipendium 2026/27",
+   "place": "Technical University of Munich",
+   "description": "National scholarship for talented students",
+   "descriptionDe": "Förderung für begabte und engagierte Studierende",
+   "start": "2026-10-01",
+   "end": "",
+   "tags": [
+    "Awards",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": "Technische Universität München"
+  },
+  {
+   "id": "a5895c0e-055c-478e-8a94-3c1d2820a42a",
+   "title": "M.Sc. Informatics",
+   "titleDe": "M.Sc. Informatik",
+   "place": "Technical University of Munich",
+   "description": "",
+   "descriptionDe": "",
+   "start": "2026-10-16",
+   "end": "",
+   "tags": [
+    "Studium",
+    "Education",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": "Technische Universität München"
+  },
+  {
+   "id": "imdl-2026",
+   "title": "Rescue robot, team project",
+   "titleDe": "Rettungsroboter, Teamprojekt",
+   "place": "Technical University of Munich",
+   "description": "Project management and ROS 2 software",
+   "descriptionDe": "Projektleitung und Software mit ROS 2",
+   "start": "2026-10-17",
+   "end": "",
+   "tags": [
+    "Project",
+    "Robotics",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": "Technische Universität München"
+  },
+  {
+   "id": "cipherchat-2026",
+   "title": "LLMs on encrypted data",
+   "titleDe": "Sprachmodelle auf verschlüsselten Daten",
+   "place": "",
+   "description": "Own research on fully homomorphic encryption",
+   "descriptionDe": "Eigene Forschung zu vollhomomorpher Verschlüsselung",
+   "start": "2026-11-20",
+   "end": "",
+   "tags": [
+    "Project",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "hack-the-mittelstand-2026",
+   "title": "Hack the Mittelstand",
+   "titleDe": "Hack the Mittelstand",
+   "place": "",
+   "description": "In a team of three: an AI search for a company's knowledge, built in one day",
+   "descriptionDe": "Zu dritt an einem Tag: eine KI-Suche für das Wissen einer Firma",
+   "start": "2026-11-26",
+   "end": "2026-11-26",
+   "tags": [
+    "Project",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  },
+  {
+   "id": "sidequest-2026",
+   "title": "Sidequest",
+   "titleDe": "Sidequest",
+   "place": "",
+   "description": "Map of things to do, found by mood",
+   "descriptionDe": "Karte mit Ausflugsideen, gesucht nach Stimmung",
+   "start": "2026-12-09",
+   "end": "",
+   "tags": [
+    "Project",
+    "CV"
+   ],
+   "deletedAt": null,
+   "placeDe": ""
+  }
+ ],
+ "tagColors": {
+  "Awards": "#f535fe",
+  "CV": "#50809b",
+  "Education": "#6dffb0",
+  "Musik": "#c37635",
+  "Project": "#185a21",
+  "Robotics": "#d1f837",
+  "Schach": "#9689b6",
+  "Soft Skills": "#19dc20",
+  "Studium": "#87a119",
+  "Work": "#79b359"
+ }
+}

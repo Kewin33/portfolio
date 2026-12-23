@@ -1,61 +1,38 @@
 "use client";
 
-import { Mail, Github } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { usePathname } from '@/i18n/routing';
-import { useLocale } from 'next-intl';
 import { MODULES } from '@/modules';
 import { moduleForPath } from '@/modules/types';
-import AccountControls from '@/components/core/auth/AccountControls';
+
+const LINKS = [
+  ['mailto:qingzhi1002@gmail.com', 'mail'],
+  ['https://github.com/kewin33', 'GitHub'],
+  ['https://www.linkedin.com/in/alexander-chen-021562372/', 'LinkedIn'],
+  ['https://www.paypal.com/donate/?hosted_button_id=58GRMUE3NWYAG', 'donate'],
+] as const;
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-  const pathname = usePathname();
-  const locale = useLocale();
-  const isHome = pathname === '/';
-  const donateLabel = locale === 'de' ? 'PayPal Spende' : 'PayPal Donate';
-
+  const t = useTranslations('Footer');
   // An embedded tool fills the page.
-  const embedded = moduleForPath(MODULES, pathname) || MODULES.some((m) => m.kind === 'embed' && pathname === `/projects/${m.slug}`);
-  if (embedded) return null;
+  if (moduleForPath(MODULES, usePathname())) return null;
 
   return (
-    <footer className="w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
-      <div className="max-w-6xl mx-auto flex flex-col gap-4 px-6 pb-20 pt-6">
-        {isHome && (
-          <div className="w-full flex justify-center md:justify-end">
-            <AccountControls variant="footer" />
-          </div>
-        )}
-
-        <div className="w-full text-sm text-slate-700 dark:text-slate-300 text-left">
-          © {year} Alexander Chen — All rights reserved.
-        </div>
-
-        <nav className="flex w-full flex-wrap items-center justify-end gap-x-4 gap-y-1 text-sm">
-          <a
-            href="https://www.paypal.com/donate/?hosted_button_id=58GRMUE3NWYAG"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1 rounded-md border border-blue-300 bg-blue-50 px-2.5 py-1 text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-700 dark:bg-blue-950/40 dark:text-blue-200 dark:hover:bg-blue-900/40"
-          >
-            {donateLabel}
-          </a>
-          <a
-            href="mailto:qingzhi1002@gmail.com"
-            className="inline-flex min-h-11 items-center gap-1 px-1 text-slate-600 dark:text-slate-300 hover:underline"
-          >
-            <Mail size={14} />
-            Contact
-          </a>
-          <a
-            href="https://github.com/kewin33"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1 px-1 text-slate-600 dark:text-slate-300 hover:underline"
-          >
-            <Github size={14} />
-            GitHub
-          </a>
+    <footer className="border-t border-slate-200 px-4 dark:border-slate-800 sm:px-6 md:px-10">
+      {/* The space on the right and below belongs to the chat button. */}
+      <div className="mx-auto flex max-w-7xl flex-col items-start gap-x-8 pb-20 pt-4 text-sm text-slate-600 dark:text-slate-300 sm:flex-row sm:items-center sm:pb-4 sm:pr-36 min-[1700px]:pr-0">
+        <p className="py-2 sm:mr-auto">© {new Date().getFullYear()} Alexander Chen</p>
+        <nav aria-label={t('label')} className="flex flex-wrap gap-x-6">
+          {LINKS.map(([href, name]) => (
+            <a
+              key={href}
+              href={href}
+              {...(href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}
+              className="inline-flex min-h-11 items-center transition-colors hover:text-blue-700 hover:underline dark:hover:text-blue-300"
+            >
+              {name === 'mail' || name === 'donate' ? t(name) : name}
+            </a>
+          ))}
         </nav>
       </div>
     </footer>

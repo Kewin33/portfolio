@@ -32,6 +32,7 @@ class TimelineEventPayload(BaseModel):
     title: str
     titleDe: str = ""
     place: str = ""
+    placeDe: str = ""
     start: str
     end: str = ""
     description: Optional[str] = ""
@@ -56,7 +57,7 @@ class TagCreatePayload(BaseModel):
 
 def to_api(row: dict[str, Any]) -> dict[str, Any]:
     return {
-        "id": row["id"], "title": row["title"], "titleDe": row["title_de"], "place": row["place"],
+        "id": row["id"], "title": row["title"], "titleDe": row["title_de"], "place": row["place"], "placeDe": row["place_de"],
         "description": row["description"], "descriptionDe": row["description_de"], "start": row["start_date"],
         "end": row["end_date"], "tags": json.loads(row["tags"]), "deletedAt": row["deleted_at"],
     }
@@ -93,11 +94,11 @@ def save_timeline_events(payload: TimelineEventsPayload, db: Database = Depends(
     for event in payload.events:
         tags = list(dict.fromkeys(t.strip() for t in event.tags or [] if t.strip()))
         statements.append((
-            "INSERT INTO events (id, title, title_de, place, description, description_de, start_date, end_date, tags, deleted_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
-            "ON CONFLICT(id) DO UPDATE SET title = excluded.title, title_de = excluded.title_de, place = excluded.place, "
+            "INSERT INTO events (id, title, title_de, place, place_de, description, description_de, start_date, end_date, tags, deleted_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT(id) DO UPDATE SET title = excluded.title, title_de = excluded.title_de, place = excluded.place, place_de = excluded.place_de, "
             "description = excluded.description, description_de = excluded.description_de, "
             "start_date = excluded.start_date, end_date = excluded.end_date, tags = excluded.tags, deleted_at = excluded.deleted_at",
-            [event.id or str(uuid4()), event.title, event.titleDe, event.place, event.description or "", event.descriptionDe, event.start, event.end,
+            [event.id or str(uuid4()), event.title, event.titleDe, event.place, event.placeDe, event.description or "", event.descriptionDe, event.start, event.end,
              json.dumps(tags, ensure_ascii=False), event.deletedAt],
         ))
         statements += [("INSERT INTO tags (name) VALUES (?) ON CONFLICT(name) DO NOTHING", [t]) for t in tags]

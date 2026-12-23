@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Dialog } from 'radix-ui';
 import { Target, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
@@ -15,6 +15,7 @@ import {
   fetchRole,
   recordSolvedAttempt,
 } from '@/components/chess/puzzles/api';
+import { button } from '@/components/chess/styles';
 import { PuzzleItem, PuzzleProgress } from '@/components/chess/puzzles/types';
 
 const GUEST_PROGRESS_KEY = 'portfolio_guest_puzzle_progress_v1';
@@ -59,7 +60,6 @@ export default function ChessPuzzlesPage() {
   const [loading, setLoading] = useState(true);
   const [topMessage, setTopMessage] = useState('');
   const [playerOpen, setPlayerOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   const selectedPuzzle = useMemo(
     () => items.find((item) => item.id === selectedId) || items[0],
@@ -87,38 +87,24 @@ export default function ChessPuzzlesPage() {
     });
   }, [items, progress]);
 
-  const reload = async () => {
-    const [puzzleData, progressData, userRole] = await Promise.all([
-      fetchPuzzles(),
-      fetchMyPuzzleProgress().catch(() => null),
-      fetchRole(),
-    ]);
-    setItems(puzzleData.items || []);
-    setProgress(userRole ? progressData : readGuestProgress());
-    setRole(userRole);
-    if (puzzleData.items?.length) {
-      setSelectedId((prev) => prev || puzzleData.items[0].id);
-    }
-  };
+  const reload = useCallback(
+    () =>
+      Promise.all([fetchPuzzles(), fetchMyPuzzleProgress().catch(() => null), fetchRole()]).then(
+        ([puzzleData, progressData, userRole]) => {
+          setItems(puzzleData.items || []);
+          setProgress(userRole ? progressData : readGuestProgress());
+          setRole(userRole);
+          if (puzzleData.items?.length) setSelectedId((prev) => prev || puzzleData.items[0].id);
+        },
+      ),
+    [],
+  );
 
   useEffect(() => {
     reload()
       .catch(() => setTopMessage(t('loadError')))
       .finally(() => setLoading(false));
-  }, []);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!playerOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [playerOpen]);
+  }, [reload, t]);
 
   const onSolved = async (puzzleId: string) => {
     if (!role) {
@@ -140,13 +126,8 @@ export default function ChessPuzzlesPage() {
     }
 
     try {
-      const next = await recordSolvedAttempt(puzzleId);
-      setProgress(next);
-      if (role) {
-        setTopMessage(t('solvedSaved'));
-      } else {
-        setTopMessage(t('solvedGuest'));
-      }
+      setProgress(await recordSolvedAttempt(puzzleId));
+      setTopMessage(t('solvedSaved'));
     } catch {
       setTopMessage(t('saveError'));
     }
@@ -155,9 +136,9 @@ export default function ChessPuzzlesPage() {
   return (
       <PageLayout title={t('title')} subtitle={t('subtitle')}>
         <div className="space-y-5">
-          <section className="rounded-2xl border border-slate-300 dark:border-slate-700 bg-gradient-to-r from-blue-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 p-4 flex items-start justify-between gap-4">
+          <section className="rounded-2xl border border-slate-300 dark:border-slate-700 bg-gradient-to-r from-blue-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 p-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="rounded-lg p-2 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300">
+              <div className="rounded-lg p-2 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
                 <Target className="w-4 h-4" />
               </div>
               <div>
@@ -197,58 +178,27 @@ export default function ChessPuzzlesPage() {
             {!loading && !selectedPuzzle && <div className="text-sm text-slate-600 dark:text-slate-300">{t('noPuzzles')}</div>}
           </section>
 
-          {mounted && playerOpen && selectedPuzzle && createPortal(
-            <section className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-sm overflow-hidden">
-              <div className="h-full w-full p-3 py-4 sm:p-6 sm:py-8 flex items-start justify-center">
-              <div className="w-full max-w-6xl rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl max-h-[calc(100dvh-2rem)] sm:max-h-[calc(100dvh-4rem)] overflow-hidden flex flex-col">
-                <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-700">
-                  <div>
-                    <h2 className="text-lg font-semibold">{selectedPuzzle.title}</h2>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setPlayerOpen(false)}
-                    className="rounded-lg border border-slate-300 dark:border-slate-700 p-2 hover:bg-slate-100 dark:hover:bg-slate-800"
-                    aria-label={t('closePuzzle')}
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
+          <Dialog.Root open={playerOpen && !!selectedPuzzle} onOpenChange={setPlayerOpen}>
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm" />
+              <Dialog.Content
+                aria-describedby={undefined}
+                className="fixed inset-x-2 top-2 z-50 mx-auto flex max-h-[calc(100dvh-1rem)] max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white text-slate-900 shadow-2xl sm:inset-x-6 sm:top-6 sm:max-h-[calc(100dvh-3rem)] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              >
+                <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-2 dark:border-slate-700">
+                  <Dialog.Title className="text-lg font-semibold">{selectedPuzzle?.title}</Dialog.Title>
+                  <Dialog.Close className={`${button} w-11 shrink-0 !px-0`} aria-label={t('closePuzzle')}>
+                    <X className="h-4 w-4" />
+                  </Dialog.Close>
                 </div>
-                <div className="p-3 sm:p-4 overflow-y-auto">
-                  <PuzzlePlayer
-                    puzzle={selectedPuzzle}
-                    progress={progress}
-                    labels={{
-                      correct: t('feedback.correct'),
-                      wrong: t('feedback.wrong'),
-                      solved: t('feedback.solved'),
-                      dailyLimit: t('dailyLimitReached'),
-                    }}
-                    onSolved={onSolved}
-                    showDescription={true}
-                  />
+                <div className="overflow-y-auto p-3 sm:p-4">
+                  {selectedPuzzle && <PuzzlePlayer key={selectedPuzzle.id} puzzle={selectedPuzzle} onSolved={onSolved} />}
                 </div>
-              </div>
-              </div>
-            </section>,
-            document.body,
-          )}
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
 
-          {role === 'admin' && (
-            <AdminPuzzleStudio
-              labels={{
-                title: t('admin.title'),
-                setupMode: t('admin.setupMode'),
-                recordMode: t('admin.recordMode'),
-                save: t('admin.save'),
-                delete: t('admin.delete'),
-                dashboard: t('admin.dashboard'),
-                saved: t('admin.saved'),
-                loaded: t('admin.loaded'),
-              }}
-              onChanged={reload}
-            />
-          )}
+          {role === 'admin' && <AdminPuzzleStudio onChanged={reload} />}
         </div>
       </PageLayout>
   );

@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import { useSlideshowState } from "@/hooks/chess/useSlideshowState";
+import { cancelJobApi, useSlideshowState } from "@/hooks/chess/useSlideshowState";
 import SlideshowLanding from "./SlideshowLanding";
 import SlideshowLoading from "./SlideshowLoading";
 import SlideshowOutput from "./SlideshowOutput";
 
-const POLL_INTERVAL_MS = 2000;
+const POLL_INTERVAL_MS = 3000;
 
 /**
  * Main Slideshow component that manages state transitions and job polling.
@@ -16,24 +16,14 @@ export default function SlideshowMaker() {
   const { currentJob, pollStatus, startJob, reset } = useSlideshowState();
 
   const handleCancel = async (jobId: string) => {
-    try {
-      // call cancel API and update local state to error
-      await fetch(`/api/chess/slideshow/cancel/${jobId}`, { method: "POST" });
-      // set local UI to error state by polling once
-      await pollStatus(jobId);
-    } catch (err) {
-      console.error("Cancel request failed", err);
-    }
+    // If this fails, the progress screen simply stays and polling goes on.
+    await cancelJobApi(jobId).catch(() => {});
+    await pollStatus(jobId);
   };
 
   const handleStart = async (payload: Parameters<typeof startJob>[0]) => {
     const job = await startJob(payload);
-    try {
-      await pollStatus(job.jobId);
-    } catch (error) {
-      console.error("Initial polling error:", error);
-    }
-    return job;
+    await pollStatus(job.jobId);
   };
 
   // Poll while queued or processing so loading starts immediately.
@@ -45,14 +35,8 @@ export default function SlideshowMaker() {
     let cancelled = false;
     const runLoop = async () => {
       while (!cancelled) {
-        try {
-          const next = await pollStatus(currentJob.jobId);
-          if (!next || (next.status !== "pending" && next.status !== "processing")) {
-            break;
-          }
-        } catch (error) {
-          console.error("Polling error:", error);
-        }
+        const next = await pollStatus(currentJob.jobId);
+        if (next && next.status !== "pending" && next.status !== "processing") break;
         await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL_MS));
       }
     };
@@ -65,21 +49,13 @@ export default function SlideshowMaker() {
   }, [currentJob, pollStatus]);
 
   // Show different screens based on job state
-  if (!currentJob) {
-    return <SlideshowLanding onStart={handleStart} />;
-  }
-
-  if (currentJob.status === "pending" || currentJob.status === "processing") {
+  if (currentJob?.status === "pending" || currentJob?.status === "processing") {
     return <SlideshowLoading job={currentJob} onCancel={handleCancel} />;
   }
 
-  if (currentJob.status === "completed") {
+  if (currentJob?.status === "completed") {
     return <SlideshowOutput job={currentJob} onReset={reset} />;
   }
 
-  if (currentJob.status === "error") {
-    return <SlideshowLanding onStart={handleStart} />;
-  }
-
-  return <SlideshowLanding onStart={handleStart} />;
+  return <SlideshowLanding onStart={handleStart} jobError={currentJob?.error} />;
 }

@@ -1,17 +1,15 @@
 {
   "chess": {
     "slideshow": {
-      "title": "Slideshow-Maker",
-      "description": "Erstelle automatische Diashows von Google-Drive-Fotos mit KI-gestützter Theme-Klassifizierung.",
       "fields": {
-        "videoTitle": "Video-Titel",
+        "videoTitle": "Videotitel",
         "videoTitlePlaceholder": "z. B. 'KJEM 2024 Highlights'",
-        "folderUrl": "Google Drive Ordner-URL",
-        "folderUrlHint": "Teile den Link eines öffentlichen Drive-Ordners",
+        "folderUrl": "Google-Drive-Ordner (Link)",
+        "folderUrlHint": "Füge den Link zu einem öffentlich freigegebenen Drive-Ordner ein.",
         "themes": "Themen",
         "themesPlaceholder": "z. B. 'Schach', 'Musik', 'Natur', 'Freunde'",
-        "confidenceThreshold": "Konfidenz-Schwellwert",
-        "confidenceThresholdHint": "Bilder unter diesem Schwellwert erhalten zufällige Themes (Standard: 30%)",
+        "confidenceThreshold": "Mindestsicherheit",
+        "confidenceThresholdHint": "Bilder unter diesem Wert bekommen ein zufälliges Thema (Standard: 30 %).",
         "durationPerImage": "Dauer pro Bild (Sekunden)"
       },
       "validation": {
@@ -21,53 +19,59 @@
       },
       "buttons": {
         "add": "Hinzufügen",
-        "generate": "Slideshow generieren",
-        "generating": "Generiere...",
-        "advancedOptions": "Erweiterte Optionen"
+        "generate": "Slideshow erstellen",
+        "generating": "Wird erstellt …",
+        "advancedOptions": "Erweiterte Optionen",
+        "removeTheme": "Thema {theme} entfernen"
       },
       "errors": {
-        "submitFailed": "Fehler beim Start der Generierung."
+        "submitFailed": "Fehler beim Start der Generierung.",
+        "jobNotFound": "Der Auftrag ist nicht mehr vorhanden. Bitte starte ihn neu."
       },
       "loading": {
-        "title": "Slideshow wird generiert...",
+        "title": "Slideshow wird erstellt …",
         "overallProgress": "Gesamtfortschritt",
         "currentStep": "Aktueller Schritt",
         "cancel": "Abbrechen",
         "steps": {
           "fetchingImages": "Bilder werden heruntergeladen",
-          "clustering": "Clustering wird durchgeführt",
-          "clusterClassification": "Cluster-Themes werden zugewiesen",
-          "pictureClassification": "Bild-Themes werden klassifiziert",
-          "finalClassification": "Finale Klassifizierung",
-          "generatingVideo": "Video wird generiert",
-          "downloadedCount": "Heruntergeladen {current} / {total} Bilder"
-        }
+          "clustering": "Ähnliche Bilder werden gruppiert",
+          "clusterClassification": "Gruppen bekommen Themen",
+          "pictureClassification": "Bilder bekommen Themen",
+          "finalClassification": "Zuordnung wird abgeschlossen",
+          "generatingVideo": "Video wird generiert"
+        },
+        "waiting": "Warteschlange",
+        "downloadedCount": "Heruntergeladen {current} / {total} Bilder"
       },
       "output": {
         "title": "Slideshow fertig!",
-        "description": "Deine Slideshow wurde erfolgreich generiert.",
+        "description": "Deine Slideshow wurde erstellt.",
         "noVideo": "Kein Video verfügbar",
         "metadata": {
           "duration": "Dauer",
           "images": "Bilder",
-          "themes": "Themes",
-          "themesUsed": "Verwendete Themes"
+          "themes": "Themen",
+          "themesUsed": "Verwendete Themen"
         },
         "buttons": {
           "download": "Herunterladen",
-          "createNew": "Neues Video erstellen"
+          "createNew": "Neues Video erstellen",
+          "play": "Abspielen",
+          "pause": "Anhalten"
         },
         "errors": {
           "downloadFailed": "Download fehlgeschlagen."
-        }
+        },
+        "position": "Position im Video"
       }
     }
   },
   "ChessFreizeit": {
     "items": {
       "slideshowmaker": {
-        "title": "Slideshow Maker",
-        "subtitle": "Erstelle thematische Foto-Diashows aus einem öffentlichen Google-Drive-Ordner"
+        "title": "Slideshow-Maker",
+        "subtitle": "Aus einem öffentlichen Google-Drive-Ordner wird ein Fotofilm, nach Themen sortiert."
       }
     }
   }

@@ -1,81 +1,33 @@
 "use client";
 
-import PageLayout from '@/components/core/layout/PageLayout';
-import AuthGuard from '@/components/core/auth/AuthGuard';
-import CollectionGrid, { CollectionItem } from '@/components/content/CollectionGrid';
-import SurveyQuickNav from '@/components/survey/SurveyQuickNav';
 import { useTranslations } from 'next-intl';
-import { BarChart2, Edit3, PlusCircle } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { BarChart3, PencilLine, Workflow } from 'lucide-react';
+import CollectionGrid from '@/components/content/CollectionGrid';
+import SurveyPage from '@/components/survey/SurveyPage';
+import { useUser } from '@/hooks/auth/useUser';
+import { hasAccess } from '@/lib/access';
+
+const ITEMS = [
+  { id: 'analysis', key: 'analysis', href: '/chess/kjem/umfrage/auswertung', Icon: BarChart3, access: 'helper' },
+  { id: 'data', key: 'data', href: '/chess/kjem/umfrage/eingeben', Icon: PencilLine, access: 'admin' },
+  { id: 'schema', key: 'schema', href: '/chess/kjem/umfrage/schema', Icon: Workflow, access: 'admin' },
+] as const;
 
 export default function KjemSurveyDashboardPage() {
   const t = useTranslations('SurveyTool');
-  const [isAdmin, setIsAdmin] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const token = localStorage.getItem('token');
-    if (!token) return;
-
-    const API_BASE =
-      (process.env.NEXT_PUBLIC_API_BASE as string) ||
-      (process.env.NEXT_PUBLIC_BACKEND_URL as string) ||
-      '';
-
-    fetch(`${API_BASE}/api/auth/me`, {
-      headers: { Authorization: `Bearer ${token}` },
-      cache: 'no-store',
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data?.role === 'admin') setIsAdmin(true);
-      })
-      .catch(() => {
-        setIsAdmin(false);
-      });
-  }, []);
-
-  const items: CollectionItem[] = useMemo(() => {
-    const base: CollectionItem[] = [
-      {
-        id: 'analysis',
-        title: t('cards.analysisTitle'),
-        description: t('cards.analysisDesc'),
-        href: '/chess/kjem/umfrage/auswertung',
-        badgeIcon: <BarChart2 className="w-8 h-8" strokeWidth={1.5} />,
-      },
-    ];
-    if (!isAdmin) return base;
-
-    return [
-      ...base,
-      {
-        id: 'data-entry',
-        title: t('cards.dataTitle'),
-        description: t('cards.dataDesc'),
-        href: '/chess/kjem/umfrage/eingeben',
-        badgeIcon: <Edit3 className="w-8 h-8" strokeWidth={1.5} />,
-      },
-      {
-        id: 'schema',
-        title: t('cards.schemaTitle'),
-        description: t('cards.schemaDesc'),
-        href: '/chess/kjem/umfrage/schema',
-        badgeIcon: <PlusCircle className="w-8 h-8" strokeWidth={1.5} />,
-      },
-    ];
-  }, [isAdmin, t]);
+  const { user } = useUser();
 
   return (
-    <AuthGuard requiredRole="friend">
-      <PageLayout title={t('title')} subtitle={t('subtitle')}>
-        <div className="survey-tool">
-        <SurveyQuickNav />
-        <section>
-          <CollectionGrid items={items} columns={3} />
-        </section>
-        </div>
-      </PageLayout>
-    </AuthGuard>
+    <SurveyPage title={t('title')} subtitle={t('subtitle')} access="helper">
+      <CollectionGrid
+        columns={3}
+        items={ITEMS.filter((item) => hasAccess(user?.role, item.access)).map(({ id, key, href, Icon }) => ({
+          id,
+          href,
+          title: t(`cards.${key}`),
+          badgeIcon: <Icon className="h-8 w-8" strokeWidth={1.5} aria-hidden />,
+        }))}
+      />
+    </SurveyPage>
   );
 }
