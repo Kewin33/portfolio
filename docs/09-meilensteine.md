@@ -13,6 +13,9 @@ Stand: 23.12.2026. „Gebaut“ heißt: fertig und lokal geprüft, aber noch nic
 | M6 | Inhalte und Projekte | gebaut | Fotos oder Video für Sidequest und IMDL |
 | M7 | Suche und AI | gebaut | Erlaubnis der TUM |
 | M8 | Politur nach der [Bewertung](13-bewertung.md) | gebaut im Branch `feat/portfolio-polish` | dein Blick darauf |
+| M9 | [Hero-Seite](14-plan-hero.md) | geplant | |
+| M10 | [Home mit 3D-Brett](15-plan-home.md) | geplant | Probe auf dem Handy zuerst |
+| M11 | [Maskottchen](16-plan-maskottchen.md) | Entwürfe | deine Wahl |
 
 ## Danach
 

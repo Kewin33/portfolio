@@ -39,11 +39,11 @@
     "about1": "I am Alex and I live in Munich. I like to combine things that do not seem to belong together, such as chess and neural networks, or philosophy and computer science.",
     "about2": "Most of the time I build web apps and train models, mainly with Next.js and PyTorch. On the side I am a working student at Swiss Life and study philosophy at LMU.",
     "about3": "Away from the computer I play chess or the piano and help run youth camps. Some of the tools on this site were made for exactly that.",
-    "logoAlt": "Kewin33 logo, my name in games and on GitHub",
     "toolsTitle": "Ready to use",
     "toolsText": "Free, and no sign-in needed.",
     "askTitle": "Ask about Alex",
-    "askText": "An AI answers with what is written here"
+    "askText": "An AI answers with what is written here",
+    "photoAlt": "Portrait of Alexander Chen"
   },
   "Board": {
     "label": "Pages as chess pieces",
@@ -86,7 +86,9 @@
   "Footer": {
     "label": "Contact",
     "mail": "Email",
-    "donate": "Buy me a coffee"
+    "donate": "Buy me a coffee",
+    "imprint": "Legal notice",
+    "privacy": "Privacy"
   },
   "Hubs": {
     "chessTitle": "Chess",
@@ -206,7 +208,9 @@
   },
   "Breadcrumb": {
     "ariaLabel": "Where you are",
-    "login": "Sign in"
+    "login": "Sign in",
+    "impressum": "Legal notice",
+    "datenschutz": "Privacy"
   },
   "Timeline": {
     "timelineEmpty": "Nothing here yet.",

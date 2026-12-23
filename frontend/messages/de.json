@@ -39,11 +39,11 @@
     "about1": "Ich bin Alex und lebe in München. Am liebsten bringe ich Dinge zusammen, die auf den ersten Blick nicht zusammengehören, zum Beispiel Schach und neuronale Netze oder Philosophie und Informatik.",
     "about2": "Meistens baue ich Web-Apps und trainiere Modelle, vor allem mit Next.js und PyTorch. Nebenbei arbeite ich als Werkstudent bei Swiss Life und studiere Philosophie an der LMU.",
     "about3": "Wenn der Rechner aus ist, spiele ich Schach oder Klavier und betreue Jugendfreizeiten. Einige Werkzeuge auf dieser Seite sind genau dafür entstanden.",
-    "logoAlt": "Logo Kewin33, mein Name in Spielen und auf GitHub",
     "toolsTitle": "Zum Benutzen",
     "toolsText": "Kostenlos und ohne Anmeldung.",
     "askTitle": "Frag nach Alex",
-    "askText": "Eine KI antwortet mit dem, was hier steht"
+    "askText": "Eine KI antwortet mit dem, was hier steht",
+    "photoAlt": "Porträt von Alexander Chen"
   },
   "Board": {
     "label": "Seiten als Schachfiguren",
@@ -86,7 +86,9 @@
   "Footer": {
     "label": "Kontakt",
     "mail": "E-Mail",
-    "donate": "Kaffee spendieren"
+    "donate": "Kaffee spendieren",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz"
   },
   "Hubs": {
     "chessTitle": "Schach",
@@ -206,7 +208,9 @@
   },
   "Breadcrumb": {
     "ariaLabel": "Wo du gerade bist",
-    "login": "Anmeldung"
+    "login": "Anmeldung",
+    "impressum": "Impressum",
+    "datenschutz": "Datenschutz"
   },
   "Timeline": {
     "timelineEmpty": "Hier gibt es noch keine Einträge.",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from 'next-intl';
-import { usePathname } from '@/i18n/routing';
+import { Link, usePathname } from '@/i18n/routing';
 import { MODULES } from '@/modules';
 import { moduleForPath } from '@/modules/types';
 
@@ -11,6 +11,8 @@ const LINKS = [
   ['https://www.linkedin.com/in/alexander-chen-021562372/', 'LinkedIn'],
   ['https://www.paypal.com/donate/?hosted_button_id=58GRMUE3NWYAG', 'donate'],
 ] as const;
+
+const LINK = 'inline-flex min-h-11 items-center transition-colors hover:text-blue-700 hover:underline dark:hover:text-blue-300';
 
 export default function Footer() {
   const t = useTranslations('Footer');
@@ -28,11 +30,13 @@ export default function Footer() {
               key={href}
               href={href}
               {...(href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}
-              className="inline-flex min-h-11 items-center transition-colors hover:text-blue-700 hover:underline dark:hover:text-blue-300"
+              className={LINK}
             >
               {name === 'mail' || name === 'donate' ? t(name) : name}
             </a>
           ))}
+          <Link href="/impressum" className={LINK}>{t('imprint')}</Link>
+          <Link href="/datenschutz" className={LINK}>{t('privacy')}</Link>
         </nav>
       </div>
     </footer>

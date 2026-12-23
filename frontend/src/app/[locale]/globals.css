@@ -79,6 +79,7 @@ body {
 
 /* Longer project texts. */
 .story { font-size: 1.125rem; line-height: 1.625; color: #334155; }
+.story p { white-space: pre-line; }
 .story > * + * { margin-top: 0.75rem; }
 .story h2, .story h3 { margin-top: 2rem; font-size: 1.5rem; font-weight: 700; color: #1d4ed8; }
 .story ul, .story ol { padding-left: 1.5rem; list-style: disc; }

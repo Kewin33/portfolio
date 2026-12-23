@@ -4,6 +4,7 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from db.database import get_db
 from services.auth_service import require_helper
 from routers import storage, auth
 from routers import ai, users, projects, chess, survey, chess_puzzles
@@ -32,6 +33,19 @@ logging.getLogger("googleapiclient.discovery").setLevel(logging.WARNING)
 logging.getLogger("googleapiclient.discovery_cache").setLevel(logging.WARNING)
 logging.getLogger("googleapiclient.http").setLevel(logging.ERROR)
 logging.getLogger("google_auth_httplib2").setLevel(logging.WARNING)
+
+
+def check_settings() -> None:
+    """Stops a deployment that could not work. Render then keeps the previous version running."""
+    if not os.getenv("RENDER"):
+        return
+    missing = [k for k in ("TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN", "FIREBASE_PROJECT_ID", "ADMIN_EMAILS") if not os.getenv(k, "").strip()]
+    if missing:
+        raise RuntimeError(f"Missing settings: {', '.join(missing)}")
+    get_db().query("SELECT 1")
+
+
+check_settings()
 
 app = FastAPI(title="Portfolio Backend", redirect_slashes=False)
 

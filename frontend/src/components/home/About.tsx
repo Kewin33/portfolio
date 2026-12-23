@@ -12,8 +12,8 @@ export default function About() {
           {(['about1', 'about2', 'about3'] as const).map((key) => <p key={key}>{t(key)}</p>)}
         </Reveal>
         <Reveal delay={0.1}>
-          <div className="mx-auto w-[220px] rotate-2 overflow-hidden rounded-[2.4rem] border-4 border-blue-200 shadow-2xl shadow-slate-400/50 transition-transform duration-500 hover:rotate-0 dark:border-teal-200/90 dark:shadow-black/40 md:w-full">
-            <Image src="/hero-profile.png" alt={t('logoAlt')} width={600} height={900} sizes="300px" className="h-auto w-full" />
+          <div className="mx-auto w-[240px] rotate-2 overflow-hidden rounded-[2.4rem] border-4 border-blue-200 shadow-2xl shadow-slate-400/50 transition-transform duration-500 hover:rotate-0 dark:border-teal-200/90 dark:shadow-black/40 md:w-full">
+            <Image src="/img/alex.webp" alt={t('photoAlt')} width={800} height={800} sizes="300px" className="h-auto w-full" />
           </div>
         </Reveal>
       </div>

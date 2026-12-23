@@ -15,3 +15,6 @@
 11. [Anmeldung und Rollen](11-anmeldung.md)
 12. [Veröffentlichen](12-veroeffentlichen.md)
 13. [Bewertung und Verbesserungen](13-bewertung.md)
+14. [Plan: Hero-Seite](14-plan-hero.md)
+15. [Plan: Home-Seite mit 3D-Schachbrett](15-plan-home.md)
+16. [Plan: Maskottchen](16-plan-maskottchen.md)
