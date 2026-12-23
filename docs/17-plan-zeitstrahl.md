@@ -1,12 +1,11 @@
-# 17. Plan: Zeitstrahl
+# 17. Zeitstrahl
 
-Status: Plan vom 23.12.2026, wartet auf deine Freigabe. Ein erster Entwurf im Code liegt beiseite und ist nicht auf der Seite.
+Status: gebaut am 23.12.2026.
 
 ## Was sich ändert
 
-- Der **Zeitstrahl ist die Standardansicht** im Lebenslauf. Die Liste bleibt als zweite Ansicht.
-- Er zeigt **alle Bereiche auf einmal**. Heute passt wegen der breiten Balken nur einer.
-- Die Balken werden zu **Linien im Git-Stil**, wie auf juliushussl.at, aber in deinen Farben und ohne Terminal-Rahmen.
+- Der **Zeitstrahl im Git-Stil ist die Standardansicht** im Lebenslauf. Er zeigt alle Bereiche auf einmal.
+- Die **Balken** und die **Liste** bleiben als weitere Ansichten.
 
 ## So sieht er aus
 
@@ -41,7 +40,7 @@ Die Skizze zeigt nur das Prinzip, nicht die genaue Reihenfolge.
 | Auszeichnungen | Rosa |
 | Engagement und Schach | Cyan |
 
-Sie ersetzen die sehr grellen Tag-Farben von heute und sind in Hell und Dunkel gut lesbar. Linie, Punkt, Titel und Legende haben dieselbe Farbe. Die Farbauswahl in der Verwaltung fällt dadurch weg.
+Linie, Punkt, Titel und Legende haben dieselbe Farbe, gut lesbar in Hell und Dunkel. Die Farben aus der Verwaltung gelten weiter für die Balken.
 
 ## Bedienung
 

@@ -18,4 +18,4 @@
 14. [Plan: Hero-Seite](14-plan-hero.md)
 15. [Plan: Home-Seite mit 3D-Schachbrett](15-plan-home.md)
 16. [Plan: Kiwin, das Maskottchen](16-plan-maskottchen.md)
-17. [Plan: Zeitstrahl](17-plan-zeitstrahl.md)
+17. [Zeitstrahl](17-plan-zeitstrahl.md)

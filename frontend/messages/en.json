@@ -88,7 +88,9 @@
     "mail": "Email",
     "donate": "Buy me a coffee",
     "imprint": "Legal notice",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "christmas": "Merry Christmas!",
+    "newYear": "Happy New Year!"
   },
   "Hubs": {
     "chessTitle": "Chess",
@@ -172,6 +174,12 @@
       "awards": "Awards",
       "engagement": "Volunteering and chess"
     },
+    "profile": "Master's student in informatics at TU Munich. Focus: machine learning, language models on encrypted data and web development.",
+    "skillsTitle": "Skills",
+    "skills": "Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git",
+    "languagesTitle": "Languages",
+    "languages": "German and Chinese (native), English (B2), Latin (B1)",
+    "today": "today",
     "tags": {
       "Work": "Work",
       "Studium": "University",
@@ -181,11 +189,7 @@
       "Schach": "Chess",
       "Soft Skills": "Volunteering"
     },
-    "profile": "Master's student in informatics at TU Munich. Focus: machine learning, language models on encrypted data and web development.",
-    "skillsTitle": "Skills",
-    "skills": "Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git",
-    "languagesTitle": "Languages",
-    "languages": "German and Chinese (native), English (B2), Latin (B1)"
+    "bars": "Bars"
   },
   "Projects": {
     "title": "Projects",
@@ -211,10 +215,6 @@
     "login": "Sign in",
     "impressum": "Legal notice",
     "datenschutz": "Privacy"
-  },
-  "Timeline": {
-    "timelineEmpty": "Nothing here yet.",
-    "since": "since {date}"
   },
   "AccountControls": {
     "toDark": "Dark colours",
@@ -308,7 +308,6 @@
       "search": "Search entries",
       "open": "today",
       "trash": "Bin ({count})",
-      "colours": "Colours in the timeline",
       "title": "Title",
       "place": "Place or organisation",
       "start": "Start",
@@ -317,7 +316,8 @@
       "description": "Description",
       "tags": "Areas",
       "tagsHint": "“CV” means: also in the short version and the PDF",
-      "newTag": "New area, then Enter"
+      "newTag": "New area, then Enter",
+      "colours": "Colours in the timeline"
     },
     "users": {
       "inviteLabel": "Invite someone",
@@ -396,5 +396,9 @@
       "failed": "The download did not work."
     },
     "writing": "These pages match. I am still writing the answer, which can take half a minute …"
+  },
+  "Timeline": {
+    "timelineEmpty": "Nothing here yet.",
+    "since": "since {date}"
   }
 }

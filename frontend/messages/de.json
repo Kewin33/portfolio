@@ -88,7 +88,9 @@
     "mail": "E-Mail",
     "donate": "Kaffee spendieren",
     "imprint": "Impressum",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "christmas": "Frohe Weihnachten!",
+    "newYear": "Frohes neues Jahr!"
   },
   "Hubs": {
     "chessTitle": "Schach",
@@ -172,6 +174,12 @@
       "awards": "Auszeichnungen",
       "engagement": "Engagement und Schach"
     },
+    "profile": "Informatik-Masterstudent an der TU München. Schwerpunkte: Machine Learning, Sprachmodelle auf verschlüsselten Daten und Webentwicklung.",
+    "skillsTitle": "Technik",
+    "skills": "Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git",
+    "languagesTitle": "Sprachen",
+    "languages": "Deutsch und Chinesisch (Muttersprachen), Englisch (B2), Latein (B1)",
+    "today": "heute",
     "tags": {
       "Work": "Arbeit",
       "Studium": "Studium",
@@ -181,11 +189,7 @@
       "Schach": "Schach",
       "Soft Skills": "Engagement"
     },
-    "profile": "Informatik-Masterstudent an der TU München. Schwerpunkte: Machine Learning, Sprachmodelle auf verschlüsselten Daten und Webentwicklung.",
-    "skillsTitle": "Technik",
-    "skills": "Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git",
-    "languagesTitle": "Sprachen",
-    "languages": "Deutsch und Chinesisch (Muttersprachen), Englisch (B2), Latein (B1)"
+    "bars": "Balken"
   },
   "Projects": {
     "title": "Projekte",
@@ -211,10 +215,6 @@
     "login": "Anmeldung",
     "impressum": "Impressum",
     "datenschutz": "Datenschutz"
-  },
-  "Timeline": {
-    "timelineEmpty": "Hier gibt es noch keine Einträge.",
-    "since": "seit {date}"
   },
   "AccountControls": {
     "toDark": "Dunkle Farben",
@@ -308,7 +308,6 @@
       "search": "Einträge suchen",
       "open": "heute",
       "trash": "Papierkorb ({count})",
-      "colours": "Farben im Zeitstrahl",
       "title": "Titel",
       "place": "Ort oder Organisation",
       "start": "Beginn",
@@ -317,7 +316,8 @@
       "description": "Beschreibung",
       "tags": "Bereiche",
       "tagsHint": "„CV“ heißt: auch in der Kurzfassung und im PDF",
-      "newTag": "Neuer Bereich, dann Enter"
+      "newTag": "Neuer Bereich, dann Enter",
+      "colours": "Farben im Zeitstrahl"
     },
     "users": {
       "inviteLabel": "Jemanden einladen",
@@ -396,5 +396,9 @@
       "failed": "Der Download hat nicht geklappt."
     },
     "writing": "Diese Seiten passen. Die Antwort schreibe ich noch, das kann eine halbe Minute dauern …"
+  },
+  "Timeline": {
+    "timelineEmpty": "Hier gibt es noch keine Einträge.",
+    "since": "seit {date}"
   }
 }

@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import CommandPalette from './CommandPalette';
 import EncryptBar from './EncryptBar';
 import Knights from './Knights';
+import SeasonDecoration from './SeasonDecoration';
 import Terminal from './Terminal';
 
 export default function Extras() {
@@ -19,6 +20,7 @@ export default function Extras() {
       <Terminal />
       <EncryptBar />
       <Knights />
+      <SeasonDecoration />
     </>
   );
 }

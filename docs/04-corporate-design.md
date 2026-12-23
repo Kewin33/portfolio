@@ -29,6 +29,15 @@ Rot, Grün und Bernstein bleiben für Fehler, Erfolg und Hinweis. Alle Schachbre
 - **Schachbrett** als Wegweiser: Jede Figur ist eine Seite. Daneben steht immer eine normale Liste.
 - **Große Projektkarten** abwechselnd links und rechts, der Text überlappt das Bild.
 
+## Feiertage
+
+| Wann | Was |
+|---|---|
+| 24. und 25. Dezember | Lichterkette, Schnee, Mütze am Chat-Knopf |
+| 31. Dezember und 1. Januar | Sternenkette, Feuerwerk |
+
+Es zählt das Datum beim Besucher. Schnee und Feuerwerk enden nach 18 Sekunden, bei `prefers-reduced-motion` entfallen sie. Vorschau an jedem Tag: `?deko=christmas` oder `?deko=newYear` an die Adresse hängen.
+
 ## Schrift
 
 **Geist** und **Geist Mono**, im Projekt gespeichert. Seitentitel `clamp(2rem, 4.5vw, 3.5rem)` in 800, Text mindestens 16 px, Nebentext mindestens 14 px.

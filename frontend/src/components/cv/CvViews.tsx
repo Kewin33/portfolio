@@ -2,40 +2,45 @@
 
 import { useState } from 'react';
 import { ToggleGroup } from 'radix-ui';
-import { ChartGantt, Download, List } from 'lucide-react';
+import { ChartGantt, Download, GitBranch, List } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import Timeline from '@/components/timeline/Timeline';
-import { textOn } from '@/components/timeline/timelineLayout';
-import { eventText, type Cv, type Locale } from '@/lib/content';
-import { CV_FILES, cvSections } from '@/lib/cv';
+import type { Cv, Locale } from '@/lib/content';
+import { CV_FILES, cvEntries, cvSections } from '@/lib/cv';
+import BarTimeline from './BarTimeline';
+import GitTimeline, { AREA } from './GitTimeline';
 
-const TAGS = ['Work', 'Studium', 'Education', 'Project', 'Awards', 'Schach', 'Soft Skills'] as const;
-const VIEW = 'inline-flex min-h-11 items-center gap-2 rounded-lg px-4 font-medium transition-colors data-[state=on]:bg-white data-[state=on]:text-blue-700 data-[state=on]:shadow dark:data-[state=on]:bg-slate-950 dark:data-[state=on]:text-teal-200';
+const VIEW = 'inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-medium sm:px-4 transition-colors data-[state=on]:bg-white data-[state=on]:text-blue-700 data-[state=on]:shadow dark:data-[state=on]:bg-slate-950 dark:data-[state=on]:text-teal-200';
 
 export default function CvViews({ cv }: { cv: Cv }) {
   const t = useTranslations('CV');
   const locale = useLocale() as Locale;
-  const [view, setView] = useState('list');
+  const [view, setView] = useState('timeline');
   const [all, setAll] = useState(false);
-  // One area at a time leaves room for the bars, all together only fit as a list.
-  const [tag, setTag] = useState<string>('Education');
+  const [area, setArea] = useState('');
   const sections = cvSections(cv.events, locale, t('since'));
   const hidden = sections.reduce((n, s) => n + s.entries.filter((e) => !e.key).length, 0);
-  const used = TAGS.filter((name) => cv.events.some((e) => e.tags.includes(name)));
+  const entries = cvEntries(cv.events, locale, t('since')).filter((e) => all || e.key);
+  const more = hidden > 0 && (
+    <button type="button" onClick={() => setAll(!all)} className="min-h-12 rounded-xl border border-slate-300 px-5 font-medium transition-colors hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800">
+      {all ? t('less') : t('more', { count: hidden })}
+    </button>
+  );
 
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <ToggleGroup.Root type="single" value={view} onValueChange={(v) => v && setView(v)} aria-label={t('view')} className="inline-flex rounded-xl bg-slate-200/70 p-1 dark:bg-slate-800">
+          <ToggleGroup.Item value="timeline" className={VIEW}><GitBranch size={18} />{t('timeline')}</ToggleGroup.Item>
+          <ToggleGroup.Item value="bars" className={VIEW}><ChartGantt size={18} />{t('bars')}</ToggleGroup.Item>
           <ToggleGroup.Item value="list" className={VIEW}><List size={18} />{t('list')}</ToggleGroup.Item>
-          <ToggleGroup.Item value="timeline" className={VIEW}><ChartGantt size={18} />{t('timeline')}</ToggleGroup.Item>
         </ToggleGroup.Root>
         <a href={`/cv/${CV_FILES[locale]}`} download className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-blue-600 px-5 font-medium text-white transition-colors hover:bg-blue-700">
           <Download size={18} />{t('download')}
         </a>
       </div>
 
-      {view === 'list' ? (
+      {view === 'bars' && <BarTimeline cv={cv} />}
+      {view === 'list' && (
         <div className="space-y-14">
           {sections.map((section) => {
             const entries = section.entries.filter((e) => all || e.key);
@@ -57,32 +62,21 @@ export default function CvViews({ cv }: { cv: Cv }) {
               </section>
             );
           })}
-          {hidden > 0 && (
-            <button type="button" onClick={() => setAll(!all)} className="min-h-12 rounded-xl border border-slate-300 px-5 font-medium transition-colors hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800">
-              {all ? t('less') : t('more', { count: hidden })}
-            </button>
-          )}
+          {more}
         </div>
-      ) : (
+      )}
+      {view === 'timeline' && (
         <div>
           {/* The legend is the filter: a colour means the same as the button. */}
-          <ToggleGroup.Root type="single" value={tag} onValueChange={setTag} aria-label={t('filter')} className="mb-8 flex flex-wrap gap-2">
-            {used.map((name) => {
-              const color = cv.tagColors[name] ?? '#94a3b8';
-              return (
-                <ToggleGroup.Item key={name} value={name} style={{ background: color, color: textOn(color) }} className={`min-h-11 rounded-full px-4 text-sm font-semibold transition-all ${tag && tag !== name ? 'opacity-40 hover:opacity-80' : ''} data-[state=on]:ring-2 data-[state=on]:ring-slate-900 data-[state=on]:ring-offset-2 dark:data-[state=on]:ring-white dark:data-[state=on]:ring-offset-slate-900`}>
-                  {t(`tags.${name}`)}
-                </ToggleGroup.Item>
-              );
-            })}
+          <ToggleGroup.Root type="single" value={area} onValueChange={setArea} aria-label={t('filter')} className="mb-10 flex flex-wrap gap-2">
+            {sections.map(({ key }) => (
+              <ToggleGroup.Item key={key} value={key} className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 px-4 text-sm font-semibold transition-colors hover:bg-slate-100 data-[state=on]:border-current data-[state=on]:bg-white dark:border-slate-600 dark:hover:bg-slate-800 dark:data-[state=on]:border-current dark:data-[state=on]:bg-slate-900 ${AREA[key]}`}>
+                <span aria-hidden className="h-3 w-3 rounded-full bg-current" />{t(`sections.${key}`)}
+              </ToggleGroup.Item>
+            ))}
           </ToggleGroup.Root>
-          <div className="overflow-x-auto">
-            <Timeline
-              fitWidth
-              events={cv.events.filter((e) => !tag || e.tags.includes(tag)).map((e) => ({ ...e, ...eventText(e, locale) }))}
-              tagColors={cv.tagColors}
-            />
-          </div>
+          <GitTimeline entries={entries} area={area} today={t('today')} />
+          {more}
         </div>
       )}
     </>

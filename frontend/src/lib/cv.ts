@@ -10,7 +10,7 @@ const SECTIONS = [
 ] as const;
 
 export type SectionKey = (typeof SECTIONS)[number][0];
-export type CvEntry = { id: string; title: string; place: string; description: string; dates: string; key: boolean };
+export type CvEntry = { id: string; title: string; place: string; description: string; dates: string; key: boolean; section: SectionKey; start: string; end: string };
 
 function cvDates(event: CvEvent, sinceWord: string) {
   // By hand: browsers and Node.js disagree about "05/2026" and "05.2026".
@@ -21,15 +21,20 @@ function cvDates(event: CvEvent, sinceWord: string) {
   return from === to ? from : `${from} – ${to}`;
 }
 
-/** Entries by section, newest first. "key" marks those that belong into the short version. */
-export function cvSections(events: CvEvent[], locale: Locale, sinceWord: string): { key: SectionKey; entries: CvEntry[] }[] {
-  const sectionOf = (e: CvEvent) => SECTIONS.find(([, tags]) => tags.some((tag) => e.tags.includes(tag)))?.[0];
-  const sorted = [...events].sort((a, b) => b.start.localeCompare(a.start));
-  return SECTIONS.map(([key]) => ({
-    key,
-    entries: sorted.filter((e) => sectionOf(e) === key).map((e) => ({ id: e.id, ...eventText(e, locale), dates: cvDates(e, sinceWord), key: e.tags.includes('CV') })),
-  })).filter((s) => s.entries.length > 0);
+/** All entries, newest first. "key" marks those that belong into the short version. */
+export function cvEntries(events: CvEvent[], locale: Locale, sinceWord: string): CvEntry[] {
+  return [...events]
+    .sort((a, b) => b.start.localeCompare(a.start))
+    .flatMap((e) => {
+      const section = SECTIONS.find(([, tags]) => tags.some((tag) => e.tags.includes(tag)))?.[0];
+      return section ? [{ id: e.id, ...eventText(e, locale), dates: cvDates(e, sinceWord), key: e.tags.includes('CV'), section, start: e.start, end: e.end }] : [];
+    });
 }
+
+export const cvSections = (events: CvEvent[], locale: Locale, sinceWord: string) => {
+  const entries = cvEntries(events, locale, sinceWord);
+  return SECTIONS.map(([key]) => ({ key, entries: entries.filter((e) => e.section === key) })).filter((s) => s.entries.length > 0);
+};
 
 /** Addresses of the generated PDF, see app/cv/[file]. */
 export const CV_FILES: Record<Locale, string> = { de: 'Alexander-Chen-Lebenslauf.pdf', en: 'Alexander-Chen-CV.pdf' };

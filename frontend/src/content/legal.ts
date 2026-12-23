@@ -7,7 +7,9 @@ export const LEGAL: Record<'impressum' | 'datenschutz', Record<Locale, { title: 
       title: 'Impressum',
       text: `## Verantwortlich
 Alexander (Qingzhi) Chen
-München, Deutschland
+Freisinger Landstraße 47A
+85748 Garching bei München
+Deutschland
 
 ## Kontakt
 E-Mail: [qingzhi1002@gmail.com](mailto:qingzhi1002@gmail.com)
@@ -25,7 +27,9 @@ Der Assistent „Frag mich“ antwortet automatisch und kann sich irren. Verbind
       title: 'Legal notice',
       text: `## Responsible
 Alexander (Qingzhi) Chen
-Munich, Germany
+Freisinger Landstraße 47A
+85748 Garching bei München
+Germany
 
 ## Contact
 Email: [qingzhi1002@gmail.com](mailto:qingzhi1002@gmail.com)
@@ -46,7 +50,7 @@ The assistant “Ask me” answers automatically and can be wrong. What counts i
       text: `Kurz gesagt: keine Werbung, keine Analyse deines Verhaltens, keine Tracking-Cookies. Daten entstehen nur dort, wo eine Funktion sie braucht.
 
 ## Verantwortlich
-Alexander (Qingzhi) Chen, München, [qingzhi1002@gmail.com](mailto:qingzhi1002@gmail.com)
+Alexander (Qingzhi) Chen, Freisinger Landstraße 47A, 85748 Garching bei München, [qingzhi1002@gmail.com](mailto:qingzhi1002@gmail.com)
 
 ## Wenn du die Seite aufrufst
 Die Seite liegt bei Vercel, der Server für Login, Puzzles und KI bei Render. Beide verarbeiten dabei technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browser. Ohne sie lässt sich eine Website nicht ausliefern und nicht vor Angriffen schützen (Art. 6 Abs. 1 Buchst. f DSGVO).
@@ -87,7 +91,7 @@ Stand: Dezember 2026`,
       text: `In short: no advertising, no analysis of your behaviour, no tracking cookies. Data only arises where a feature needs it.
 
 ## Responsible
-Alexander (Qingzhi) Chen, Munich, [qingzhi1002@gmail.com](mailto:qingzhi1002@gmail.com)
+Alexander (Qingzhi) Chen, Freisinger Landstraße 47A, 85748 Garching bei München, Germany, [qingzhi1002@gmail.com](mailto:qingzhi1002@gmail.com)
 
 ## When you open the site
 The site is hosted by Vercel, the server for sign-in, puzzles and AI by Render. Both process technically necessary data such as IP address, time, requested page and browser. Without it a website can neither be delivered nor protected against attacks (Art. 6(1)(f) GDPR).
