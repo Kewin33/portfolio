@@ -1,7 +1,7 @@
 {
   "ChessAnalysisPage": {
-    "title": "Schachanalyse",
-    "subtitle": "Stellungen aufbauen, Züge testen und mit der Engine auswerten",
+    "title": "Analysebrett",
+    "subtitle": "Stellung aufbauen, Züge testen und Stockfish fragen",
     "hint": "Du kannst Figuren ziehen, Stellungen per FEN oder PGN laden und die Engine im Panel neben oder unter dem Brett aktivieren."
   },
   "ChessBoard": {
@@ -34,13 +34,12 @@
     "pgnPlaceholder": "PGN einfügen..."
   },
   "ChessPuzzles": {
-    "title": "Schachpuzzles",
-    "subtitle": "Sammlung der interessantesten Puzzles, die ich bisher gefunden habe",
+    "title": "Puzzles",
+    "subtitle": "Die schönsten Aufgaben, die mir begegnet sind. Nimm ein Feld mit einer Zahl.",
     "counterLabel": "Insgesamt gelöst",
     "trackingSignedIn": "Fortschritt wird in deinem Konto gespeichert.",
     "trackingGuest": "Gastmodus: Fortschritt ist nur lokal.",
     "register": "Registrieren",
-    "selectPuzzle": "Puzzle auswählen",
     "closePuzzle": "Puzzle schließen",
     "loading": "Puzzles werden geladen...",
     "noPuzzles": "Noch keine Puzzles verfügbar.",
@@ -112,7 +111,8 @@
       "uciMovePlaceholder": "UCI-Zug",
       "addChild": "Antwortzug hinzufügen",
       "removeMove": "Zug entfernen"
-    }
+    },
+    "solvedMark": "gelöst"
   },
   "ChessSidebar": {
     "controls": {

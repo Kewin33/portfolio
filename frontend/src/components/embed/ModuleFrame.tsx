@@ -55,7 +55,8 @@ export default function ModuleFrame({ title, app, url, className = 'h-[calc(100d
   const address = app ? `/modules/${app}/${locale}${src}` : url;
   return (
     <div className={`relative w-full ${className}`}>
-      <EmbedTag href={url ?? `/modules/${app}/${locale}${path}`} />
+      {/* Own modules carry the tag in the header, where no dialog of theirs can end up below it. */}
+      {url && <EmbedTag href={url} className="absolute right-6 top-3 z-20" />}
       {!loaded && (
         <div role="status" className="absolute inset-0 flex items-center justify-center gap-3 text-slate-600 dark:text-slate-300">
           <span aria-hidden className="h-3 w-3 animate-pulse rounded-full bg-blue-600" />

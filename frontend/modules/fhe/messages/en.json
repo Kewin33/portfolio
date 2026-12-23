@@ -22,9 +22,14 @@
     "hard": "On encrypted data only additions and multiplications are cheap. Language models also need functions such as softmax. My work is about rebuilding models so that they do without those steps and still answer well.",
     "resultTitle": "My first attempt: CipherChat",
     "result": "A very small model with about 78,000 parameters, computed fully encrypted on two processor cores.",
-    "r1": "2.7 s", "r1t": "per generated character",
-    "r2": "8 of 8", "r2t": "test questions answered the same as without encryption",
-    "r3": "225 MB", "r3t": "of evaluation keys, once per session",
-    "code": "CipherChat on GitHub"
+    "r1": "2.7 s",
+    "r1t": "per generated character",
+    "r2": "8 of 8",
+    "r2t": "test questions answered the same as without encryption",
+    "r3": "225 MB",
+    "r3t": "of evaluation keys, once per session",
+    "code": "CipherChat on GitHub",
+    "play": "Play the example",
+    "analogy": "Picture a locked box with built-in gloves. Someone can work on your things through the gloves, but only you can open the box. FHE goes even further: that person cannot even see what they are working on."
   }
 }

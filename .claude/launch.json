@@ -43,6 +43,15 @@
         "set NEXT_PUBLIC_LOGIN=password&& set NEXT_PUBLIC_BACKEND_URL=http://localhost:8010&& npm --prefix frontend run dev"
       ],
       "port": 3000
+    },
+    {
+      "name": "frontend-production",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "npm --prefix frontend run start"
+      ],
+      "port": 3000
     }
   ]
 }

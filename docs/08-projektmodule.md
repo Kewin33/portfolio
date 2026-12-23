@@ -2,32 +2,21 @@
 
 ## Ein neues Projekt anbinden
 
-Ein Eintrag in `frontend/src/modules/index.ts` genügt. Sidebar, Projektseite und Suche lesen dieselbe Liste.
-
-```ts
-{
-  slug: 'mein-projekt', kind: 'embed', url: 'https://mein-projekt.vercel.app/',
-  title: { de: 'Mein Projekt', en: 'My project' },
-  summary: { de: 'Ein Satz dazu.', en: 'One sentence about it.' },
-  access: 'public',   // oder 'helper', 'friend', 'admin'
-  status: 'live',     // 'draft' sieht nur der Admin
-}
-```
+In der **Verwaltung** auf „Neues Projekt“ klicken. Startseite, Projektseite, Menü, Suche und AI übernehmen es nach höchstens fünf Minuten, ohne neuen Code.
 
 | Art | Wann |
 |---|---|
-| `embed` | Die Web-App läuft schon woanders. Sie wird abgeschottet und sieht den Login der Seite nicht |
-| `module` | Eigenes Werkzeug in `frontend/modules/<name>`, teilt Design, Login, Sprache und Dark Mode |
-| `link` | Nichts zum Ausprobieren. Zeigt eine Projektseite mit Text aus `messages` unter `ProjectStories` |
-
-Danach `npm run content`, damit die Suche das Projekt kennt.
+| Projektseite mit Text | Nichts zum Ausprobieren, oder nur ein Link zur Demo |
+| Fremde Seite eingebettet | Die Web-App läuft schon woanders. Sie wird abgeschottet und sieht den Login der Seite nicht |
+| Eigenes Modul | Eigenes Werkzeug in `frontend/modules/<name>`, teilt Design, Login, Sprache und Dark Mode |
 
 ## Eigenes Modul anlegen
 
 1. Ordner `frontend/modules/fhe` als Vorlage kopieren, Namen in `next.config.ts` und `package.json` ändern.
 2. Seiten unter `src/app/[locale]/<pfad>` anlegen, mit demselben Pfad wie auf der Hauptseite.
-3. Eintrag mit `kind: 'module'`, `app` und `paths` ergänzen.
-4. Bauen mit `node scripts/build-modules.mjs <name>`.
+3. Eintrag in `frontend/src/modules/index.ts` ergänzen: Ordnername, Titel, Seiten, nötige Rolle.
+4. Ist es ein Projekt, in der Verwaltung die Art „Eigenes Modul“ wählen. Die Adresse muss zur Seite passen.
+5. Bauen mit `node scripts/build-modules.mjs <name>`.
 
 ## Technik
 

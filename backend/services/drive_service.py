@@ -13,9 +13,7 @@ from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaIoBaseUpload
 
 SCOPES = ["https://www.googleapis.com/auth/drive"]
-TIMELINE_FILE = "timeline_events.json"
-TIMELINE_MIME = "application/json"
-USERS_FILE = "users.json"
+JSON_MIME = "application/json"
 
 
 class DriveService:
@@ -34,7 +32,6 @@ class DriveService:
             or ""
         )
         self.timeline_folder_id = self.timeline_folder_id.strip() or None
-        self.timeline_file_id = os.getenv("GOOGLE_DRIVE_TIMELINE_FILE_ID", "").strip() or None
         # Projects folder id (can be set via env). If not set, a folder named "Projects" will be used/created.
         self.projects_folder_id = os.getenv("GOOGLE_DRIVE_PROJECTS_FOLDER_ID", "").strip() or None
         self.storage_mode = os.getenv("GOOGLE_DRIVE_STORAGE_MODE", "auto").strip().lower()
@@ -271,31 +268,6 @@ class DriveService:
             message = self._extract_http_error_message(exc)
             raise RuntimeError(f"Google Drive API error (status={status}): {message}") from exc
 
-    def _find_timeline_file(self) -> str | None:
-        if self.timeline_file_id:
-            return self.timeline_file_id
-
-        # ensure the Drive service / credentials are initialized
-        self.ensure_service()
-
-        conditions = [f"name = '{TIMELINE_FILE}'", "trashed = false"]
-        if self.timeline_folder_id:
-            conditions.append(f"'{self.timeline_folder_id}' in parents")
-        query = " and ".join(conditions)
-
-        result = self._execute(
-            self.service.files().list(
-                q=query,
-                spaces="drive",
-                fields="files(id, name)",
-                includeItemsFromAllDrives=True,
-                supportsAllDrives=True,
-                pageSize=1,
-            )
-        )
-        files = result.get("files", [])
-        return files[0]["id"] if files else None
-
     # Generic helpers for JSON files stored in Drive
     def _find_file_by_name(self, name: str) -> str | None:
         if not name:
@@ -361,53 +333,18 @@ class DriveService:
         )
         return created["id"]
 
-    def read_json_file(self, name: str) -> Any:
-        if not name:
-            return None
-        file_id = self._find_file_by_name(name)
-        if not file_id:
-            return None
-        self.ensure_service()
-        try:
-            content = self._execute(
-                self.service.files().get_media(
-                    fileId=file_id,
-                    supportsAllDrives=True,
-                )
-            )
-            text = content.decode("utf-8") if isinstance(content, bytes) else str(content)
-            if not text.strip():
-                return None
-            return json.loads(text)
-        except RuntimeError as exc:
-            # fallback to description field
-            try:
-                meta = self._execute(
-                    self.service.files().get(
-                        fileId=file_id,
-                        fields="description",
-                        supportsAllDrives=True,
-                    )
-                )
-                desc = meta.get("description", "") or ""
-                if not desc.strip():
-                    return None
-                return json.loads(desc)
-            except Exception:
-                raise
-
     def write_json_file(self, name: str, data: Any) -> str:
         if not name:
             raise RuntimeError("name is required")
         # find or create
         file_id = self._find_file_by_name(name)
         payload = json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
-        media = MediaIoBaseUpload(io.BytesIO(payload), mimetype=TIMELINE_MIME, resumable=False)
+        media = MediaIoBaseUpload(io.BytesIO(payload), mimetype=JSON_MIME, resumable=False)
 
         if not file_id:
             metadata: dict[str, Any] = {
                 "name": name,
-                "mimeType": TIMELINE_MIME,
+                "mimeType": JSON_MIME,
             }
             if self.timeline_folder_id:
                 metadata["parents"] = [self.timeline_folder_id]
@@ -415,12 +352,11 @@ class DriveService:
             created = self._execute(
                 self.service.files().create(
                     body=metadata,
-                    media_body=MediaIoBaseUpload(io.BytesIO(payload), mimetype=TIMELINE_MIME, resumable=False),
+                    media_body=MediaIoBaseUpload(io.BytesIO(payload), mimetype=JSON_MIME, resumable=False),
                     fields="id,size,modifiedTime",
                     supportsAllDrives=True,
                 )
             )
-            self.timeline_file_id = created["id"]
             return created["id"]
 
         # update existing
@@ -433,195 +369,6 @@ class DriveService:
                 supportsAllDrives=True,
             )
         )
-        return updated["id"]
-
-    def _create_timeline_file(self) -> str:
-        metadata: dict[str, Any] = {
-            "name": TIMELINE_FILE,
-            "mimeType": TIMELINE_MIME,
-        }
-        if self.timeline_folder_id:
-            metadata["parents"] = [self.timeline_folder_id]
-
-        self.ensure_service()
-        if self.prefer_description_storage:
-            metadata["description"] = "[]"
-            created = self._execute(
-                self.service.files().create(
-                    body=metadata,
-                    fields="id",
-                    supportsAllDrives=True,
-                )
-            )
-        else:
-            created = self._execute(
-                self.service.files().create(
-                    body=metadata,
-                    media_body=MediaIoBaseUpload(
-                        io.BytesIO(b"[]"),
-                        mimetype=TIMELINE_MIME,
-                        resumable=False,
-                    ),
-                    fields="id",
-                    supportsAllDrives=True,
-                )
-            )
-        return created["id"]
-
-    def _get_or_create_timeline_file(self) -> str:
-        existing = self._find_timeline_file()
-        if existing:
-            # If the existing file owner differs from the active identity, create a new file.
-            try:
-                self.ensure_service()
-                info = self._execute(
-                    self.service.files().get(
-                        fileId=existing,
-                        fields="owners(emailAddress)",
-                        supportsAllDrives=True,
-                    )
-                )
-                owners = info.get("owners", []) or []
-                # get authenticated user's email
-                about = self._execute(self.service.about().get(fields="user"))
-                user_email = about.get("user", {}).get("emailAddress")
-                owner_emails = [o.get("emailAddress") for o in owners if o.get("emailAddress")]
-                if user_email and user_email not in owner_emails:
-                    return self._create_timeline_file()
-            except Exception:
-                # if any metadata check fails, fall back to using the existing file id
-                pass
-            return existing
-        return self._create_timeline_file()
-
-    def read_timeline_events(self) -> list[dict[str, Any]]:
-        file_id = self._find_timeline_file()
-        if not file_id:
-            return []
-        self.ensure_service()
-        if self.prefer_description_storage:
-            meta = self._execute(
-                self.service.files().get(
-                    fileId=file_id,
-                    fields="description",
-                    supportsAllDrives=True,
-                )
-            )
-            desc = meta.get("description", "") or ""
-            if not desc.strip():
-                return []
-            parsed = json.loads(desc)
-            if not isinstance(parsed, list):
-                raise RuntimeError("Timeline description content is not a JSON array")
-            return parsed
-
-        try:
-            content = self._execute(
-                self.service.files().get_media(
-                    fileId=file_id,
-                    supportsAllDrives=True,
-                )
-            )
-            text = content.decode("utf-8") if isinstance(content, bytes) else str(content)
-            if not text.strip():
-                return []
-
-            parsed = json.loads(text)
-            if not isinstance(parsed, list):
-                raise RuntimeError("Timeline file content is not a JSON array")
-            return parsed
-        except RuntimeError as exc:
-            msg = str(exc)
-            if self._is_quota_error(msg):
-                if self.storage_mode == "media":
-                    raise RuntimeError(
-                        "Media storage is enforced (GOOGLE_DRIVE_STORAGE_MODE=media) but Drive quota is unavailable for this identity. "
-                        "Use a Shared Drive/freigegebenen Ordner with proper permissions, or switch to GOOGLE_DRIVE_STORAGE_MODE=description."
-                    ) from exc
-                # fallback: read JSON from file description metadata
-                self.prefer_description_storage = True
-                meta = self._execute(
-                    self.service.files().get(
-                        fileId=file_id,
-                        fields="description",
-                        supportsAllDrives=True,
-                    )
-                )
-                desc = meta.get("description", "") or ""
-                if not desc.strip():
-                    return []
-                parsed = json.loads(desc)
-                if not isinstance(parsed, list):
-                    raise RuntimeError("Timeline description content is not a JSON array")
-                return parsed
-            raise
-
-    def write_timeline_events(self, events: list[dict[str, Any]]) -> str:
-        file_id = self._get_or_create_timeline_file()
-        payload = json.dumps(events, ensure_ascii=False, indent=2).encode("utf-8")
-        payload_text = payload.decode("utf-8")
-        if self.prefer_description_storage:
-            self.ensure_service()
-            updated = self._execute(
-                self.service.files().update(
-                    fileId=file_id,
-                    body={"description": payload_text},
-                    fields="id,size,modifiedTime,description",
-                    supportsAllDrives=True,
-                )
-            )
-            self.timeline_file_id = updated["id"]
-            return updated["id"]
-
-        media = MediaIoBaseUpload(io.BytesIO(payload), mimetype=TIMELINE_MIME, resumable=False)
-
-        self.ensure_service()
-        try:
-            updated = self._execute(
-                self.service.files().update(
-                    fileId=file_id,
-                    media_body=media,
-                    fields="id,size,modifiedTime",
-                    supportsAllDrives=True,
-                )
-            )
-        except RuntimeError as exc:
-            msg = str(exc)
-            if self._is_quota_error(msg):
-                if self.storage_mode == "media":
-                    raise RuntimeError(
-                        "Media storage is enforced (GOOGLE_DRIVE_STORAGE_MODE=media) but upload quota is unavailable for this identity. "
-                        "Move target to Shared Drive/freigegebenen Ordner and ensure the OAuth identity has access."
-                    ) from exc
-                self.prefer_description_storage = True
-                # Try creating a new file; if that fails, fallback to description metadata.
-                metadata: dict[str, Any] = {"name": TIMELINE_FILE, "mimeType": TIMELINE_MIME}
-                if self.timeline_folder_id:
-                    metadata["parents"] = [self.timeline_folder_id]
-
-                try:
-                    created = self._execute(
-                        self.service.files().create(
-                            body=metadata,
-                            media_body=MediaIoBaseUpload(io.BytesIO(payload), mimetype=TIMELINE_MIME, resumable=False),
-                            fields="id,size,modifiedTime",
-                            supportsAllDrives=True,
-                        )
-                    )
-                    updated = created
-                except RuntimeError:
-                    # fallback to storing JSON in the file description
-                    updated = self._execute(
-                        self.service.files().update(
-                            fileId=file_id,
-                            body={"description": payload_text},
-                            fields="id,size,modifiedTime,description",
-                            supportsAllDrives=True,
-                        )
-                    )
-            else:
-                raise
-        self.timeline_file_id = updated["id"]
         return updated["id"]
 
     def upload_image(self, data: bytes, filename: str, mime_type: str = "image/jpeg") -> dict:

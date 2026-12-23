@@ -10,8 +10,9 @@ Stand: 23.12.2026. „Gebaut“ heißt: fertig und lokal geprüft, aber noch nic
 | M3 | Anmeldung und Rollen | gebaut, Firebase eingerichtet | erster echter Google-Login durch dich |
 | M4 | Erstes Modul | gebaut | |
 | M5 | Weitere Module | gebaut | Slideshow braucht einen eigenen Dienst |
-| M6 | Inhalte und Projekte | teilweise | Lebenslauf im Zeitstrahl, Bilder und Video für Sidequest und IMDL, Zustimmung des IMDL-Teams |
-| M7 | Suche und AI | gebaut | Morpheus ist langsam, Erlaubnis der TUM |
+| M6 | Inhalte und Projekte | gebaut | Fotos oder Video für Sidequest und IMDL |
+| M7 | Suche und AI | gebaut | Erlaubnis der TUM |
+| M8 | Politur nach der [Bewertung](13-bewertung.md) | gebaut im Branch `feat/portfolio-polish` | dein Blick darauf |
 
 ## Danach
 

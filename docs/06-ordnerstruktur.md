@@ -13,19 +13,22 @@ Portfolio/
 │  ├─ scripts/                Module bauen, Inhalte für die Suche exportieren
 │  └─ src/
 │     ├─ app/[locale]/        Seiten des Kerns
-│     ├─ components/          ui, core, home, projects, timeline, admin, chat, embed, content
-│     ├─ lib/                 Navigation, Login, Rollen, API, Chat
-│     └─ modules/             Modul-Liste: hier trägt man neue Projekte ein
+│     ├─ app/cv/[file]/       Lebenslauf als PDF
+│     ├─ components/          ui, core, home, projects, cv, timeline, board, extras, admin, chat, embed, content
+│     ├─ content/             Kopie der Inhalte, Stellungen für „Matt in einem Zug“
+│     ├─ lib/                 Inhalte, Navigation, Login, Rollen, API, Verschlüsselungs-Effekt
+│     └─ modules/             Liste der eigenen Module
 └─ backend/                   FastAPI
    ├─ db/                     Schema und Zugriff
    ├─ routers/                Endpunkte
-   ├─ services/               Login, Drive, Slideshow
+   ├─ services/               Login, Drive
+   ├─ slideshow/              Entwurf, nur mit ENABLE_SLIDESHOW=1
    ├─ ai/                     Suche, Anbieter, Limits
-   ├─ scripts/                Umzug, lokaler Start
+   ├─ scripts/                Inhalte abgleichen, lokaler Start
    └─ tests/                  pytest
 ```
 
-`planning/` enthält private Notizen, Sicherungen und Zugangsdaten und ist nicht in Git, bis auf einige alte Bilder. Der alte Chat liegt in `planning/alt/`.
+`planning/` enthält private Notizen, Sicherungen und Zugangsdaten und ist nicht in Git.
 
 ## Regeln
 

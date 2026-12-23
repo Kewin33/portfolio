@@ -1,6 +1,6 @@
 # 13. Bewertung und Verbesserungen
 
-Stand: 23.12.2026, vor der Überarbeitung auf dem Branch `feat/portfolio-polish`.
+Die Noten und Probleme beschreiben den Stand vom 23.12.2026 vor der Überarbeitung. Alle 14 Punkte sind im Branch `feat/portfolio-polish` umgesetzt.
 
 ## Ehrliches Urteil
 
@@ -29,8 +29,8 @@ Technisch steckt viel drin, aber die Seite zeigt es nicht. Wer dich nicht kennt,
 | 10 | Werkzeuge sind schwer zu finden und zu teilen | Werkzeug | Kurze Adressen wie `/bingo`, eine Suche mit Strg K, Werkzeugzeile auf der Startseite | A |
 | 11 | Jede Seite heißt gleich, geteilte Links haben kein Vorschaubild | alle | Eigener Titel, Beschreibung und Bild pro Seite, Sitemap | A |
 | 12 | Das Analysebrett behauptet „Stockfish 18“, es läuft Version 10 | Arbeitgeber, Schachspieler | Richtige Angabe | B |
-| 13 | Dateien mit bis zu 789 Zeilen | Arbeitgeber, die in den Code schauen | Aufteilen, Regel: höchstens 300 Zeilen | B |
-| 14 | Der Chat braucht rund 40 Sekunden | alle | Links sofort, einfache Fragen ohne Modell, ehrliche Wartezeit | D |
+| 13 | Dateien mit bis zu 789 Zeilen | Arbeitgeber, die in den Code schauen | Aufteilen, im Frontend liegt jede Datei unter 300 Zeilen | B |
+| 14 | Der Chat braucht rund 40 Sekunden | alle | Links sofort, gleiche Fragen aus dem Speicher, ein zweiter Versuch | D |
 
 ## Was Spaß macht und Eindruck macht
 

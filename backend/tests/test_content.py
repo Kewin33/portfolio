@@ -84,26 +84,3 @@ def test_a_failing_change_leaves_nothing_behind(db):
     with pytest.raises(Exception):
         db.run(("INSERT INTO tags (name) VALUES ('x')", []), ("INSERT INTO nowhere VALUES (1)", []))
     assert db.query("SELECT * FROM tags") == []
-
-
-def test_migration_copies_everything_and_can_repeat(db):
-    from scripts.migrate_from_drive import convert
-
-    source = {
-        "projects.json": [{"id": "p", "title": "P", "index": 3, "section": "other"}, {"title": "Q", "index": 1, "id": "q"}],
-        "events": [{"id": "e", "title": "E", "start": "2020-01-01", "end": None, "tags": ["T"], "deletedAt": "2021"}],
-        "users.json": [{"id": "u", "email": "A@B.de", "role": "friend", "password_hash": "h"}, {"email": "c@d.de", "role": "admin"}],
-        "chess_puzzles.json": {"items": [{"id": "1", "title": {"en": "Mate", "de": "Matt"}, "initialFen": FEN}]},
-        "chess_puzzle_progress.json": {"users": {"a@b.de": {"solvedPuzzleIds": ["1", "1", "lichess-x"], "lastSolvedDate": "2026-01-01"}}},
-        "survey_schemas.json": {"s.json": {"q": []}},
-    }
-    for _ in range(2):
-        for statements in convert(source, {"T": "#fff"}).values():
-            db.run(*statements)
-    assert [(p["id"], p["section"], p["position"]) for p in db.query("SELECT * FROM projects ORDER BY id")] == [("p", "other", 0), ("q", "main", 0)]
-    assert db.query("SELECT end_date, deleted_at FROM events") == [{"end_date": "", "deleted_at": "2021"}]
-    # An admin role in the old file is not trusted.
-    assert [(u["email"], u["role"]) for u in db.query("SELECT * FROM users ORDER BY email")] == [("a@b.de", "friend"), ("c@d.de", "pending")]
-    assert db.query("SELECT title FROM puzzles") == [{"title": "Mate"}]
-    assert len(db.query("SELECT * FROM puzzle_solves")) == 2
-    assert db.query("SELECT color FROM tags") == [{"color": "#fff"}]

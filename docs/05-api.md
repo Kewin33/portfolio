@@ -23,12 +23,13 @@ Nur ohne `FIREBASE_PROJECT_ID`, für lokales Arbeiten: `POST /auth/admin`, `/use
 |---|---|---|---|
 | GET | `/search?q=&locale=` | öffentlich | passende Seiten |
 | POST | `/ai/chat` | öffentlich, begrenzt | Antwort als Server-Sent Events: `sources`, `text`, `done` oder `unavailable` |
+| POST | `/ai/bingo` | öffentlich, begrenzt | Vorschläge für Bingofelder, `{items: []}`. 503 ohne AI |
 
 ## Projekte
 
 | Methode | Pfad | Zugriff | Zweck |
 |---|---|---|---|
-| GET | `/projects` | öffentlich | alle Projekte, sortiert |
+| GET | `/projects` | öffentlich | alle Projekte, sortiert. Entwürfe nur für den Admin |
 | POST | `/projects` | Admin | anlegen |
 | PATCH, DELETE | `/projects/{project_id}` | Admin | ändern, löschen |
 | PUT | `/projects/reorder` | Admin | Reihenfolge speichern |

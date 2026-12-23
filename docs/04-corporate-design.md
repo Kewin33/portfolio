@@ -2,10 +2,6 @@
 
 **Der Stil der Seite bleibt.** Blau und Slate, im Dark Mode Petrol, weiche Verläufe und Bewegung beim Scrollen gehören dazu. Diese Regeln sorgen nur dafür, dass alles zusammenpasst.
 
-## Ausgangslage
-
-Gezählt im Frontend: Slate und Gray machen den größten Teil aus, danach folgt Blau. Violett kommt nur in einzelnen Werkzeugen vor, Petrol nur im Dark Mode. Slate und Gray sind fast gleich und werden gemischt verwendet.
-
 ## Farben
 
 | Token | Hell | Dunkel | Verwendung |
@@ -21,7 +17,7 @@ Gezählt im Frontend: Slate und Gray machen den größten Teil aus, danach folgt
 | `--accent-bg` | Blue 100 `#dbeafe` | Blue 900 `#1e3a8a` | Hintergrund aktiver Einträge |
 | `--heading` | Blue 700 `#1d4ed8` | Teal 200 `#99f6e4` | große Überschriften |
 
-Rot, Grün und Bernstein bleiben für Fehler, Erfolg und Warnung. Gray wird zu Slate, Violett in den Werkzeugen zu Blau.
+Rot, Grün und Bernstein bleiben für Fehler, Erfolg und Hinweis. Alle Schachbretter haben dieselben Felder: hell `#dbeafe`, dunkel `#6f9fd8`, im Dark Mode Petrol.
 
 ## Stil, der bleibt
 
@@ -30,6 +26,8 @@ Rot, Grün und Bernstein bleiben für Fehler, Erfolg und Warnung. Gray wird zu S
 - **Tippanimation** in der Begrüßung.
 - **Zeitstrahl** mit runden, farbigen Balken in den Farben der Tags.
 - **Linie** in der Sidebar als eigenes Erkennungszeichen.
+- **Schachbrett** als Wegweiser: Jede Figur ist eine Seite. Daneben steht immer eine normale Liste.
+- **Große Projektkarten** abwechselnd links und rechts, der Text überlappt das Bild.
 
 ## Schrift
 
@@ -45,14 +43,18 @@ Rot, Grün und Bernstein bleiben für Fehler, Erfolg und Warnung. Gray wird zu S
 
 | Bedarf | Radix-Baustein |
 |---|---|
-| Sidebar, Projektdetails, Suche | Dialog |
+| Sidebar, Suche, Terminal | Dialog |
 | Technologie-Namen | Tooltip |
-| Konto- und Sprachmenü | Dropdown Menu |
-| Lebenslauf-Bereiche | Tabs |
+| Konto | Dropdown Menu |
+| Liste oder Zeitstrahl, Bereiche | Toggle Group |
+| Verwaltung | Tabs |
 | Rollen und Filter | Select |
-| Rückmeldungen | Toast |
 
 Die Bausteine liegen in `frontend/src/components/ui/`. Module nutzen dieselben, so sieht alles gleich aus.
+
+## Seitenaufbau
+
+Jede Seite außer der Startseite nutzt `PageLayout`: gleiche Breite, gleicher Titel, gleiche Einblendung. Oben steht überall dieselbe Leiste mit Menü, Pfad, Suche, Farben, Sprache und Login. Nichts davon wiederholt sich im Footer. Eingebettete Seiten tragen oben rechts die Marke „Eingebettet“.
 
 ## Sprache
 

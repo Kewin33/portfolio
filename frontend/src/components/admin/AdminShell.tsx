@@ -2,7 +2,8 @@
 
 import { Tabs } from 'radix-ui';
 import { useTranslations } from 'next-intl';
-import SectionHeader from '@/components/content/SectionHeader';
+import PageLayout from '@/components/core/layout/PageLayout';
+import AdminCv from './AdminCv';
 import AdminProjects from './AdminProjects';
 import AdminUsers from './AdminUsers';
 
@@ -13,14 +14,17 @@ export default function AdminShell() {
   const t = useTranslations('Admin');
 
   return (
-    <Tabs.Root defaultValue="projects" className="mx-auto w-full max-w-5xl px-4 py-8 md:px-8">
-      <SectionHeader title="Admin" compact />
-      <Tabs.List aria-label="Admin" className="mb-6 flex flex-wrap gap-2">
+    <PageLayout title={t('title')} subtitle={t('subtitle')}>
+    <Tabs.Root defaultValue="projects" className="mx-auto w-full max-w-5xl">
+      <Tabs.List aria-label={t('title')} className="mb-8 flex flex-wrap gap-2">
         <Tabs.Trigger value="projects" className={tabClass}>{t('tabs.projects')}</Tabs.Trigger>
+        <Tabs.Trigger value="cv" className={tabClass}>{t('tabs.cv')}</Tabs.Trigger>
         <Tabs.Trigger value="users" className={tabClass}>{t('tabs.users')}</Tabs.Trigger>
       </Tabs.List>
       <Tabs.Content value="projects"><AdminProjects /></Tabs.Content>
+      <Tabs.Content value="cv"><AdminCv /></Tabs.Content>
       <Tabs.Content value="users"><AdminUsers /></Tabs.Content>
     </Tabs.Root>
+    </PageLayout>
   );
 }

@@ -9,11 +9,12 @@ export class ApiError extends Error {
 /** Request to the backend with the current login. Throws with the server's message. */
 export async function api<T>(path: string, { body, ...init }: Omit<RequestInit, 'body'> & { body?: unknown } = {}): Promise<T> {
   const token = localStorage.getItem('token');
+  const upload = body instanceof FormData;
   const res = await fetch(`${API}${path}`, {
     cache: 'no-store',
     ...init,
-    headers: { ...(body !== undefined && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    headers: { ...(body !== undefined && !upload && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
+    body: upload ? body : body === undefined ? undefined : JSON.stringify(body),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new ApiError(typeof data.detail === 'string' ? data.detail : `HTTP ${res.status}`, res.status);

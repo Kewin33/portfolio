@@ -1,14 +1,28 @@
 # 10. Navigation
 
-Die Sidebar zeigt die Seite als **Linie mit Haltestellen**.
+Vier Wege führen überall hin. Alle lesen dieselbe Datei, `frontend/src/lib/navigation.ts`, dazu kommen die Projekte aus der Datenbank.
 
-- Der Pfeil neben einem Eintrag öffnet seine Unterseiten. Sie zweigen direkt darunter ab.
-- **Alle höheren Ebenen bleiben stehen**, auch die Einträge daneben. Man sieht immer, wo man ist und wohin man sonst noch kann.
-- Ein Klick auf den Namen öffnet die Seite.
+| Weg | Für wen |
+|---|---|
+| **Sidebar** als Linie mit Haltestellen | wer sich umsehen will |
+| **Schachbrett**, jede Figur ist eine Seite | wer spielen will |
+| **Suche** mit Strg K oder dem Knopf oben | wer weiß, was er will |
+| **Kurze Adressen** wie `/bingo` | wer einen Link bekommt |
+
+## Sidebar
+
+- Unter jedem Eintrag steht in einer Zeile, was dort wartet.
+- Der Pfeil öffnet die Unterseiten. Sie zweigen direkt darunter ab.
+- **Alle höheren Ebenen bleiben stehen**, auch die Einträge daneben.
 - Der Weg zur aktuellen Seite ist blau, die aktuelle Haltestelle ausgefüllt.
-- Beim Öffnen ist der Zweig der aktuellen Seite schon offen.
-- Seiten ohne passende Rolle bleiben mit Schloss sichtbar.
+- Seiten ohne passende Rolle bleiben mit Schloss sichtbar. Leere Entwürfe sieht nur der Admin.
 
-Auf den Unterseiten sitzt der Menüknopf in der Leiste oben und verdeckt keinen Inhalt mehr. Daneben stehen Breadcrumbs, am Handy nur die letzten zwei Ebenen.
+## Schachbrett
 
-Alles steht in einer Datei: `frontend/src/lib/navigation.ts`. Projekte kommen automatisch aus der Modul-Liste dazu.
+Auf der Startseite, unter Schach, Schachfreizeit und Umfrage. Beim Überfahren zeigt das Brett, wohin die Figur ziehen könnte. Jede Figur trägt ihren Namen, und daneben steht dieselbe Auswahl als Liste. Tastatur und Screenreader nutzen normale Links.
+
+## Suche und Extras
+
+Die Suche findet Seiten und Befehle: Lebenslauf als PDF, Farben, Sprache, Seite verschlüsseln, Terminal. Findet sie nichts, geht die Frage an die AI.
+
+Versteckt sind ein Terminal (`sudo hire alex`), der Konami-Code und ein Gruß in der Browser-Konsole.

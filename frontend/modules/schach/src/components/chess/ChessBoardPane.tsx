@@ -1,5 +1,6 @@
 'use client';
 
+import { BOARD_STYLE } from '@/lib/board';
 import { useEffect, useMemo } from 'react';
 import { Chessboard } from 'react-chessboard';
 import { useTranslations } from 'next-intl';
@@ -70,8 +71,7 @@ export default function ChessBoardPane({
             onPieceDrop: onDrop,
             onSquareClick,
             boardOrientation,
-            darkSquareStyle: { backgroundColor: '#779556' },
-            lightSquareStyle: { backgroundColor: '#ebecd0' },
+            ...BOARD_STYLE,
           }}
         />
       </div>

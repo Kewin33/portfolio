@@ -1,7 +1,7 @@
 {
   "ChessAnalysisPage": {
-    "title": "Chess Analysis",
-    "subtitle": "Build positions, test moves, and evaluate with the engine",
+    "title": "Analysis board",
+    "subtitle": "Set up a position, try moves and ask Stockfish",
     "hint": "Drag pieces to play, load positions via FEN or PGN, and enable the engine in the panel next to or below the board."
   },
   "ChessBoard": {
@@ -34,13 +34,12 @@
     "pgnPlaceholder": "Paste PGN..."
   },
   "ChessPuzzles": {
-    "title": "Chess Puzzles",
-    "subtitle": "The most interesting puzzles I have come across",
+    "title": "Puzzles",
+    "subtitle": "The nicest puzzles I have come across. Pick a square with a number.",
     "counterLabel": "Total solved",
     "trackingSignedIn": "Progress is saved to your account.",
     "trackingGuest": "Guest mode: progress is local only.",
     "register": "Register",
-    "selectPuzzle": "Select a puzzle",
     "closePuzzle": "Close puzzle",
     "loading": "Loading puzzles...",
     "noPuzzles": "No puzzles available yet.",
@@ -112,7 +111,8 @@
       "uciMovePlaceholder": "UCI move",
       "addChild": "Add reply move",
       "removeMove": "Remove move"
-    }
+    },
+    "solvedMark": "solved"
   },
   "ChessSidebar": {
     "controls": {

@@ -57,7 +57,10 @@
     "cards": {
       "analysis": "Umfrage auswerten",
       "data": "Antworten eingeben",
-      "schema": "Fragebogen erstellen"
+      "schema": "Fragebogen erstellen",
+      "analysisHint": "Antworten als Zahlen und Diagramme",
+      "dataHint": "Papierbögen übertragen, auch per Sprache",
+      "schemaHint": "Fragen festlegen und ändern"
     },
     "analysisTitle": "Umfrage auswerten",
     "analysisSubtitle": "Kennzahlen und Verteilungen ansehen",
@@ -181,5 +184,9 @@
       "schema": "Fragebogen",
       "backToKjem": "Zurück zu KJEM"
     }
+  },
+  "Board": {
+    "label": "Seiten als Schachfiguren",
+    "help": "Jede Figur ist eine Seite. Zieh los!"
   }
 }

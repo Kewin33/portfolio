@@ -3,7 +3,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import MarkdownContent from "../content/MarkdownContent";
 import TimelinePopup from "./TimelinePopup";
 import { eventRange, placeEvents, readableOn } from "./timelineLayout";
 
@@ -19,16 +18,11 @@ export interface TimelineEvent {
 interface TimelineProps {
   events: TimelineEvent[];
   tagColors?: Record<string, string | null>;
-  /** Fraction, 1 = 100 %. */
-  zoom?: number;
   /** Stack events instead of scrolling sideways when the lanes do not fit. */
   fitWidth?: boolean;
 }
 
-const MIN_ZOOM = 0.000001;
-const MAX_ZOOM = 0.25;
-const YEAR_LABEL_THRESHOLD = 0.1;
-const COMPACT_THRESHOLD = 0.08;
+const BASE_HEIGHT = 760;
 
 const PADDING = { top: 40, bottom: 80 };
 const AXIS_LEFT = 58;
@@ -41,7 +35,7 @@ const MAX_LANE = 420;
 
 const FALLBACK_COLORS = ["#2563eb", "#16a34a", "#eab308", "#db2777", "#f97316", "#0ea5e9", "#a21caf", "#f43f5e"];
 
-export default function Timeline({ events, tagColors, zoom = 0.00001, fitWidth = false }: TimelineProps) {
+export default function Timeline({ events, tagColors, fitWidth = false }: TimelineProps) {
   const t = useTranslations("Timeline");
   const locale = useLocale();
   const reduceMotion = useReducedMotion();
@@ -51,8 +45,6 @@ export default function Timeline({ events, tagColors, zoom = 0.00001, fitWidth =
   const [labelHeights, setLabelHeights] = useState<number[]>([]);
   const [active, setActive] = useState<{ index: number; anchor: HTMLElement } | null>(null);
 
-  const z = Math.min(Math.max(zoom, MIN_ZOOM), MAX_ZOOM);
-  const compact = z <= COMPACT_THRESHOLD;
 
   const items = useMemo(
     () =>
@@ -77,7 +69,7 @@ export default function Timeline({ events, tagColors, zoom = 0.00001, fitWidth =
     if (root.parentElement) observer.observe(root.parentElement);
     root.querySelectorAll("[data-label]").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [items, compact]);
+  }, [items]);
 
   if (items.length === 0) {
     return <div className="text-center text-slate-500 dark:text-slate-400">{t("timelineEmpty")}</div>;
@@ -85,12 +77,10 @@ export default function Timeline({ events, tagColors, zoom = 0.00001, fitWidth =
 
   const min = items[0].from;
   const max = Math.max(...items.map((i) => i.to));
-  const days = Math.max(1, Math.ceil((max - min) / 86400000));
-  const baseHeight = Math.max(760, days * 12 * z);
   const available = width - LANES_LEFT;
 
   // A taller axis separates neighbours, so it often saves a lane.
-  const heights = fitWidth ? [baseHeight, baseHeight * 1.3, baseHeight * 1.7] : [baseHeight];
+  const heights = fitWidth ? [BASE_HEIGHT, BASE_HEIGHT * 1.3, BASE_HEIGHT * 1.7] : [BASE_HEIGHT];
   let layout = placeEvents(items, labelHeights, heights[0], PADDING);
   let axisHeight = heights[0];
   for (const height of heights.slice(1)) {
@@ -113,15 +103,8 @@ export default function Timeline({ events, tagColors, zoom = 0.00001, fitWidth =
     event.tags?.map((tag) => tagColors?.[tag]).find(Boolean) ?? FALLBACK_COLORS[index % FALLBACK_COLORS.length];
 
   const ticks: { time: number; label: string }[] = [];
-  const cursor = new Date(min);
-  const yearly = z <= YEAR_LABEL_THRESHOLD;
-  const next = yearly
-    ? new Date(cursor.getFullYear() + 1, 0, 1)
-    : new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
-  while (next.getTime() <= max) {
-    ticks.push({ time: next.getTime(), label: yearly ? `${next.getFullYear()}` : formatDate(next.getTime()) });
-    if (yearly) next.setFullYear(next.getFullYear() + 1);
-    else next.setMonth(next.getMonth() + 1);
+  for (let year = new Date(min).getFullYear() + 1; new Date(year, 0, 1).getTime() <= max; year++) {
+    ticks.push({ time: new Date(year, 0, 1).getTime(), label: `${year}` });
   }
 
   return (
@@ -161,13 +144,13 @@ export default function Timeline({ events, tagColors, zoom = 0.00001, fitWidth =
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: Math.min(index * 0.06, 0.6) }}
-            tabIndex={compact ? 0 : undefined}
+            tabIndex={0}
             aria-describedby={active?.index === index ? popupId : undefined}
-            onMouseEnter={compact ? open : undefined}
+            onMouseEnter={open}
             onMouseLeave={close}
-            onFocus={compact ? open : undefined}
+            onFocus={open}
             onBlur={close}
-            onClick={compact ? open : undefined}
+            onClick={open}
             className={`rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${stacked ? "relative mb-4 flex min-h-16 gap-4" : "absolute"}`}
             style={stacked ? undefined : { left: LANES_LEFT + place.lane * laneWidth, top: place.top, width: LABEL_LEFT + LABEL_WIDTH, height: place.height }}
           >
@@ -182,9 +165,8 @@ export default function Timeline({ events, tagColors, zoom = 0.00001, fitWidth =
                 {event.title}
               </div>
               <div className="text-sm text-slate-600 dark:text-slate-300">{formatRange(item)}</div>
-              {!compact && event.description?.trim() ? <MarkdownContent content={event.description} className="text-sm" pClassName="text-sm text-slate-700 dark:text-slate-300" /> : null}
             </div>
-            {compact && active?.index === index && (
+            {active?.index === index && (
               <TimelinePopup id={popupId} anchor={active.anchor} event={event} dates={formatRange(item)} color={color} tagColors={tagColors} />
             )}
           </motion.div>

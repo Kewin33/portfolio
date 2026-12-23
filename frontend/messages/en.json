@@ -200,83 +200,12 @@
     "skip": "Skip to content"
   },
   "Breadcrumb": {
-    "ariaLabel": "Where you are"
+    "ariaLabel": "Where you are",
+    "login": "Sign in"
   },
   "Timeline": {
     "timelineEmpty": "Nothing here yet.",
-    "since": "since {date}",
-    "title": "Timeline",
-    "addEvent": "Add Event",
-    "editEvent": "Edit Event",
-    "manageEvents": "Manage Events",
-    "eventTitle": "Event Title",
-    "eventDescription": "Description",
-    "startDate": "Start",
-    "endDate": "End",
-    "add": "Add",
-    "save": "Save",
-    "cancel": "Cancel",
-    "edit": "Edit",
-    "softDelete": "Soft Delete",
-    "deletedEvents": "Deleted events",
-    "restore": "Restore",
-    "deletePermanent": "Delete permanently",
-    "eventTags": "Event Tags",
-    "filterTags": "Filter tags",
-    "newTagPrompt": "New tag name:",
-    "newTagButton": "+ New tag",
-    "searchTitle": "Search by title",
-    "zoom": "Zoom",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "zoomReset": "Reset",
-    "loading": "Loading timeline...",
-    "events": {
-      "portfolio": {
-        "title": "Portfolio Launch",
-        "description": "My portfolio project is live!"
-      },
-      "tournament": {
-        "title": "Chess Tournament",
-        "description": "Participated in a Lichess blitz tournament."
-      },
-      "music": {
-        "title": "Music Release",
-        "description": "Released a new song on Spotify."
-      },
-      "studies": {
-        "title": "Exam Phase",
-        "description": "Intense study phase overlapping with the tournament."
-      }
-    }
-  },
-  "MusicPage": {
-    "title": "Music",
-    "subtitle": "My original songs, covers, and audio uploads",
-    "playerTitle": "Spotify-like Player (Placeholder)",
-    "playerPlaceholder": "React H5 Audio Player / Native Audio Tag"
-  },
-  "StudiesPage": {
-    "title": "Computer Science Studies",
-    "subtitle": "PDF collection and useful tools",
-    "toolTitle": "PDF Summarizer Tool",
-    "toolDescription": "Integrate existing Python backend / Next.js logic here via iframe or direct migration.",
-    "toolPlaceholder": "Tool Component Placeholder"
-  },
-  "SportsPage": {
-    "title": "Sports & Clips",
-    "subtitle": "Gallery of cool sport clips",
-    "video": "Video"
-  },
-  "HobbiesPage": {
-    "title": "Hobbies",
-    "subtitle": "Things I enjoy outside of studies and coding",
-    "items": {
-      "chess": "Chess",
-      "music": "Music",
-      "fitness": "Fitness",
-      "travel": "Travel"
-    }
+    "since": "since {date}"
   },
   "AccountControls": {
     "toDark": "Dark colours",
@@ -295,74 +224,91 @@
     }
   },
   "Admin": {
+    "title": "Administration",
+    "subtitle": "Changes appear on the website within five minutes.",
     "tabs": {
       "projects": "Projects",
+      "cv": "CV",
       "users": "Users"
     },
-    "actions": {
-      "close": "Close"
-    },
     "projects": {
-      "title": "Admin: Projects",
-      "confirmDeleteProject": "Delete this project?",
-      "noProjectsYet": "No projects yet.",
-      "noProjectsInSection": "No projects in this section.",
-      "noImage": "No image",
+      "new": "New project",
+      "edit": "Edit",
+      "delete": "Delete",
+      "save": "Save",
+      "busy": "One moment …",
+      "cancel": "Cancel",
+      "saved": "Saved.",
+      "deleted": "Deleted.",
+      "failed": "That did not work: {error}",
+      "confirmDelete": "Delete “{name}” for good?",
+      "up": "Move {name} up",
+      "down": "Move {name} down",
+      "kind": "Type",
+      "status": "Visibility",
+      "section": "Place on the home page",
+      "kinds": {
+        "link": "Project page with text",
+        "embed": "Foreign page, embedded",
+        "module": "Own module"
+      },
+      "states": {
+        "live": "Public",
+        "draft": "Draft"
+      },
       "sections": {
-        "main": "Main Projects",
-        "other": "Other Projects"
+        "main": "Large card",
+        "other": "Small card"
       },
-      "actions": {
-        "reload": "Reload",
-        "newProject": "+ New Project",
-        "edit": "Edit",
-        "delete": "Delete"
+      "fields": {
+        "title": "Title",
+        "summary": "One sentence",
+        "highlight": "Result",
+        "description": "Technology",
+        "story": "Story",
+        "slug": "Address",
+        "period": "Period",
+        "demo": "Address of the app",
+        "image": "Picture",
+        "skills": "Technology icons"
       },
-      "messages": {
-        "loadedCount": "Loaded {count} projects",
-        "loadFailed": "Load failed: {error}",
-        "updated": "Updated project",
-        "created": "Created project",
-        "saveFailed": "Save failed: {error}",
-        "reorderUpdated": "Project order updated",
-        "reorderFailed": "Reorder failed: {error}",
-        "deleted": "Deleted",
-        "deleteFailed": "Delete failed: {error}"
-      },
-      "form": {
-        "editProject": "Edit Project",
-        "newProject": "New Project",
-        "projectImage": "Project Image",
-        "projectImageAlt": "Project image",
-        "previewAlt": "preview",
-        "section": {
-          "main": "Main",
-          "other": "Other"
-        },
-        "placeholders": {
-          "title": "Title *",
-          "description": "Description",
-          "github": "GitHub URL",
-          "demo": "Demo URL"
-        },
-        "actions": {
-          "choose": "Choose",
-          "save": "Save",
-          "cancel": "Cancel"
-        },
-        "errors": {
-          "titleRequired": "Title is required",
-          "imageUploadFailed": "Image upload failed",
-          "saveFailed": "Save failed"
-        },
-        "techIcons": {
-          "label": "Tech Icons",
-          "selectIcon": "Select icon",
-          "searchPlaceholder": "Search icons...",
-          "noResults": "No results",
-          "removeIcon": "Remove icon"
-        }
+      "hints": {
+        "title": "",
+        "summary": "for people outside the field",
+        "highlight": "only what is proven",
+        "description": "for people in the field",
+        "story": "Markdown, headings with ##",
+        "slug": "empty: made from the title",
+        "demo": "shown for “embedded”"
       }
+    },
+    "cv": {
+      "new": "New entry",
+      "edit": "Edit",
+      "delete": "Delete",
+      "restore": "Restore",
+      "forever": "Delete for good",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Saved.",
+      "moved": "Moved to the bin.",
+      "restored": "Restored.",
+      "gone": "Deleted for good.",
+      "failed": "That did not work: {error}",
+      "confirmDelete": "Delete “{name}” for good?",
+      "search": "Search entries",
+      "open": "today",
+      "trash": "Bin ({count})",
+      "colours": "Colours in the timeline",
+      "title": "Title",
+      "place": "Place or organisation",
+      "start": "Start",
+      "end": "End",
+      "endHint": "empty: still running",
+      "description": "Description",
+      "tags": "Areas",
+      "tagsHint": "“CV” means: also in the short version and the PDF",
+      "newTag": "New area, then Enter"
     },
     "users": {
       "inviteLabel": "Invite someone",

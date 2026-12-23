@@ -59,14 +59,28 @@ sequenceDiagram
   N->>F: POST /api/ai/chat
   F->>F: Limit prüfen, Seite durchsuchen
   F-->>N: passende Seiten
-  F->>Q: Frage und gefundene Fakten
+  F->>Q: Frage und alle öffentlichen Inhalte
   Q-->>F: Antwort, Stück für Stück
   F-->>N: Antwort, Stück für Stück
 ```
 
 Fällt das Modell aus, bleiben die passenden Seiten als Antwort stehen.
 
+## Wenn das Backend schläft
+
+Nach 15 Minuten ohne Besucher schläft Render ein, das Aufwachen kann eine Minute dauern. Startseite, Projekte und Lebenslauf merken davon nichts:
+
+```mermaid
+flowchart LR
+  T[(Turso)] --> F[FastAPI]
+  F -->|höchstens alle 5 Minuten| N[fertige Seiten auf Vercel]
+  S[site.json im Repo] -->|beim Bauen, falls F schläft| N
+  N --> B[Browser]
+```
+
+Klappt eine Auffrischung nicht, bleibt die letzte gute Fassung stehen.
+
 ## Bekannte Grenzen
 
-- Nach 15 Minuten ohne Besucher schläft Render ein. Der nächste Aufruf kann eine Minute dauern.
+- Login, Puzzles, Suche im Chat und Umfragen brauchen das wache Backend.
 - Die Limits für den Chat zählen im Arbeitsspeicher und beginnen nach einem Neustart von vorn.

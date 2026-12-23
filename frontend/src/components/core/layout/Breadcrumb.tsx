@@ -17,7 +17,7 @@ export default function Breadcrumb() {
   const trail = trailTo(path, nav).map((n) => ({ label: n.label[locale], href: n.href }));
   if (trail.length === 0) {
     const last = path.split('/').filter(Boolean).pop() ?? '';
-    trail.push({ label: last.charAt(0).toUpperCase() + last.slice(1), href: path });
+    trail.push({ label: t.has(last) ? t(last) : last.charAt(0).toUpperCase() + last.slice(1), href: path });
   }
   const crumbs = [{ label: nav[0].label[locale], href: '/' }, ...trail];
 
@@ -28,11 +28,11 @@ export default function Breadcrumb() {
         return (
           // Phones show the last two levels only.
           <span key={crumb.href} className={`min-w-0 items-center ${i < crumbs.length - 2 ? 'hidden sm:flex' : 'flex'}`}>
-            {i > 0 && <ChevronRight size={14} className="mx-1 shrink-0 text-slate-500 dark:text-slate-400" />}
+            {i > 0 && <ChevronRight size={14} className={`mx-1 shrink-0 ${i === crumbs.length - 2 ? 'hidden sm:block' : ''} text-slate-500 dark:text-slate-400`} />}
             {last ? (
               <span aria-current="page" className="truncate font-medium text-slate-900 dark:text-slate-100">{crumb.label}</span>
             ) : (
-              <Link href={crumb.href} className="truncate rounded transition-colors hover:text-blue-600 dark:hover:text-blue-400">{crumb.label}</Link>
+              <Link href={crumb.href} className="inline-flex min-h-11 items-center truncate rounded transition-colors hover:text-blue-600 dark:hover:text-blue-400">{crumb.label}</Link>
             )}
           </span>
         );

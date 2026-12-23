@@ -1,6 +1,6 @@
 # 3. Datenbank
 
-Turso ist gehostetes SQLite. Das Schema steht in [backend/db/schema.sql](../backend/db/schema.sql) und wird beim Start angelegt. Bilder bleiben auf Google Drive, `projects.image` enthält den Link.
+Turso ist gehostetes SQLite. Das Schema steht in [backend/db/schema.sql](../backend/db/schema.sql) und wird beim Start angelegt. Fehlende Spalten ergänzt das Backend beim Start selbst (`ADDED_COLUMNS` in `database.py`). `projects.image` enthält einen Pfad im Frontend oder einen Link zu Google Drive.
 
 ```mermaid
 erDiagram
@@ -9,15 +9,20 @@ erDiagram
   EVENTS }o--o{ TAGS : "markiert mit"
   PROJECTS {
     text id PK
+    text slug UK
     text title
-    text image
-    text skills
+    text summary
+    text story
+    text highlight
+    text kind
+    text status
     text section
     int position
   }
   EVENTS {
     text id PK
     text title
+    text place
     text start_date
     text end_date
     text tags
@@ -50,12 +55,23 @@ erDiagram
   }
 ```
 
+- Felder mit `_de` am Ende sind deutsch, die anderen englisch. Fehlt der deutsche Text, erscheint der englische.
+- `kind`: `link` (Projektseite), `embed` (fremde Seite), `module` (eigenes Modul). `status`: `draft` sieht nur der Admin.
+- Das Tag `CV` holt einen Eintrag in die Kurzfassung und ins PDF.
 - Ein leeres `end_date` heißt „läuft noch“.
 - `tags` und `skills` sind JSON-Listen.
 - `puzzle_id` kann auch ein Lichess-Puzzle sein, deshalb gibt es keinen Fremdschlüssel.
 
+## Eine Quelle für alles
+
+Startseite, Projektseiten, Menü, Lebenslauf, PDF und AI lesen dieselben zwei Tabellen. Eine Kopie liegt in `frontend/src/content/site.json`, sie gilt beim Bauen, falls das Backend schläft.
+
+| Befehl im Ordner `backend` | Wirkung |
+|---|---|
+| `python scripts/content.py pull` | Datenbank in die Datei schreiben |
+| `python scripts/content.py push` | zeigen, was in die Datenbank käme |
+| `python scripts/content.py push --write` | Datei in die Datenbank schreiben. Einträge, die in der Datei fehlen, bleiben unberührt |
+
 ## Umzug von Google Drive
 
-Am 23.12.2026 mit `backend/scripts/migrate_from_drive.py --write` durchgeführt: 5 Projekte, 28 Ereignisse, 10 Tags, 1 Konto, 4 Puzzles, 5 gelöste Puzzles und 4 Fragebögen. Jeder Wert wurde verglichen, ohne Abweichung. Die Sicherung liegt in `planning/backups/`.
-
-Bis zum Deployment nutzt die Live-Seite noch die alten Dateien. Wurde dort inzwischen etwas geändert, das Skript direkt vor dem Deployment noch einmal ausführen. Danach nicht mehr, es würde neuere Änderungen überschreiben.
+Am 23.12.2026 erledigt: 5 Projekte, 28 Ereignisse, 10 Tags, 1 Konto, 4 Puzzles, 5 gelöste Puzzles und 4 Fragebögen, jeder Wert verglichen. Die Sicherung liegt in `planning/backups/`, das Skript im Branch `feat/modular-portfolio`.

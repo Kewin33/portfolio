@@ -57,7 +57,10 @@
     "cards": {
       "analysis": "Analyse a survey",
       "data": "Enter answers",
-      "schema": "Build a questionnaire"
+      "schema": "Build a questionnaire",
+      "analysisHint": "Answers as figures and charts",
+      "dataHint": "Type in paper forms, or dictate them",
+      "schemaHint": "Set up and change the questions"
     },
     "analysisTitle": "Survey analysis",
     "analysisSubtitle": "Look at key figures and distributions",
@@ -181,5 +184,9 @@
       "schema": "Questionnaire",
       "backToKjem": "Back to KJEM"
     }
+  },
+  "Board": {
+    "label": "Pages as chess pieces",
+    "help": "Every piece is a page. Your move!"
   }
 }

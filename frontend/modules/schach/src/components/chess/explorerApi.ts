@@ -30,8 +30,7 @@ export class ExplorerError extends Error {
   }
 }
 
-export const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE || process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+export const API_BASE = process.env.NEXT_PUBLIC_BACKEND_URL ?? '';
 const CACHE_TTL_MS = 90_000;
 
 const responseCache = new Map<string, { ts: number; data: unknown }>();

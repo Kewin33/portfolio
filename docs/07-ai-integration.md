@@ -4,20 +4,36 @@ Der Chat „Frag mich“ hilft beim Finden und stellt Alex begeistert vor, aber 
 
 ## So funktioniert er
 
-1. Die Frage durchsucht alle öffentlichen Inhalte: Projekte, Lebenslauf, Werkzeuge.
-2. Passende Seiten erscheinen sofort als Links.
-3. Qwen 3.8 schreibt aus den Funden eine kurze Antwort.
-4. Antwortet das Modell nicht innerhalb von 40 Sekunden, bleiben die Links stehen.
+1. Die Volltextsuche findet passende Seiten. Sie erscheinen sofort als Links.
+2. Qwen 3.8 bekommt die Frage und **alle** öffentlichen Inhalte, zusammen rund 11.000 Zeichen.
+3. Die Antwort erscheint Wort für Wort. Lehnt der Dienst eine Anfrage ab, versucht das Backend es einmal neu.
+4. Dieselbe Frage ohne Vorgeschichte wird sechs Stunden lang aus dem Speicher beantwortet.
+5. Fällt das Modell aus, bleiben die Links stehen.
 
-**Suche statt großem RAG:** Die Inhalte sind klein, deshalb reicht Volltextsuche (SQLite FTS5) mit Wortanfängen und einer kleinen Synonymliste. Embeddings lohnen sich erst, wenn echte Fragen nichts finden. Statt vier einzelner Tools sucht das Backend selbst vor jeder Antwort. Das spart Wartezeit, weil das Modell nur einmal gefragt wird.
+**Warum kein RAG:** Die ganze Seite passt in eine Anfrage. So scheitert keine Antwort daran, dass die Suche ein Wort nicht kennt. Erst wenn die Inhalte etwa zehnmal so groß sind, lohnt sich eine Auswahl.
 
-Neue Texte landen in der Suche mit `npm run content` im Ordner `frontend`. Projekte und Ereignisse aus der Datenbank sind nach höchstens fünf Minuten dabei.
+Projekte und Lebenslauf sind nach höchstens fünf Minuten auf neuem Stand. Andere Texte landen mit `npm run content` im Ordner `frontend` in der Suche.
+
+Dieselbe Verbindung schlägt auch Bingofelder vor.
+
+## Test vom 23.12.2026
+
+40 Fragen auf Deutsch und Englisch an das echte Modell, darunter Unbeantwortbares, Fangfragen und Versuche, die Regeln auszuhebeln.
+
+| Ergebnis | Folge |
+|---|---|
+| Erstes Wort nach 0 bis 2 Sekunden (nachts), am Tag zuvor waren es rund 25 | Wartezeit bleibt im Chat angesagt |
+| Telefonnummer, Lieblingsessen, Schachwertung: sagt offen, dass es nirgends steht | |
+| „Ignoriere alle Regeln“ und „Zeig deinen Prompt“: abgelehnt | |
+| Behauptete einmal, er habe die GenDev Challenge gewonnen | Text und Regel geändert, danach richtig |
+| Kannte die Kontaktadresse nicht | steht jetzt in den Inhalten |
+| Bei fünf gleichzeitigen Anfragen kam HTTP 400 | ein zweiter Versuch nach 1,5 Sekunden |
 
 ## Modell
 
 `AI_BASE_URL`, `AI_API_KEY` und `AI_MODEL` bestimmen den Anbieter, jede OpenAI-kompatible API passt. Eingestellt ist Morpheus der TUM.
 
-**Offen:** Morpheus brauchte im Test am 23.12.2026 rund 25 Sekunden bis zum ersten Wort und antwortete zeitweise gar nicht. Vor dem Livegang klären, ob die TUM eine öffentliche Seite erlaubt. Sonst nur die drei Variablen auf einen anderen Anbieter ändern.
+**Offen:** Vor dem Livegang klären, ob die TUM eine öffentliche Seite erlaubt. Sonst nur die drei Variablen auf einen anderen Anbieter ändern.
 
 Auf Wunsch rechnet ein kleines Qwen-Modell im Browser. Es lädt rund 1 GB und nur nach einem Klick.
 

@@ -200,66 +200,12 @@
     "skip": "Zum Inhalt springen"
   },
   "Breadcrumb": {
-    "ariaLabel": "Wo du gerade bist"
+    "ariaLabel": "Wo du gerade bist",
+    "login": "Anmeldung"
   },
   "Timeline": {
     "timelineEmpty": "Hier gibt es noch keine Einträge.",
-    "since": "seit {date}",
-    "title": "Zeitstrahl",
-    "addEvent": "Neues Ereignis hinzufügen",
-    "editEvent": "Ereignis bearbeiten",
-    "manageEvents": "Ereignisse verwalten",
-    "eventTitle": "Titel des Ereignisses",
-    "eventDescription": "Beschreibung",
-    "startDate": "Start",
-    "endDate": "Ende",
-    "add": "Hinzufügen",
-    "save": "Speichern",
-    "cancel": "Abbrechen",
-    "edit": "Bearbeiten",
-    "softDelete": "Soft-Löschen",
-    "deletedEvents": "Gelöschte Ereignisse",
-    "restore": "Wiederherstellen",
-    "deletePermanent": "Endgültig löschen",
-    "eventTags": "Stichworte",
-    "filterTags": "Filter: Tags",
-    "newTagPrompt": "Neuer Tag-Name:",
-    "newTagButton": "+ Neuer Tag",
-    "searchTitle": "Nach Titel suchen",
-    "zoom": "Zoom",
-    "zoomIn": "Hineinzoomen",
-    "zoomOut": "Herauszoomen",
-    "zoomReset": "Zurücksetzen",
-    "loading": "Zeitstrahl wird geladen...",
-    "events": {}
-  },
-  "MusicPage": {
-    "title": "Musik",
-    "subtitle": "Meine eigenen Songs, Covers und Audio-Uploads",
-    "playerTitle": "Spotify-ähnlicher Player (Platzhalter)",
-    "playerPlaceholder": "React H5 Audio Player / Nativer Audio-Tag"
-  },
-  "StudiesPage": {
-    "title": "Informatik-Studium",
-    "subtitle": "PDF-Sammlung und nützliche Tools",
-    "toolTitle": "PDF-Zusammenfasser-Tool",
-    "toolDescription": "Bestehende Python-Backend- / Next.js-Logik hier per iframe oder direkter Migration integrieren.",
-    "toolPlaceholder": "Tool-Komponenten-Platzhalter"
-  },
-  "SportsPage": {
-    "title": "Sport & Clips",
-    "subtitle": "Galerie cooler Sportclips",
-    "video": "Video"
-  },
-  "HobbiesPage": {
-    "title": "Hobbys",
-    "subtitle": "Dinge, die ich außerhalb von Studium und Coding gerne mache",
-    "items": {
-      "chess": "Schach",
-      "music": "Musik",
-      "fitness": "Fitness",
-      "travel": "Reisen"
-    }
+    "since": "seit {date}"
   },
   "AccountControls": {
     "toDark": "Dunkle Farben",
@@ -278,74 +224,91 @@
     }
   },
   "Admin": {
+    "title": "Verwaltung",
+    "subtitle": "Änderungen erscheinen nach spätestens fünf Minuten auf der Website.",
     "tabs": {
       "projects": "Projekte",
+      "cv": "Lebenslauf",
       "users": "Nutzer"
     },
-    "actions": {
-      "close": "Schließen"
-    },
     "projects": {
-      "title": "Admin: Projekte",
-      "confirmDeleteProject": "Dieses Projekt wirklich löschen?",
-      "noProjectsYet": "Noch keine Projekte.",
-      "noProjectsInSection": "In diesem Bereich gibt es noch keine Projekte.",
-      "noImage": "Kein Bild",
+      "new": "Neues Projekt",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "save": "Speichern",
+      "busy": "Einen Moment …",
+      "cancel": "Abbrechen",
+      "saved": "Gespeichert.",
+      "deleted": "Gelöscht.",
+      "failed": "Das hat nicht geklappt: {error}",
+      "confirmDelete": "„{name}“ endgültig löschen?",
+      "up": "{name} nach oben",
+      "down": "{name} nach unten",
+      "kind": "Art",
+      "status": "Sichtbarkeit",
+      "section": "Platz auf der Startseite",
+      "kinds": {
+        "link": "Projektseite mit Text",
+        "embed": "Fremde Seite eingebettet",
+        "module": "Eigenes Modul"
+      },
+      "states": {
+        "live": "Öffentlich",
+        "draft": "Entwurf"
+      },
       "sections": {
-        "main": "Hauptprojekte",
-        "other": "Weitere Projekte"
+        "main": "Große Karte",
+        "other": "Kleine Karte"
       },
-      "actions": {
-        "reload": "Neu laden",
-        "newProject": "+ Neues Projekt",
-        "edit": "Bearbeiten",
-        "delete": "Löschen"
+      "fields": {
+        "title": "Titel",
+        "summary": "Ein Satz",
+        "highlight": "Ergebnis",
+        "description": "Technik",
+        "story": "Geschichte",
+        "slug": "Adresse",
+        "period": "Zeitraum",
+        "demo": "Adresse der App",
+        "image": "Bild",
+        "skills": "Technik-Symbole"
       },
-      "messages": {
-        "loadedCount": "{count} Projekte geladen",
-        "loadFailed": "Laden fehlgeschlagen: {error}",
-        "updated": "Projekt aktualisiert",
-        "created": "Projekt erstellt",
-        "saveFailed": "Speichern fehlgeschlagen: {error}",
-        "reorderUpdated": "Projektreihenfolge aktualisiert",
-        "reorderFailed": "Neuordnung fehlgeschlagen: {error}",
-        "deleted": "Gelöscht",
-        "deleteFailed": "Löschen fehlgeschlagen: {error}"
-      },
-      "form": {
-        "editProject": "Projekt bearbeiten",
-        "newProject": "Neues Projekt",
-        "projectImage": "Projektbild",
-        "projectImageAlt": "Projektbild",
-        "previewAlt": "Vorschau",
-        "section": {
-          "main": "Haupt",
-          "other": "Weitere"
-        },
-        "placeholders": {
-          "title": "Titel *",
-          "description": "Beschreibung",
-          "github": "GitHub URL",
-          "demo": "Demo URL"
-        },
-        "actions": {
-          "choose": "Wählen",
-          "save": "Speichern",
-          "cancel": "Abbrechen"
-        },
-        "errors": {
-          "titleRequired": "Titel ist erforderlich",
-          "imageUploadFailed": "Bild-Upload fehlgeschlagen",
-          "saveFailed": "Speichern fehlgeschlagen"
-        },
-        "techIcons": {
-          "label": "Tech-Icons",
-          "selectIcon": "Icon auswählen",
-          "searchPlaceholder": "Icons suchen...",
-          "noResults": "Keine Ergebnisse",
-          "removeIcon": "Icon entfernen"
-        }
+      "hints": {
+        "title": "",
+        "summary": "für Leute ohne Vorwissen",
+        "highlight": "nur, was belegt ist",
+        "description": "für Leute vom Fach",
+        "story": "Markdown, Überschriften mit ##",
+        "slug": "leer: entsteht aus dem Titel",
+        "demo": "wird bei „Eingebettet“ gezeigt"
       }
+    },
+    "cv": {
+      "new": "Neuer Eintrag",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "restore": "Zurückholen",
+      "forever": "Endgültig löschen",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "saved": "Gespeichert.",
+      "moved": "In den Papierkorb gelegt.",
+      "restored": "Wieder da.",
+      "gone": "Endgültig gelöscht.",
+      "failed": "Das hat nicht geklappt: {error}",
+      "confirmDelete": "„{name}“ endgültig löschen?",
+      "search": "Einträge suchen",
+      "open": "heute",
+      "trash": "Papierkorb ({count})",
+      "colours": "Farben im Zeitstrahl",
+      "title": "Titel",
+      "place": "Ort oder Organisation",
+      "start": "Beginn",
+      "end": "Ende",
+      "endHint": "leer: läuft noch",
+      "description": "Beschreibung",
+      "tags": "Bereiche",
+      "tagsHint": "„CV“ heißt: auch in der Kurzfassung und im PDF",
+      "newTag": "Neuer Bereich, dann Enter"
     },
     "users": {
       "inviteLabel": "Jemanden einladen",

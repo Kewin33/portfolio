@@ -8,7 +8,7 @@ import { Link } from '@/i18n/routing';
 import PageLayout from '@/components/core/layout/PageLayout';
 import PuzzlePlayer from '@/components/chess/puzzles/PuzzlePlayer';
 import AdminPuzzleStudio from '@/components/chess/puzzles/AdminPuzzleStudio';
-import CollectionGrid from '@/components/content/CollectionGrid';
+import PuzzleBoard from '@/components/chess/puzzles/PuzzleBoard';
 import {
   fetchMyPuzzleProgress,
   fetchPuzzles,
@@ -66,25 +66,9 @@ export default function ChessPuzzlesPage() {
     [items, selectedId],
   );
 
-  const collectionItems = useMemo(() => {
-    const solvedSet = new Set(progress?.solvedPuzzleIds || []);
-    const sorted = [...items].sort((a, b) => a.roadmapOrder - b.roadmapOrder);
-
-    return sorted.map((puzzle) => {
-      const solved = solvedSet.has(puzzle.id);
-      return {
-        id: puzzle.id,
-        title: puzzle.title,
-        onClick: () => {
-          setSelectedId(puzzle.id);
-          setPlayerOpen(true);
-        },
-        badgeIcon: /^\d+$/.test(puzzle.id)
-          ? puzzle.id
-          : String(puzzle.roadmapOrder || 0),
-        solved,
-      };
-    });
+  const stops = useMemo(() => {
+    const solved = new Set(progress?.solvedPuzzleIds);
+    return [...items].sort((a, b) => a.roadmapOrder - b.roadmapOrder).map(({ id, title }) => ({ id, title, solved: solved.has(id) }));
   }, [items, progress]);
 
   const reload = useCallback(
@@ -168,8 +152,7 @@ export default function ChessPuzzlesPage() {
 
           {items.length > 0 && (
             <section>
-              <h2 className="text-xl font-semibold mb-3">{t('selectPuzzle')}</h2>
-              <CollectionGrid items={collectionItems} columns={6} variant="dense" />
+              <PuzzleBoard puzzles={stops} onOpen={(id) => { setSelectedId(id); setPlayerOpen(true); }} />
             </section>
           )}
 

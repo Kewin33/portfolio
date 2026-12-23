@@ -6,22 +6,23 @@ Das Portfolio von Alexander Chen zeigt Projekte, Lebenslauf und Schachwerkzeuge 
 
 ## Prinzip
 
-**Der Kern bleibt klein, alles andere wird eingebettet.** Startseite, Projekte, Lebenslauf, Zeitstrahl, Admin und Login gehören zum Kern. Jedes Werkzeug und jedes ausprobierbare Projekt ist ein eigenes Modul.
+**Der Kern bleibt klein, alles andere wird eingebettet.** Startseite, Projekte, Lebenslauf, Verwaltung und Login gehören zum Kern. Jedes Werkzeug und jedes ausprobierbare Projekt ist ein eigenes Modul.
 
 ## Was es gibt
 
 | Bereich | Pfad | Zugriff | Art |
 |---|---|---|---|
 | Startseite | `/` | öffentlich | Kern |
-| Lebenslauf | `/cv` | öffentlich | Kern |
+| Lebenslauf | `/cv`, als PDF unter `/cv/Alexander-Chen-Lebenslauf.pdf` | öffentlich | Kern |
 | Projekte | `/projects` | öffentlich | Kern, Projekte eingebettet |
 | Brett, Analyse, Puzzles | `/chess/analysis`, `/chess/puzzles` | öffentlich | Modul `schach` |
 | Bingo | `/chess/kjem/bingo-generator` | öffentlich | Modul `freizeit` |
 | Umfrage | `/chess/kjem/umfrage` | Helfer | Modul `freizeit` |
 | Slideshow | `/chess/kjem/slideshowmaker` | Admin, Entwurf | Modul `slideshow` |
-| Zeitstrahl | `/timeline` | Admin | Kern |
-| Musik, Studium, Hobbys, Sport | `/music` und weitere | Admin | Platzhalter |
-| Admin | `/admin` | Admin | Kern |
+| Verwaltung | `/admin` | Admin | Kern |
+| Musik, Studium, Hobbys, Sport | `/music` und weitere | Admin | geplant, noch leer |
+
+Kurze Adressen zum Weitersagen: `/bingo`, `/puzzles`, `/analyse`, `/umfrage`, `/lebenslauf`.
 
 ## Technik
 
@@ -30,7 +31,7 @@ Das Portfolio von Alexander Chen zeigt Projekte, Lebenslauf und Schachwerkzeuge 
 | Frontend | Next.js 16, React 19, Tailwind 4, Radix UI, next-intl, auf Vercel |
 | Backend | FastAPI, auf Render im Gratis-Tarif |
 | Daten | Turso (gehostetes SQLite), Region Frankfurt |
-| Bilder | Google Drive |
+| Bilder | `frontend/public/img`, hochgeladene auf Google Drive |
 | Anmeldung | Google über Firebase, Rollen in Turso |
 | AI | Qwen 3.8 über Morpheus (TUM), wahlweise ein kleines Modell im Browser |
 

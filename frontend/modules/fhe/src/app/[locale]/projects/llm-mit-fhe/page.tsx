@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ExternalLink } from 'lucide-react';
 import PageLayout from '@/components/core/layout/PageLayout';
@@ -19,6 +19,21 @@ export default function FhePage() {
     setCipher(Array.from(value, block));
   };
 
+  // The example types itself, so the idea is clear before anyone touches the keyboard.
+  const timer = useRef<ReturnType<typeof setInterval>>(undefined);
+  const stop = () => clearInterval(timer.current);
+  const play = () => {
+    stop();
+    const example = t('example');
+    let length = matchMedia('(prefers-reduced-motion: reduce)').matches ? example.length - 1 : 0;
+    timer.current = setInterval(() => {
+      change(example.slice(0, ++length));
+      if (length >= example.length) stop();
+    }, 55);
+  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the page opens
+  useEffect(() => (play(), stop), []);
+
   return (
     <PageLayout title={t('title')} subtitle={t('subtitle')}>
       <section>
@@ -28,12 +43,15 @@ export default function FhePage() {
             id="question"
             value={text}
             maxLength={120}
-            onChange={(e) => change(e.target.value)}
+            onChange={(e) => {
+              stop();
+              change(e.target.value);
+            }}
             placeholder={t('placeholder')}
             className="min-h-14 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-5 text-lg placeholder:text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:placeholder:text-slate-300"
           />
-          <button type="button" onClick={() => change(t('example'))} className="min-h-14 rounded-xl bg-blue-600 px-6 font-medium text-white transition-colors hover:bg-blue-700">
-            {t('example').slice(0, 24)}…
+          <button type="button" onClick={play} className="min-h-14 rounded-xl bg-blue-600 px-6 font-medium text-white transition-colors hover:bg-blue-700">
+            {t('play')}
           </button>
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -54,6 +72,7 @@ export default function FhePage() {
 
       <section>
         <h2 className="text-3xl font-bold text-blue-700 dark:text-teal-200">{t('howTitle')}</h2>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-700 dark:text-slate-200">{t('analogy')}</p>
         <ol className="mt-6 grid gap-8 md:grid-cols-3">
           {([1, 2, 3] as const).map((n) => (
             <li key={n}>

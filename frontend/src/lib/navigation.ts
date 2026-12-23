@@ -44,7 +44,7 @@ export const buildNav = (projects: NavNode[]): NavNode[] => [
       },
     ],
   },
-  { label: { de: 'Zeitstrahl', en: 'Timeline' }, hint: { de: 'Lebenslauf-Einträge bearbeiten', en: 'Edit CV entries' }, href: '/timeline', access: 'admin', draft: true },
+  { label: { de: 'Verwaltung', en: 'Administration' }, hint: { de: 'Projekte, Lebenslauf und Rollen', en: 'Projects, CV and roles' }, href: '/admin', access: 'admin', draft: true },
   draft('/music', 'Musik', 'Music'),
   draft('/studies', 'Studium', 'Studies'),
   draft('/hobbies', 'Hobbys', 'Hobbies'),

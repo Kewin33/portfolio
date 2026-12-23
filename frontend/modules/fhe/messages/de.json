@@ -1,6 +1,6 @@
 {
   "Fhe": {
-    "title": "LLM mit FHE",
+    "title": "Sprachmodelle auf verschlüsselten Daten",
     "subtitle": "Eine Antwort bekommen, ohne die Frage zu verraten.",
     "label": "Deine Frage",
     "placeholder": "Schreib etwas, das niemand mitlesen soll",
@@ -22,9 +22,14 @@
     "hard": "Verschlüsselt sind nur Additionen und Multiplikationen günstig. Sprachmodelle brauchen aber Funktionen wie Softmax. Meine Arbeit dreht sich darum, Modelle so umzubauen, dass sie ohne diese Schritte auskommen und trotzdem gut antworten.",
     "resultTitle": "Mein erster Versuch: CipherChat",
     "result": "Ein sehr kleines Modell mit rund 78.000 Parametern, vollständig verschlüsselt gerechnet auf zwei Prozessorkernen.",
-    "r1": "2,7 s", "r1t": "pro erzeugtem Zeichen",
-    "r2": "8 von 8", "r2t": "Testfragen mit derselben Antwort wie unverschlüsselt",
-    "r3": "225 MB", "r3t": "Rechenschlüssel, einmal pro Sitzung",
-    "code": "CipherChat auf GitHub"
+    "r1": "2,7 s",
+    "r1t": "pro erzeugtem Zeichen",
+    "r2": "8 von 8",
+    "r2t": "Testfragen mit derselben Antwort wie unverschlüsselt",
+    "r3": "225 MB",
+    "r3t": "Rechenschlüssel, einmal pro Sitzung",
+    "code": "CipherChat auf GitHub",
+    "play": "Beispiel abspielen",
+    "analogy": "Stell dir eine verschlossene Kiste vor, in die nur Handschuhe hineinführen. Jemand kann damit an deinen Sachen arbeiten, aber öffnen kannst nur du sie. FHE geht noch weiter: Die Person sieht nicht einmal, woran sie arbeitet."
   }
 }
