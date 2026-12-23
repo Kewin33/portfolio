@@ -2,6 +2,31 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "backend",
+      "runtimeExecutable": "backend/venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-W",
+        "ignore",
+        "-m",
+        "uvicorn",
+        "main:app",
+        "--app-dir",
+        "backend",
+        "--port",
+        "8010"
+      ],
+      "port": 8010
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set NEXT_PUBLIC_BACKEND_URL=http://localhost:8010&& npm --prefix frontend run dev"
+      ],
+      "port": 3000
+    },
+    {
       "name": "backend-local",
       "runtimeExecutable": "backend/venv/Scripts/python.exe",
       "runtimeArgs": [
