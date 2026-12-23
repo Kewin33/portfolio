@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from '@/i18n/routing';
 import { useSeason, type Season } from '@/lib/season';
 import SeasonSky from './SeasonSky';
 
@@ -39,11 +40,13 @@ function Garland({ season }: { season: NonNullable<Season> }) {
 /** Lights below the header and something in the sky. Never in the way: it ignores the pointer. */
 export default function SeasonDecoration() {
   const season = useSeason();
+  // The hero has no header to hang the lights below.
+  const hero = usePathname() === '/';
   if (!season) return null;
   return (
     <div aria-hidden className="pointer-events-none">
       {/* Hangs at the top of the page and scrolls away with it, so it never covers a text. */}
-      <div className="absolute inset-x-0 top-0 z-30"><Garland season={season} /></div>
+      <div className={`absolute inset-x-0 z-30 ${hero ? '-top-14' : 'top-0'}`}><Garland season={season} /></div>
       <div className="fixed inset-0 z-[41]"><SeasonSky season={season} /></div>
     </div>
   );

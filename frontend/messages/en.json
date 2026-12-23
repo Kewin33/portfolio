@@ -9,46 +9,19 @@
     "rolePrefix": "I am a",
     "roles": "computer scientist, developer, chess player, musician",
     "lead": "I am doing my master's in informatics at TU Munich, and I build AI that answers questions without being able to read them. You can try almost everything here right away.",
-    "toProjects": "See the projects",
-    "toCv": "CV",
+    "toCv": "CV (PDF)",
     "factsLabel": "Some results",
     "facts": {
-      "thesis": {
-        "title": "Bachelor's thesis, graded 1.7",
-        "text": "On markets where software shops for us (best grade is 1.0)"
-      },
-      "scholarship": {
-        "title": "Deutschlandstipendium",
-        "text": "National scholarship 2026/27, before that CHECK24 GenDev"
-      },
-      "maths": {
-        "title": "Federal mathematics prize",
-        "text": "Plus a first prize at state level"
-      },
-      "chess": {
-        "title": "Chess champion of Württemberg",
-        "text": "Under 18, 2022"
-      }
+      "thesis": "Bachelor's thesis graded 1.7 (best is 1.0)",
+      "scholarship": "Deutschlandstipendium",
+      "maths": "Federal mathematics prize"
     },
-    "projectsTitle": "Projects",
-    "projectsText": "Research, robots, apps and games. Every card leads to the whole story.",
-    "moreProjects": "And there is more",
-    "mateTitle": "Can you find the mate?",
-    "mateText": "One move is enough. The positions come from real games, and every day starts with a different one.",
     "aboutTitle": "About me",
     "about1": "I am Alex and I live in Munich. I like to combine things that do not seem to belong together, such as chess and neural networks, or philosophy and computer science.",
     "about2": "Most of the time I build web apps and train models, mainly with Next.js and PyTorch. On the side I am a working student at Swiss Life and study philosophy at LMU.",
     "about3": "Away from the computer I play chess or the piano and help run youth camps. Some of the tools on this site were made for exactly that.",
-    "toolsTitle": "Ready to use",
-    "toolsText": "Free, and no sign-in needed.",
-    "askTitle": "Ask about Alex",
-    "askText": "An AI answers with what is written here",
-    "photoAlt": "Portrait of Alexander Chen"
-  },
-  "Board": {
-    "label": "Pages as chess pieces",
-    "help": "Every piece is a page. Your move!",
-    "locked": "only after signing in"
+    "photoAlt": "Portrait of Alexander Chen",
+    "discover": "Discover more"
   },
   "Mate": {
     "white": "White mates in one move.",
@@ -72,7 +45,9 @@
       "bb": "black bishop",
       "bn": "black knight",
       "bp": "black pawn"
-    }
+    },
+    "title": "Mate in one",
+    "text": "One move is enough. The positions come from real games, and every day starts with a different one."
   },
   "Encrypt": {
     "title": "What if the server could not read this?",
@@ -103,7 +78,8 @@
     "errorText": "It is waking up. Try again in about a minute.",
     "again": "Try again",
     "missingTitle": "This square is empty",
-    "missingText": "There is no such page. These will take you further:"
+    "missingText": "Kiwin looked everywhere. There is no such page.",
+    "toBoard": "To the chessboard"
   },
   "Palette": {
     "open": "Search pages and commands",
@@ -198,17 +174,19 @@
     "read": "Read more",
     "demo": "See it live",
     "code": "Code on GitHub",
-    "next": "Next project:"
+    "next": "Next project:",
+    "more": "And there is more"
   },
   "Navigation": {
     "label": "Main navigation",
-    "open": "Open menu",
+    "open": "All pages",
     "close": "Close menu",
     "expand": "Show pages in {name}",
     "collapse": "Hide pages in {name}",
     "locked": "needs a matching role",
-    "title": "Where to?",
-    "skip": "Skip to content"
+    "title": "All pages",
+    "skip": "Skip to content",
+    "board": "To the chessboard"
   },
   "Breadcrumb": {
     "ariaLabel": "Where you are",
@@ -408,8 +386,24 @@
       "other": "Hi, I am Kiwin. I cannot fly, but I can find things. What are you looking for?",
       "projects": "Shall I explain a project in one sentence?",
       "cv": "Click a colour above and only that area lights up.",
-      "chess": "Stuck? Ask me where to find things.",
-      "home": "Move a piece with a sign. I will wait here in case you get lost."
+      "chess": "Stuck? Ask me where to find things."
     }
+  },
+  "HomeBoard": {
+    "title": "All areas as a game of chess",
+    "home": "Home",
+    "back": "Back",
+    "more": "More",
+    "moreHint": "Shows the next pages",
+    "open": "Open {name}",
+    "help": "Click a piece with a sign, or drag it. Every move leads one level deeper.",
+    "soon": "{name} is coming later.",
+    "locked": "{name} is only for people who are signed in. You can sign in at the top right.",
+    "stuck": "No move is left here. Home sets the board up again.",
+    "won": "Checkmate!",
+    "wonText": "You have beaten pure chance. Kiwin is proud of you.",
+    "again": "Set up again",
+    "to2d": "Show the flat board",
+    "to3d": "Show the 3D board"
   }
 }

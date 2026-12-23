@@ -1,6 +1,6 @@
-# 14. Plan: Hero-Seite
+# 14. Hero-Seite
 
-Status: Plan vom 23.12.2026, wartet auf deine Freigabe.
+Status: gebaut am 23.12.2026 im Branch `feat/portfolio-polish`, noch nicht live.
 
 ## Wozu
 
@@ -50,7 +50,7 @@ Das Liniennetz selbst kopieren wir nicht. Der Springerweg gehört zu dir und erk
 ```
 
 - **Ein Bildschirm, kein Scrollen** am Laptop. Am Handy steht das Foto über dem Namen, die drei Projekte folgen darunter.
-- Höchstens zwei Knöpfe und drei Projekte. Kommt etwas dazu, fliegt etwas raus.
+- Höchstens zwei Knöpfe („Mehr entdecken“, Lebenslauf als PDF) und drei Projekte. Kommt etwas dazu, fliegt etwas raus.
 - Neben „Mehr entdecken“ steht [Kiwin](16-plan-maskottchen.md) und zeigt mit dem Schnabel auf den Knopf.
 - Beim Klick öffnet sich die [Home-Seite](15-plan-home.md) mit dem 3D-Brett. Das heutige Brett auf der Startseite entfällt.
 
@@ -61,11 +61,6 @@ Das Liniennetz selbst kopieren wir nicht. Der Springerweg gehört zu dir und erk
 - Texte und Projekte kommen aus derselben Quelle wie heute.
 - Wer die Home-Seite schon kennt, landet trotzdem auf der Hero-Seite. Automatisches Weiterleiten verwirrt.
 
-## Schritte
+## Prüfen
 
-1. Heutige Startseite in `/` (Hero) und `/home` aufteilen, alte Links prüfen
-2. Hero mit Foto, Belegen und drei Projekten
-3. Springerweg im Hintergrund
-4. Übergang zum Brett, sobald die Home-Seite steht
-
-**Fertig ist sie, wenn** drei Leute, die dich nicht kennen, nach zehn Sekunden sagen können, was du machst.
+Offen: Zeig sie drei Leuten, die dich nicht kennen. Sie ist gut, wenn sie nach zehn Sekunden sagen können, was du machst.

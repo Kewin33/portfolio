@@ -184,10 +184,5 @@
       "schema": "Fragebogen",
       "backToKjem": "Zurück zu KJEM"
     }
-  },
-  "Board": {
-    "label": "Seiten als Schachfiguren",
-    "help": "Jede Figur ist eine Seite. Zieh los!",
-    "locked": "nur nach Anmeldung"
   }
 }

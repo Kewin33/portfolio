@@ -15,13 +15,19 @@ type Props = {
   onToggle: (node: NavNode, level: number) => void;
   onNavigate: () => void;
   level?: number;
+  /** Colour of the branch these pages are on. */
+  branch?: string;
 };
+
+/** The main line is blue, every area gets the next colour. */
+const BRANCHES = ['text-emerald-600 dark:text-emerald-400', 'text-amber-600 dark:text-amber-400', 'text-rose-600 dark:text-rose-400', 'text-cyan-600 dark:text-cyan-300', 'text-violet-600 dark:text-violet-400'];
+const MAIN = 'text-blue-600 dark:text-blue-400';
 
 /**
  * The menu as a line with stops. An opened stop branches off below itself, and
  * every stop of the levels above stays where it was.
  */
-export default function NavLine({ nodes, role, path, open, onToggle, onNavigate, level = 0 }: Props) {
+export default function NavLine({ nodes, role, path, open, onToggle, onNavigate, level = 0, branch = MAIN }: Props) {
   const locale = useLocale() as 'de' | 'en';
   const t = useTranslations('Navigation');
 
@@ -35,17 +41,16 @@ export default function NavLine({ nodes, role, path, open, onToggle, onNavigate,
         const onWay = current || (node.href !== '/' && path.startsWith(`${node.href}/`));
         const expanded = open[level] === node.href && !!node.children;
         const last = index === nodes.length - 1;
+        const next = BRANCHES[(index + level) % BRANCHES.length];
 
         return (
           <li key={node.href} className="relative">
             {/* Line: runs on past an opened branch unless this is the last stop. */}
-            <span aria-hidden className="absolute left-[9px] w-1 rounded-full bg-slate-300 dark:bg-slate-600" style={{ top: index === 0 ? 20 : 0, ...(last ? { height: index === 0 ? 0 : 20 } : { bottom: 0 }) }} />
+            <span aria-hidden className={`absolute left-[9px] w-1 rounded-full bg-current ${branch}`} style={{ top: index === 0 ? 20 : 0, ...(last ? { height: index === 0 ? 0 : 20 } : { bottom: 0 }) }} />
             <div className="relative flex min-h-14 items-center">
               <span
                 aria-hidden
-                className={`absolute left-[2px] top-[11px] z-10 h-[18px] w-[18px] rounded-full border-4 transition-colors duration-200 ${
-                  onWay ? 'border-blue-600 dark:border-blue-400' : 'border-slate-300 dark:border-slate-600'
-                } ${current ? 'bg-blue-600 dark:bg-blue-400' : 'bg-white dark:bg-slate-900'}`}
+                className={`absolute left-[2px] top-[11px] z-10 h-[18px] w-[18px] rounded-full border-4 border-current transition-colors duration-200 ${locked ? 'border-dotted' : ''} ${branch} ${current ? 'bg-current' : 'bg-white dark:bg-slate-900'}`}
               />
               {locked ? (
                 <span className="ml-8 flex flex-1 items-center justify-between gap-2 px-3 py-1.5 text-[17px] text-slate-600 dark:text-slate-400">
@@ -61,7 +66,10 @@ export default function NavLine({ nodes, role, path, open, onToggle, onNavigate,
                     onWay ? 'text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-200'
                   }`}
                 >
-                  {label}
+                  <span className="flex items-center gap-2">
+                    {label}
+                    {current && <span aria-hidden className="rounded bg-blue-600 px-1.5 font-mono text-[11px] font-semibold text-white dark:bg-blue-400 dark:text-slate-950">HEAD</span>}
+                  </span>
                   {hint}
                 </Link>
               )}
@@ -79,10 +87,10 @@ export default function NavLine({ nodes, role, path, open, onToggle, onNavigate,
             </div>
             {expanded && node.children && (
               <div className="nav-branch relative pl-6">
-                <svg aria-hidden width="28" height="38" viewBox="0 0 28 38" fill="none" className="absolute left-[9px] top-[-14px] text-blue-600 dark:text-blue-400">
+                <svg aria-hidden width="28" height="38" viewBox="0 0 28 38" fill="none" className={`absolute left-[9px] top-[-14px] ${next}`}>
                   <path d="M2 0 C2 24 26 12 26 38" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
                 </svg>
-                <NavLine nodes={node.children} role={role} path={path} open={open} onToggle={onToggle} onNavigate={onNavigate} level={level + 1} />
+                <NavLine nodes={node.children} role={role} path={path} open={open} onToggle={onToggle} onNavigate={onNavigate} level={level + 1} branch={next} />
               </div>
             )}
           </li>

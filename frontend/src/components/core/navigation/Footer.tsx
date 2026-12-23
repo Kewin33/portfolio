@@ -18,8 +18,9 @@ const LINK = 'inline-flex min-h-11 items-center transition-colors hover:text-blu
 export default function Footer() {
   const t = useTranslations('Footer');
   const season = useSeason();
-  // An embedded tool fills the page.
-  if (moduleForPath(MODULES, usePathname())) return null;
+  const path = usePathname();
+  // The hero has its own last line. The board and embedded tools fill the page.
+  if (path === '/' || path === '/home' || moduleForPath(MODULES, path)) return null;
 
   return (
     <footer className="border-t border-slate-200 px-4 dark:border-slate-800 sm:px-6 md:px-10">

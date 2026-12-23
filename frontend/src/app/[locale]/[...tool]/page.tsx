@@ -15,7 +15,7 @@ type Props = { params: Promise<{ locale: Locale; tool: string[] }> };
 /** Known in advance, so these pages do not depend on the backend being awake. */
 export const generateStaticParams = () =>
   flatten(buildNav([]))
-    .filter((n) => n.draft || moduleForPath(MODULES, n.href))
+    .filter((n) => n.soon || moduleForPath(MODULES, n.href))
     .map((n) => ({ tool: n.href.slice(1).split('/') }));
 
 const pathOf = async (params: Props['params']) => `/${(await params).tool.join('/')}`;
@@ -29,7 +29,7 @@ export default async function ToolPage({ params }: Props) {
   const path = await pathOf(params);
   const tool = moduleForPath(MODULES, path);
   if (tool) return <ModuleGate module={tool} />;
-  const draft = flatten(buildNav([])).find((n) => n.href === path && n.draft);
-  if (!draft) notFound();
-  return <AuthGuard requiredRole="admin"><PageLayout title={draft.label[locale]} subtitle={draft.hint[locale]}>{null}</PageLayout></AuthGuard>;
+  const planned = flatten(buildNav([])).find((n) => n.href === path && n.soon);
+  if (!planned) notFound();
+  return <AuthGuard requiredRole="admin"><PageLayout title={planned.label[locale]} subtitle={planned.hint[locale]}>{null}</PageLayout></AuthGuard>;
 }

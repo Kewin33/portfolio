@@ -9,24 +9,29 @@ export type NavNode = {
   access?: Access;
   /** Unfinished: hidden from everyone but the admin. */
   draft?: boolean;
+  /** Planned but still empty: shown with a lock. */
+  soon?: boolean;
   children?: NavNode[];
 };
 
 const same = (text: string): Localized => ({ de: text, en: text });
-const draft = (href: string, de: string, en: string): NavNode => ({
-  label: { de, en }, href, access: 'admin', draft: true, hint: { de: 'Noch leer, nur für dich', en: 'Still empty, only for you' },
+const soon = (href: string, de: string, en: string): NavNode => ({
+  label: { de, en }, href, access: 'admin', soon: true, hint: { de: 'Kommt noch', en: 'Coming later' },
 });
 
 /** The one description of the site, also read by scripts/export-content.mjs. Sidebar, breadcrumbs, search and page titles read it. */
 export const buildNav = (projects: NavNode[]): NavNode[] => [
-  { label: { de: 'Startseite', en: 'Home' }, hint: { de: 'Wer ich bin, in einer Minute', en: 'Who I am, in one minute' }, href: '/' },
+  { label: same('Start'), hint: { de: 'Das Wichtigste auf einen Blick', en: 'The essentials at a glance' }, href: '/' },
+  { label: { de: 'Brett', en: 'Board' }, hint: { de: 'Die ganze Seite als Schachpartie', en: 'The whole site as a game of chess' }, href: '/home' },
   { label: { de: 'Projekte', en: 'Projects' }, hint: { de: 'Was ich gebaut und erforscht habe', en: 'What I have built and researched' }, href: '/projects', children: projects },
   { label: { de: 'Lebenslauf', en: 'CV' }, hint: { de: 'Studium, Arbeit und Preise, auch als PDF', en: 'Studies, work and awards, also as a PDF' }, href: '/cv' },
+  { label: { de: 'Über mich', en: 'About me' }, hint: { de: 'Was mich antreibt und wie du mich erreichst', en: 'What drives me and how to reach me' }, href: '/about' },
   {
     label: { de: 'Schach', en: 'Chess' }, hint: { de: 'Partien analysieren und Puzzles lösen', en: 'Analyse games and solve puzzles' }, href: '/chess',
     children: [
       { label: { de: 'Analysebrett', en: 'Analysis board' }, hint: { de: 'Stellung prüfen, Stockfish rechnet mit', en: 'Check a position with Stockfish' }, href: '/chess/analysis' },
       { label: same('Puzzles'), hint: { de: 'Meine Aufgaben, Zug für Zug', en: 'My puzzles, move by move' }, href: '/chess/puzzles' },
+      { label: { de: 'Matt in einem Zug', en: 'Mate in one' }, hint: { de: 'Jeden Tag eine andere Stellung', en: 'A different position every day' }, href: '/chess/mate' },
       {
         label: { de: 'Schachfreizeit', en: 'Chess camp' }, hint: { de: 'Werkzeuge für unsere Jugendfreizeiten', en: 'Tools for our youth camps' }, href: '/chess/kjem',
         children: [
@@ -39,16 +44,16 @@ export const buildNav = (projects: NavNode[]): NavNode[] => [
               { label: { de: 'Fragen', en: 'Questions' }, hint: { de: 'Fragebogen anlegen und ändern', en: 'Create and change a questionnaire' }, href: '/chess/kjem/umfrage/schema', access: 'admin' },
             ],
           },
-          { ...draft('/chess/kjem/slideshowmaker', 'Foto-Film', 'Photo film'), hint: { de: 'Fotoordner wird Film, noch im Bau', en: 'Photo folder becomes a film, in progress' } },
+          { label: { de: 'Foto-Film', en: 'Photo film' }, hint: { de: 'Fotoordner wird Film, noch im Bau', en: 'Photo folder becomes a film, in progress' }, href: '/chess/kjem/slideshowmaker', access: 'admin', draft: true },
         ],
       },
     ],
   },
   { label: { de: 'Verwaltung', en: 'Administration' }, hint: { de: 'Projekte, Lebenslauf und Rollen', en: 'Projects, CV and roles' }, href: '/admin', access: 'admin', draft: true },
-  draft('/music', 'Musik', 'Music'),
-  draft('/studies', 'Studium', 'Studies'),
-  draft('/hobbies', 'Hobbys', 'Hobbies'),
-  draft('/sports', 'Sport', 'Sports'),
+  soon('/music', 'Musik', 'Music'),
+  soon('/studies', 'Studium', 'Studies'),
+  soon('/hobbies', 'Hobbys', 'Hobbies'),
+  soon('/sports', 'Sport', 'Sports'),
 ];
 
 /** Without drafts, unless the visitor is the admin. */

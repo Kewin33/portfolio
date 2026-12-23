@@ -26,7 +26,9 @@ Rot, Grün und Bernstein bleiben für Fehler, Erfolg und Hinweis. Alle Schachbre
 - **Tippanimation** in der Begrüßung.
 - **Zeitstrahl** mit runden, farbigen Balken in den Farben der Tags.
 - **Linie** in der Sidebar als eigenes Erkennungszeichen.
-- **Schachbrett** als Wegweiser: Jede Figur ist eine Seite. Daneben steht immer eine normale Liste.
+- **3D-Schachbrett** auf der Home-Seite als Wegweiser. Pink gibt es nur dort.
+- **Springerweg** aus feinen Linien hinter der Hero-Seite.
+- **[Kiwin](16-plan-maskottchen.md)** als Gesicht des Chats.
 - **Große Projektkarten** abwechselnd links und rechts, der Text überlappt das Bild.
 
 ## Feiertage
@@ -63,7 +65,7 @@ Die Bausteine liegen in `frontend/src/components/ui/`. Module nutzen dieselben, 
 
 ## Seitenaufbau
 
-Jede Seite außer der Startseite nutzt `PageLayout`: gleiche Breite, gleicher Titel, gleiche Einblendung. Oben steht überall dieselbe Leiste mit Menü, Pfad, Suche, Farben, Sprache und Login. Nichts davon wiederholt sich im Footer. Eingebettete Seiten tragen oben rechts die Marke „Eingebettet“.
+Jede Seite außer Hero und Schachbrett nutzt `PageLayout`: gleiche Breite, gleicher Titel, gleiche Einblendung. Oben steht überall dieselbe Leiste mit Menü, Pfad, Suche, Farben, Sprache und Login. Nichts davon wiederholt sich im Footer. Eingebettete Seiten tragen oben rechts die Marke „Eingebettet“.
 
 ## Sprache
 

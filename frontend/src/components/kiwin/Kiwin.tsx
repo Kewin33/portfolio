@@ -1,3 +1,5 @@
+"use client";
+
 import { useSeason } from '@/lib/season';
 
 export type Mood = 'idle' | 'think' | 'sleep' | 'happy' | 'lost';

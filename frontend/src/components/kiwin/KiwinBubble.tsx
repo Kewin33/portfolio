@@ -7,7 +7,7 @@ import { usePathname } from '@/i18n/routing';
 
 const QUIET = 'kiwin-quiet';
 const DELAY = 7000;
-const PLACES = ['projects', 'cv', 'chess', 'home'] as const;
+const PLACES = ['projects', 'cv', 'chess'] as const;
 
 /** One sentence, once per visit. Closing it means never again. */
 export default function KiwinBubble({ onOpen }: { onOpen: () => void }) {
@@ -16,7 +16,8 @@ export default function KiwinBubble({ onOpen }: { onOpen: () => void }) {
   const [place, setPlace] = useState<string | null>(null);
 
   useEffect(() => {
-    if (localStorage.getItem(QUIET) || sessionStorage.getItem(QUIET)) return;
+    // The board explains itself.
+    if (path === '/home' || localStorage.getItem(QUIET) || sessionStorage.getItem(QUIET)) return;
     const timer = setTimeout(() => {
       // Never interrupt somebody who is typing.
       if (document.activeElement?.matches('input, textarea')) return;

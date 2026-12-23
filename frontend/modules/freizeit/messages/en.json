@@ -184,10 +184,5 @@
       "schema": "Questionnaire",
       "backToKjem": "Back to KJEM"
     }
-  },
-  "Board": {
-    "label": "Pages as chess pieces",
-    "help": "Every piece is a page. Your move!",
-    "locked": "only after signing in"
   }
 }

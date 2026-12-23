@@ -9,46 +9,19 @@
     "rolePrefix": "Ich bin",
     "roles": "Informatiker, Entwickler, Schachspieler, Musiker",
     "lead": "Ich studiere Informatik im Master an der TU München und baue KI, die Fragen beantwortet, ohne sie lesen zu können. Fast alles hier kannst du sofort ausprobieren.",
-    "toProjects": "Projekte ansehen",
-    "toCv": "Lebenslauf",
+    "toCv": "Lebenslauf (PDF)",
     "factsLabel": "Einige Ergebnisse",
     "facts": {
-      "thesis": {
-        "title": "Bachelorarbeit mit 1,7",
-        "text": "Über Märkte, in denen Programme für uns einkaufen"
-      },
-      "scholarship": {
-        "title": "Deutschlandstipendium",
-        "text": "2026/27, davor GenDev-Stipendium von CHECK24"
-      },
-      "maths": {
-        "title": "Preis im Bundeswettbewerb Mathematik",
-        "text": "Dazu 1. Preis im Landeswettbewerb"
-      },
-      "chess": {
-        "title": "Württembergischer Meister",
-        "text": "Im Schach, U18, 2022"
-      }
+      "thesis": "Bachelorarbeit 1,7",
+      "scholarship": "Deutschlandstipendium",
+      "maths": "Preis im Bundeswettbewerb Mathematik"
     },
-    "projectsTitle": "Projekte",
-    "projectsText": "Forschung, Roboter, Apps und Spiele. Jede Karte führt zur ganzen Geschichte.",
-    "moreProjects": "Und außerdem",
-    "mateTitle": "Findest du das Matt?",
-    "mateText": "Ein Zug genügt. Die Stellungen stammen aus echten Partien, jeden Tag beginnt eine andere.",
     "aboutTitle": "Über mich",
     "about1": "Ich bin Alex und lebe in München. Am liebsten bringe ich Dinge zusammen, die auf den ersten Blick nicht zusammengehören, zum Beispiel Schach und neuronale Netze oder Philosophie und Informatik.",
     "about2": "Meistens baue ich Web-Apps und trainiere Modelle, vor allem mit Next.js und PyTorch. Nebenbei arbeite ich als Werkstudent bei Swiss Life und studiere Philosophie an der LMU.",
     "about3": "Wenn der Rechner aus ist, spiele ich Schach oder Klavier und betreue Jugendfreizeiten. Einige Werkzeuge auf dieser Seite sind genau dafür entstanden.",
-    "toolsTitle": "Zum Benutzen",
-    "toolsText": "Kostenlos und ohne Anmeldung.",
-    "askTitle": "Frag nach Alex",
-    "askText": "Eine KI antwortet mit dem, was hier steht",
-    "photoAlt": "Porträt von Alexander Chen"
-  },
-  "Board": {
-    "label": "Seiten als Schachfiguren",
-    "help": "Jede Figur ist eine Seite. Zieh los!",
-    "locked": "nur nach Anmeldung"
+    "photoAlt": "Porträt von Alexander Chen",
+    "discover": "Mehr entdecken"
   },
   "Mate": {
     "white": "Weiß setzt in einem Zug matt.",
@@ -72,7 +45,9 @@
       "bb": "schwarzer Läufer",
       "bn": "schwarzer Springer",
       "bp": "schwarzer Bauer"
-    }
+    },
+    "title": "Matt in einem Zug",
+    "text": "Ein Zug genügt. Die Stellungen stammen aus echten Partien, jeden Tag beginnt eine andere."
   },
   "Encrypt": {
     "title": "Was, wenn der Server das hier nicht lesen könnte?",
@@ -103,7 +78,8 @@
     "errorText": "Er wacht gerade auf. In etwa einer Minute klappt es.",
     "again": "Noch einmal versuchen",
     "missingTitle": "Dieses Feld ist leer",
-    "missingText": "Die Seite gibt es nicht. Von hier kommst du weiter:"
+    "missingText": "Kiwin hat überall gesucht. Die Seite gibt es nicht.",
+    "toBoard": "Zum Schachbrett"
   },
   "Palette": {
     "open": "Seiten und Befehle suchen",
@@ -198,17 +174,19 @@
     "read": "Mehr erfahren",
     "demo": "Selbst ansehen",
     "code": "Code auf GitHub",
-    "next": "Nächstes Projekt:"
+    "next": "Nächstes Projekt:",
+    "more": "Und außerdem"
   },
   "Navigation": {
     "label": "Hauptnavigation",
-    "open": "Menü öffnen",
+    "open": "Alle Seiten",
     "close": "Menü schließen",
     "expand": "{name}: Unterseiten zeigen",
     "collapse": "{name}: Unterseiten ausblenden",
     "locked": "nur mit passender Rolle",
-    "title": "Wohin?",
-    "skip": "Zum Inhalt springen"
+    "title": "Alle Seiten",
+    "skip": "Zum Inhalt springen",
+    "board": "Zum Schachbrett"
   },
   "Breadcrumb": {
     "ariaLabel": "Wo du gerade bist",
@@ -408,8 +386,24 @@
       "other": "Hi, ich bin Kiwin. Fliegen kann ich nicht, aber finden. Was suchst du?",
       "projects": "Soll ich dir ein Projekt in einem Satz erklären?",
       "cv": "Klick oben auf eine Farbe, dann leuchtet nur dieser Bereich.",
-      "chess": "Steckst du fest? Frag mich, wo was ist.",
-      "home": "Zieh eine Figur mit Schild. Ich warte hier, falls du dich verläufst."
+      "chess": "Steckst du fest? Frag mich, wo was ist."
     }
+  },
+  "HomeBoard": {
+    "title": "Alle Bereiche als Schachpartie",
+    "home": "Home",
+    "back": "Zurück",
+    "more": "Weitere",
+    "moreHint": "Zeigt die nächsten Seiten",
+    "open": "{name} öffnen",
+    "help": "Klick eine Figur mit Schild an oder zieh sie. Jeder Zug führt eine Ebene tiefer.",
+    "soon": "{name} kommt noch.",
+    "locked": "{name} ist nur für Angemeldete. Der Login steht oben rechts.",
+    "stuck": "Hier geht kein Zug mehr. Mit Home stellst du neu auf.",
+    "won": "Schachmatt!",
+    "wonText": "Du hast gegen den Zufall gewonnen. Kiwin ist stolz auf dich.",
+    "again": "Neu aufstellen",
+    "to2d": "Flaches Brett zeigen",
+    "to3d": "3D-Brett zeigen"
   }
 }

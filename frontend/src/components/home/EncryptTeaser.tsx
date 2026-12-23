@@ -8,8 +8,8 @@ import { togglePage } from '@/lib/encrypt';
 export default function EncryptTeaser() {
   const t = useTranslations('Encrypt');
   return (
-    <section className="bg-slate-900 px-6 py-16 text-white dark:bg-black/40 md:px-10 md:py-20">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+    <section className="rounded-3xl bg-slate-900 px-6 py-12 text-white ring-1 ring-white/10 md:px-10 md:py-14">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2 className="text-3xl font-bold leading-tight md:text-4xl">{t('title')}</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-200">{t('text')}</p>

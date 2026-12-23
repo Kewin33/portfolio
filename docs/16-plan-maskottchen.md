@@ -1,6 +1,6 @@
-# 16. Plan: Kiwin, das Maskottchen
+# 16. Kiwin, das Maskottchen
 
-Status: Du hast dich am 23.12.2026 für **Kiwin** entschieden. Noch nicht eingebaut, wartet auf deine Freigabe.
+Status: gebaut am 23.12.2026 im Branch `feat/portfolio-polish`, noch nicht live.
 
 ![Kiwin](maskottchen/kiwin.svg)
 
@@ -43,11 +43,5 @@ Er ersetzt den Knopf „Frag mich“ und wohnt unten rechts. Dort stört er nich
 ## Technik
 
 - SVG mit wenigen Bewegungen per CSS, keine Bibliothek, unter 10 kB.
-- Eine Komponente `Mascot` mit dem Zustand als Eigenschaft, benutzt von Chat, Hero, Home und Fehlerseite.
-- Der Name steht an einer einzigen Stelle, damit du ihn leicht änderst.
-
-## Schritte
-
-1. Alle Zustände zeichnen
-2. In den Chat einbauen, Begrüßung und Ton anpassen, die 40 Testfragen wiederholen
-3. Auf Hero, Home und Fehlerseite auftreten lassen
+- Eine Komponente `Kiwin` mit dem Zustand als Eigenschaft, benutzt von Chat, Hero, Home und Fehlerseite.
+- An Weihnachten trägt er eine Mütze.

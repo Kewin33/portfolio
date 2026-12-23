@@ -81,6 +81,11 @@ body {
 @keyframes git-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .git-line { stroke-dasharray: 1; animation: git-line 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
 
+/* The board grows out of its button, and each sign has a thin line down to its piece. */
+@keyframes stage-enter { from { transform: scale(0.1); opacity: 0; } }
+.stage-enter { animation: stage-enter 480ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.board-sign::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: var(--stem, 0); background: #7dd3fc; opacity: 0.6; }
+
 /* Kiwin. Each mood moves one part of him. */
 .kiwin-body, .kiwin-head { transform-box: view-box; }
 .kiwin-body { transform-origin: 7px 14px; animation: kiwin-breathe 2.6s ease-in-out infinite; }

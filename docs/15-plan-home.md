@@ -1,6 +1,6 @@
-# 15. Plan: Home-Seite mit 3D-Schachbrett
+# 15. Home-Seite mit 3D-Schachbrett
 
-Status: nach deinem Feedback vom 23.12.2026 überarbeitet. Noch nicht gebaut, wartet auf deine Freigabe.
+Status: gebaut am 23.12.2026 im Branch `feat/portfolio-polish`, noch nicht live.
 
 ## Die Idee in einem Satz
 
@@ -27,7 +27,7 @@ Ein Klick auf eine Figur zieht sie von selbst. Wer mag, zieht sie auf ein Feld s
 
 | Schritt | Du | Danach auf den Figuren |
 |---|---|---|
-| 1 | ziehst „Schach“ (Springer) | Analysebrett, Puzzles, Schachfreizeit |
+| 1 | ziehst „Schach“ (Springer) | Analysebrett, Puzzles, Matt in einem Zug, Schachfreizeit |
 | 2 | ziehst „Schachfreizeit“ | Bingo-Karten, Umfrage |
 | 3 | ziehst „Bingo-Karten“ | **Öffnen** |
 | 4 | klickst „Öffnen“ | Brett schrumpft, die Seite ist da |
@@ -40,10 +40,10 @@ Am Anfang können nur Bauern und Springer ziehen, zusammen zehn Figuren. Für h�
 
 | Figur | Bereich | Darunter |
 |---|---|---|
-| Springer b1 | Schach | Analysebrett, Puzzles, Schachfreizeit |
-| Bauer c2 | Lebenslauf | Zeitstrahl, PDF |
+| Springer b1 | Schach | Analysebrett, Puzzles, Matt in einem Zug, Schachfreizeit |
+| Bauer c2 | Lebenslauf | – |
 | Bauer d2 | Projekte | alle Projekte |
-| Bauer e2 | Über mich | Kontakt, Hero-Seite |
+| Bauer e2 | Über mich | – |
 | Bauer f2 | Studium | noch leer, mit Schloss |
 | Springer g1 | Hobbys | noch leer, mit Schloss |
 | Bauer a2 | Musik | noch leer, mit Schloss |
@@ -88,7 +88,7 @@ Wer über einen Link direkt auf einer Seite landet, sieht dort nur das Symbol. D
 
 Das große Brett gibt es dann nur noch auf der Home-Seite.
 
-| Heute | Danach |
+| Früher | Jetzt |
 |---|---|
 | Brett auf der Startseite | Hero-Seite mit Foto |
 | Brett auf „Schach“, „Schachfreizeit“, „Umfrage“ | schlichte Liste der Unterseiten |
@@ -108,32 +108,32 @@ Das große Brett gibt es dann nur noch auf der Home-Seite.
 ## Aussehen
 
 - Glas mit leuchtenden Kanten wie auf deinem Bild: Weiß in Türkis, Schwarz in Pink. Pink gibt es nur hier.
-- Figuren atmen leicht und schauen zur Maus, nie mehr als drei gleichzeitig.
-- Labels schweben über den Figuren und drehen sich immer zu dir. Figuren mit Label leuchten heller als die anderen.
+- Figuren mit Schild heben und senken sich leicht, wie eine Welle über das Brett. Die Kamera folgt der Maus ein wenig.
+- Schilder schweben über den Figuren und weichen einander aus. Figuren mit Label leuchten heller als die anderen.
 - Der Weltraum bleibt auch bei hellen Farben dunkel.
 
 ## Technik
 
 | Thema | Entscheidung |
 |---|---|
-| 3D | three.js mit React Three Fiber, erst auf `/home` geladen |
+| 3D | three.js ohne weitere Bibliothek, erst auf `/home` geladen |
 | Regeln | chess.js, ist schon dabei. Die Sonderregeln für Schwarz filtern die erlaubten Züge |
 | Stellung | gespeichert, solange der Tab offen ist |
 | Figuren | im Code gebaut, keine schweren 3D-Dateien |
 | Glas | durchscheinendes Material mit hellen Kanten, echte Lichtbrechung wäre für 32 Figuren zu langsam |
-| Sparsam | steht still, wenn der Tab verdeckt ist oder eine Seite offen liegt |
+| Sparsam | steht still, wenn der Tab verdeckt ist. Ist ein Gerät zu langsam, fällt erst das Leuchten weg, dann die Schärfe |
 
-**Wenn 3D nicht geht:** ein flaches Brett mit genau denselben Regeln. Tastatur und Screenreader bekommen die aktuellen Labels als Liste, dazu Zurück und Home.
+**Wenn 3D nicht geht** oder über den Knopf oben rechts: ein flaches Brett mit genau denselben Regeln. Tastatur und Screenreader bekommen die aktuellen Labels als Liste, dazu Zurück und Home.
 
-**Ziele:** 60 Bilder pro Sekunde am Laptop, 30 am Handy, erstes Bild nach höchstens zwei Sekunden.
+**Gemessen:** 60 Bilder pro Sekunde auf deinem Laptop. Auf einem echten Handy steht der Test noch aus.
 
-## Schritte
+## Wo was liegt
 
-1. **Spielregeln ohne 3D**, mit Tests: Ebenen, Labels, Schwarz, Zurück, Home, Matt
-2. **Probe in 3D:** Brett, eine Figur, Glas und Leuchten, auf deinem Handy gemessen
-3. Alle Figuren und Labels, beides verbunden
-4. Seite öffnen, Brett schrumpft, neue Leiste
-5. Explorer mit Git-Linien ersetzt die Sidebar, alte Bretter verschwinden
-6. Lebendige Figuren, Kiwin, Feinschliff
+| Datei | Inhalt |
+|---|---|
+| `lib/game/rules.ts` | Regeln, Ebenen, Schilder. Tests: `node --test tests/game.test.mts` im Ordner `frontend` |
+| `lib/game/store.ts` | Spielstand im Tab |
+| `components/board3d/` | Szene, Figuren, Weltraum, flaches Brett |
+| `lib/navigation.ts` | Seiten und Bereiche, `soon` heißt „kommt noch“ |
 
-**Fertig ist sie, wenn** jemand ohne Schachkenntnisse die Bingo-Karten findet und von dort wieder nach Hause.
+**Offen:** Jemand ohne Schachkenntnisse soll die Bingo-Karten finden und wieder nach Hause. Das solltest du mit einer Person ausprobieren.
