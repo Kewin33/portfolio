@@ -64,7 +64,7 @@ export function ProjectFeature({ project, index }: { project: Project; index: nu
           {text.highlight && <p className="mt-4 font-semibold text-blue-800 dark:text-teal-200">{text.highlight}</p>}
           <div className="mt-5 flex items-center justify-between gap-4">
             <TechIcons skills={project.skills} />
-            <span className="flex items-center gap-1.5 font-medium text-blue-700 dark:text-teal-200">
+            <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-medium text-blue-700 dark:text-teal-200">
               {t(project.kind === 'link' && !project.demo ? 'read' : 'try')}
               <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
             </span>

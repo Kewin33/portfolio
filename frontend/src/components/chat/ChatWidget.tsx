@@ -26,6 +26,7 @@ export default function ChatWidget() {
   const [talking, setTalking] = useState(false);
   const running = useRef<AbortController | null>(null);
   const end = useRef<HTMLDivElement | null>(null);
+  const field = useRef<HTMLTextAreaElement | null>(null);
   const latest = turns.at(-1);
   const busy = latest?.state === 'thinking';
   const silent = busy && !latest?.answer;
@@ -104,6 +105,12 @@ export default function ChatWidget() {
           align="end"
           sideOffset={12}
           collisionPadding={12}
+          // Straight into the text field. On a phone that would pull up the keyboard over the examples.
+          onOpenAutoFocus={(e) => {
+            e.preventDefault();
+            if (matchMedia('(pointer: fine)').matches) field.current?.focus();
+            else (e.currentTarget as HTMLElement).focus();
+          }}
           // Keep the conversation while the visitor follows a link or uses the page.
           onInteractOutside={(e) => e.preventDefault()}
           aria-label={t('title')}
@@ -161,6 +168,7 @@ export default function ChatWidget() {
           <form onSubmit={(e) => { e.preventDefault(); void send(input); }} className="border-t border-slate-200 p-3 dark:border-slate-700">
             <div className="flex items-end gap-2">
               <textarea
+                ref={field}
                 aria-label={t('input')}
                 placeholder={t('input')}
                 rows={1}
