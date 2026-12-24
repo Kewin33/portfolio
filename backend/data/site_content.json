@@ -16,13 +16,6 @@
  {
   "kind": "page",
   "locale": "de",
-  "href": "/projects",
-  "title": "Projekte",
-  "body": "Was ich gebaut und erforscht habe."
- },
- {
-  "kind": "page",
-  "locale": "de",
   "href": "/cv",
   "title": "Lebenslauf",
   "body": "Studium, Arbeit und Preise, auch als PDF. Informatik-Masterstudent an der TU München. Schwerpunkte: Machine Learning, Sprachmodelle auf verschlüsselten Daten und Webentwicklung. Technik: Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git. Sprachen: Deutsch und Chinesisch (Muttersprachen), Englisch (B2), Latein (B1)."
@@ -30,9 +23,16 @@
  {
   "kind": "page",
   "locale": "de",
-  "href": "/chess",
-  "title": "Schach",
-  "body": "Partien analysieren und Puzzles lösen."
+  "href": "/projects",
+  "title": "Projekte",
+  "body": "Was ich gebaut und erforscht habe."
+ },
+ {
+  "kind": "page",
+  "locale": "de",
+  "href": "/play",
+  "title": "Spielwiese",
+  "body": "Alles zum Ausprobieren und Benutzen."
  },
  {
   "kind": "page",
@@ -58,23 +58,86 @@
  {
   "kind": "page",
   "locale": "de",
-  "href": "/chess/kjem",
-  "title": "Schachfreizeit",
-  "body": "Werkzeuge für unsere Jugendfreizeiten."
- },
- {
-  "kind": "page",
-  "locale": "de",
   "href": "/chess/kjem/bingo-generator",
   "title": "Bingo-Karten",
   "body": "Bingokarten zum Kennenlernen drucken."
+ },
+ {
+  "kind": "guide",
+  "locale": "de",
+  "href": "#terminal",
+  "title": "Terminal",
+  "body": "Das Terminal (Konsole, Kommandozeile, Shell) öffnet man mit der Taste T, mit Strg und ^ oder mit dem Symbol >_ links oben neben dem Ordner. Auf der ersten Seite „Über mich“ gibt es keine Leiste, dort hilft die Taste T. Befehle: help zeigt alle, ls zeigt den aktuellen Ordner, cd schach geht hinein, cd .. zurück, tree zeigt alles, open lebenslauf öffnet eine Seite, cv öffnet das PDF, whoami, encrypt. Tab ergänzt Namen, Pfeil hoch holt den letzten Befehl. Mein Tipp: sudo hire alex."
+ },
+ {
+  "kind": "guide",
+  "locale": "de",
+  "href": "#hotkeys",
+  "title": "Tastenkürzel",
+  "body": "Tastenkürzel (Hotkeys, Shortcuts) sind einzelne Tasten: L Lebenslauf, P Projekte, S Spielwiese, H Home mit dem 3D-Brett, U Über mich, K Kiwin, T Terminal, O Ordner mit allen Seiten, Schrägstrich / oder Strg K Suche, D dunkel oder hell, E Englisch oder Deutsch, X Seite verschlüsseln, Fragezeichen ? zeigt die Übersicht. Dort kann man sie auch ausschalten. Beim Tippen sind sie aus."
+ },
+ {
+  "kind": "guide",
+  "locale": "de",
+  "href": "/home",
+  "title": "So funktioniert das 3D-Schachbrett",
+  "body": "Die Seite Home ist ein Schachbrett im Weltraum und zugleich das Menü. Man spielt Weiß. Klick eine Figur mit Schild an oder zieh sie, dann geht es eine Ebene tiefer. Schwarz zieht zufällig, schlägt nie und gibt nie Schach. „Zurück“ und „Home“ sind auch Züge. Gelbe Schilder öffnen die Seite. Neben den Figuren ziehen dreht das Brett, das Mausrad zoomt. Der Knopf oben rechts wechselt zum flachen 2D-Brett, „Neu aufstellen“ beginnt von vorn. Man kann sogar mattsetzen, dann feiert Kiwin."
+ },
+ {
+  "kind": "guide",
+  "locale": "de",
+  "href": "#explorer",
+  "title": "Alle Seiten",
+  "body": "Das Ordner-Symbol links oben oder die Taste O zeigt alle Seiten als Baum, gezeichnet wie ein Git-Graph. Das ist das Menü, die Navigation, die Übersicht. Es gibt drei Bereiche: Lebenslauf, Projekte (KI & Forschung, Robotik, Web-Apps) und Spielwiese (Schach, Schachfreizeit)."
+ },
+ {
+  "kind": "guide",
+  "locale": "de",
+  "href": "#palette",
+  "title": "Suche",
+  "body": "Die Suche öffnet man mit Strg K, mit der Taste / oder mit der Lupe oben rechts. Sie findet Seiten und Befehle, und jede Frage lässt sich von dort an Kiwin weitergeben."
+ },
+ {
+  "kind": "guide",
+  "locale": "de",
+  "href": "#encrypt",
+  "title": "Seite verschlüsseln",
+  "body": "Mit der Taste X oder dem Knopf „Seite verschlüsseln“ auf der Spielwiese wird die ganze Seite zu Zeichensalat. So sieht ein Server Daten, die mit FHE verschlüsselt sind. „Entschlüsseln“ macht alles wieder lesbar."
+ },
+ {
+  "kind": "guide",
+  "locale": "de",
+  "href": "/cv",
+  "title": "Lebenslauf bedienen und herunterladen",
+  "body": "Der Lebenslauf hat drei Ansichten: Zeitstrahl wie ein Git-Graph, Balken und Liste. Ein Klick auf eine Farbe hebt einen Bereich hervor. Mit „Als PDF“ lädt man ihn herunter, auf Deutsch oder Englisch."
+ },
+ {
+  "kind": "guide",
+  "locale": "de",
+  "href": "/play",
+  "title": "Mit Kiwin spielen",
+  "body": "Kiwin wohnt im Nest neben dem Knopf „Frag Kiwin“ und läuft unten herum. Ist das Nest leer, ist er unterwegs. Man kann ihn mit der Maus streicheln, anklicken und fangen (beim fünften Mal tanzt er mit Krone), hochheben und fallen lassen. Setzt man ihn ins Nest, schläft er ein. Über die Suche kann man ihn anhalten."
+ },
+ {
+  "kind": "guide",
+  "locale": "de",
+  "href": "#palette",
+  "title": "Farben und Sprache",
+  "body": "Hell und dunkel (Dark Mode) wechselt man mit der Taste D oder dem Mond oben rechts, die Sprache mit E oder dem Knopf EN oder DE."
+ },
+ {
+  "kind": "guide",
+  "locale": "de",
+  "href": "#hotkeys",
+  "title": "Versteckte Überraschungen",
+  "body": "Auf der Seite sind Easter Eggs versteckt: sudo hire alex und knights im Terminal, der Konami-Code (hoch hoch runter runter links rechts links rechts B A), ein Gruß in der Browser-Konsole, Weihnachtsschmuck am 24. und 25. Dezember und Feuerwerk an Silvester und Neujahr."
  },
  {
   "kind": "project",
   "locale": "de",
   "href": "/projects/llm-mit-fhe",
   "title": "Sprachmodelle auf verschlüsselten Daten",
-  "body": "Dein Gerät verschlüsselt jedes Zeichen. Der Schlüssel verlässt es nie. Der Server lässt das Sprachmodell direkt auf den verschlüsselten Zahlen laufen. Vollhomomorphe Verschlüsselung (FHE) macht das möglich: Das Ergebnis ist richtig, aber für ihn unlesbar. Nur dein Gerät kann die Antwort öffnen. Verschlüsselt sind nur Additionen und Multiplikationen günstig. Sprachmodelle brauchen aber Funktionen wie Softmax. Meine Arbeit dreht sich darum, Modelle so umzubauen, dass sie ohne diese Schritte auskommen und trotzdem gut antworten. Mein erster Versuch: CipherChat: Ein sehr kleines Modell mit rund 78.000 Parametern, vollständig verschlüsselt gerechnet auf zwei Prozessorkernen. 2,7 s pro erzeugtem Zeichen. 8 von 8 Testfragen mit derselben Antwort wie unverschlüsselt."
+  "body": "Dein Gerät verschlüsselt jedes Zeichen. Der Schlüssel verlässt es nie. Der Server lässt das Sprachmodell direkt auf den verschlüsselten Zahlen laufen. Vollhomomorphe Verschlüsselung (FHE) macht das möglich: Das Ergebnis ist richtig, aber für ihn unlesbar. Nur dein Gerät kann die Antwort öffnen. CKKS, das Verschlüsselungsverfahren dahinter, kann von Haus aus nur addieren, multiplizieren und rotieren. Softmax, Normalisierung und Aktivierungen muss man annähern. Jede Annäherung verbraucht Rechentiefe, und ist die aufgebraucht, hilft nur Bootstrapping: den Schlüsseltext auffrischen. Genau das frisst den Großteil der Zeit. HEAT trainiert: Homomorphic Encryption Aware Training. Das Modell lernt beim Feintuning selbst, wie genau jede Annäherung sein muss. Gewichte und Annäherungen passen sich aneinander an, und es braucht weniger Bootstraps. Perseus rechnet: Eine Engine in Rust und CUDA. Sie nimmt ein Modell in Python, plant Packing und Bootstraps und lässt es komplett verschlüsselt auf ein oder zwei GPUs laufen, mit 128 Bit Sicherheit. HEAT und Perseus stammen von der GLADIA Research Group in Rom. Ich baue mit meinen Forks darauf auf. Was ich beitrage: Ich bringe zwei aktuelle Sprachmodelle mit je drei Milliarden Parametern in diese Welt: Llama 3.2 3B und Ministral 3 3B. Dafür habe ich ihre nichtlinearen Funktionen angenähert, Bootstrap-Pläne aufgestellt und die Attention für ihre gruppierten Köpfe ergänzt. Dazu kommt ein Benchmark, der prüft, ob die Modelle danach noch richtig Werkzeuge aufrufen. 99,96 % der Textstellen: Das angenäherte Llama 3.2 3B wählt dasselbe nächste Token wie das Original (simuliert, noch unverschlüsselt). 2 × 3 Mrd. Parameter: Llama 3.2 und Ministral 3, vorbereitet für verschlüsseltes Rechnen. 5,16 s pro Token braucht Perseus verschlüsselt für Llama 3 8B auf einer GPU (Messung der GLADIA-Gruppe). Mein Ziel: Verstehen, wo Laufzeit und Genauigkeit wirklich verloren gehen, und mindestens eine Stelle nachweisbar schneller machen. Erst nachbauen, dann messen, dann optimieren."
  },
  {
   "kind": "page",
@@ -93,13 +156,6 @@
  {
   "kind": "page",
   "locale": "en",
-  "href": "/projects",
-  "title": "Projects",
-  "body": "What I have built and researched."
- },
- {
-  "kind": "page",
-  "locale": "en",
   "href": "/cv",
   "title": "CV",
   "body": "Studies, work and awards, also as a PDF. Master's student in informatics at TU Munich. Focus: machine learning, language models on encrypted data and web development. Skills: Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git. Languages: German and Chinese (native), English (B2), Latin (B1)."
@@ -107,9 +163,16 @@
  {
   "kind": "page",
   "locale": "en",
-  "href": "/chess",
-  "title": "Chess",
-  "body": "Analyse games and solve puzzles."
+  "href": "/projects",
+  "title": "Projects",
+  "body": "What I have built and researched."
+ },
+ {
+  "kind": "page",
+  "locale": "en",
+  "href": "/play",
+  "title": "Playground",
+  "body": "Everything to try and use."
  },
  {
   "kind": "page",
@@ -135,22 +198,85 @@
  {
   "kind": "page",
   "locale": "en",
-  "href": "/chess/kjem",
-  "title": "Chess camp",
-  "body": "Tools for our youth camps."
- },
- {
-  "kind": "page",
-  "locale": "en",
   "href": "/chess/kjem/bingo-generator",
   "title": "Bingo cards",
   "body": "Print get-to-know bingo cards."
+ },
+ {
+  "kind": "guide",
+  "locale": "en",
+  "href": "#terminal",
+  "title": "Terminal",
+  "body": "The terminal (console, command line, shell) opens with the T key, with Ctrl and the key left of 1, or with the >_ icon at the top left next to the folder. The first page \"About me\" has no bar, there the T key helps. Commands: help shows all, ls lists the current folder, cd chess goes in, cd .. goes back, tree shows everything, open cv opens a page, cv opens the PDF, whoami, encrypt. Tab completes names, arrow up brings back the last command. Secret tip: sudo hire alex."
+ },
+ {
+  "kind": "guide",
+  "locale": "en",
+  "href": "#hotkeys",
+  "title": "Keyboard shortcuts",
+  "body": "Keyboard shortcuts (hotkeys) are single keys: C CV, P projects, S playground, H home with the 3D board, A about me, K Kiwin, T terminal, O overview of all pages, slash / or Ctrl K search, D dark or light, E English or German, X encrypt the page, question mark ? shows the overview. They can be switched off there. They sleep while you type."
+ },
+ {
+  "kind": "guide",
+  "locale": "en",
+  "href": "/home",
+  "title": "How the 3D chessboard works",
+  "body": "The Home page is a chessboard in space and the menu at the same time. You play White. Click a piece with a sign or drag it to go one level deeper. Black moves at random, never captures and never gives check. \"Back\" and \"Home\" are moves, too. Yellow signs open the page. Dragging beside the pieces turns the board, the mouse wheel zooms. The button at the top right switches to a flat 2D board, \"Set up again\" starts over. You can even checkmate, then Kiwin celebrates."
+ },
+ {
+  "kind": "guide",
+  "locale": "en",
+  "href": "#explorer",
+  "title": "All pages",
+  "body": "The folder icon at the top left or the O key shows all pages as a tree, drawn like a Git graph. This is the menu, the navigation, the overview. There are three areas: CV, projects (AI & research, robotics, web apps) and playground (chess, chess camp)."
+ },
+ {
+  "kind": "guide",
+  "locale": "en",
+  "href": "#palette",
+  "title": "Search",
+  "body": "Search opens with Ctrl K, with the / key or with the magnifier at the top right. It finds pages and commands, and any question can be handed to Kiwin from there."
+ },
+ {
+  "kind": "guide",
+  "locale": "en",
+  "href": "#encrypt",
+  "title": "Encrypt the page",
+  "body": "The X key or the \"Encrypt\" button on the playground turns the whole page into gibberish. This is how a server sees data encrypted with FHE. \"Decrypt\" makes it readable again."
+ },
+ {
+  "kind": "guide",
+  "locale": "en",
+  "href": "/cv",
+  "title": "Using and downloading the CV",
+  "body": "The CV has three views: a timeline like a Git graph, bars and a list. Clicking a colour highlights one area. It can be downloaded as a PDF in German or English."
+ },
+ {
+  "kind": "guide",
+  "locale": "en",
+  "href": "/play",
+  "title": "Playing with Kiwin",
+  "body": "Kiwin lives in the nest beside the button \"Ask Kiwin\" and strolls along the bottom. An empty nest means he is out. You can stroke him with the mouse, click and catch him (the fifth time he dances with a crown), pick him up and drop him. Put him into the nest and he falls asleep. The search can make him stand still."
+ },
+ {
+  "kind": "guide",
+  "locale": "en",
+  "href": "#palette",
+  "title": "Colours and language",
+  "body": "Light and dark mode change with the D key or the moon at the top right, the language with E or the button DE or EN."
+ },
+ {
+  "kind": "guide",
+  "locale": "en",
+  "href": "#hotkeys",
+  "title": "Hidden surprises",
+  "body": "There are easter eggs on this site: sudo hire alex and knights in the terminal, the Konami code (up up down down left right left right B A), a greeting in the browser console, Christmas decoration on 24 and 25 December and fireworks on New Year."
  },
  {
   "kind": "project",
   "locale": "en",
   "href": "/projects/llm-mit-fhe",
   "title": "LLMs on encrypted data",
-  "body": "Your device encrypts every character. The key never leaves it. The server runs the language model directly on the encrypted numbers. Fully homomorphic encryption (FHE) makes this possible: the result is correct, yet unreadable to the server. Only your device can open the answer. On encrypted data only additions and multiplications are cheap. Language models also need functions such as softmax. My work is about rebuilding models so that they do without those steps and still answer well. My first attempt: CipherChat: A very small model with about 78,000 parameters, computed fully encrypted on two processor cores. 2.7 s per generated character. 8 of 8 test questions answered the same as without encryption."
+  "body": "Your device encrypts every character. The key never leaves it. The server runs the language model directly on the encrypted numbers. Fully homomorphic encryption (FHE) makes this possible: the result is correct, yet unreadable to the server. Only your device can open the answer. CKKS, the encryption scheme behind this, can only add, multiply and rotate. Softmax, normalisation and activations have to be approximated. Every approximation uses up computing depth, and once that is gone only bootstrapping helps: refreshing the ciphertext. That is what eats most of the time. HEAT trains: Homomorphic Encryption Aware Training. While fine-tuning, the model learns how precise each approximation has to be. Weights and approximations adapt to each other, and fewer bootstraps are needed. Perseus computes: An engine in Rust and CUDA. It takes a model in Python, plans packing and bootstraps, and runs it fully encrypted on one or two GPUs with 128-bit security. HEAT and Perseus come from the GLADIA Research Group in Rome. My forks build on them. What I contribute: I bring two current language models with three billion parameters each into this world: Llama 3.2 3B and Ministral 3 3B. For that I approximated their nonlinear functions, worked out bootstrap plans and added attention for their grouped heads. A benchmark checks whether the models still call tools correctly afterwards. 99.96% of positions: the approximated Llama 3.2 3B picks the same next token as the original (simulated, not encrypted yet). 2 × 3 bn parameters: Llama 3.2 and Ministral 3, prepared for encrypted computing. 5.16 s per token is what Perseus needs for encrypted Llama 3 8B on one GPU (measured by the GLADIA group). My goal: Understand where time and accuracy really get lost, and make at least one part verifiably faster. First reproduce, then measure, then optimise."
  }
 ]

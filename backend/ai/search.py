@@ -15,7 +15,9 @@ from db.database import Database
 from routers.projects import all_projects
 from routers.storage import all_events
 
-CONTENT = Path(__file__).resolve().parents[1] / "data" / "site_content.json"
+DATA = Path(__file__).resolve().parents[1] / "data"
+CONTENT = DATA / "site_content.json"
+FALLBACK = DATA / "site_fallback.json"
 MAX_AGE = 300
 STOP = set(
     "der die das ein eine und oder ist sind war hat haben was wer wie wo welche welcher welches gibt es er sie ich du mir mit von zu im in "
@@ -32,6 +34,7 @@ SYNONYMS = {
     "projekt": ["projekte"], "project": ["projects"], "baut": ["projekte"], "gebaut": ["projekte"], "building": ["projects"], "built": ["projects"], "build": ["projects"],
     "einstellen": ["lebenslauf", "arbeit"], "hire": ["cv", "work"], "ki": ["sprachmodell", "sprachmodelle", "pytorch"], "ai": ["model", "learning", "transformer"],
     "verschlüsselung": ["verschlüsselt", "verschlüsselten"], "encryption": ["encrypted"], "hackathons": ["hackathon", "hack"], "kontakt": ["mail"],
+    "konsole": ["terminal"], "shortcut": ["hotkeys"], "taste": ["tastenkürzel"], "tasten": ["tastenkürzel"], "menü": ["navigation"], "menu": ["navigation"],
 }
 
 TAGS = {"Education": "Ausbildung, Studium", "Work": "Arbeit, Job", "Awards": "Auszeichnung, Preis", "Project": "Projekt", "Soft Skills": "Engagement"}
@@ -41,9 +44,20 @@ _index: sqlite3.Connection | None = None
 _built = 0.0
 
 
+def _projects_and_events(db: Database) -> tuple[list[dict], list[dict]]:
+    """From the database. While it still lacks the new texts, the file steps in, exactly like on the website (lib/content.ts)."""
+    projects, events = all_projects(db), all_events(db)
+    fallback = json.loads(FALLBACK.read_text(encoding="utf-8"))
+    if not projects or not all(p["slug"] for p in projects):
+        projects = [p for p in fallback["projects"] if p["status"] == "live"]
+    if not any(e["titleDe"] for e in events):
+        events = fallback["events"]
+    return projects, events
+
+
 def documents(db: Database) -> list[dict[str, Any]]:
     docs = json.loads(CONTENT.read_text(encoding="utf-8"))
-    projects, events = all_projects(db), all_events(db)
+    projects, events = _projects_and_events(db)
     for locale, now in (("de", "heute"), ("en", "today")):
         german = locale == "de"
         for p in projects:
@@ -51,7 +65,7 @@ def documents(db: Database) -> list[dict[str, Any]]:
             title, summary, description, story, highlight = (
                 (german and p[f"{name}_de"]) or p[name] for name in ("title", "summary", "description", "story", "highlight")
             )
-            skills = ", ".join(Path(s).stem for s in p["skills"])
+            skills = ", ".join(Path(s).stem if s.startswith("/") else s for s in p["skills"])
             here, online = ("Hier direkt ausprobierbar.", "Online ausprobierbar.") if german else ("You can try it right here.", "You can try it online.")
             usable = here if p["kind"] != "link" else online if p["demo"] else ""
             body = " ".join(filter(None, [summary, usable, description, highlight and f"{highlight}.", story.replace("## ", ""), f"({p['period']}; {skills})"]))

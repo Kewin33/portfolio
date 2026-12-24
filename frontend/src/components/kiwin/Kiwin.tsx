@@ -2,7 +2,7 @@
 
 import { useSeason } from '@/lib/season';
 
-export type Mood = 'idle' | 'walk' | 'think' | 'sleep' | 'happy' | 'lost';
+export type Mood = 'idle' | 'walk' | 'think' | 'sleep' | 'happy' | 'lost' | 'run' | 'carried' | 'dance';
 
 const COLORS: Record<string, string> = { b: '#a16207', d: '#713f12', l: '#ca8a04', k: '#0f172a', w: '#f8fafc', o: '#fb923c', p: '#fda4af', r: '#dc2626', y: '#facc15' };
 
@@ -27,7 +27,7 @@ const pixels = (art: Art) =>
 /** The mascot. Decoration only: whoever shows it says in words what is going on. */
 export default function Kiwin({ mood = 'idle', tie = false, className = 'h-10 w-10' }: { mood?: Mood; tie?: boolean; className?: string }) {
   const season = useSeason();
-  const top = mood === 'happy' && !tie ? CROWN : season === 'christmas' ? HAT : null;
+  const top = mood === 'dance' ? CROWN : season === 'christmas' ? HAT : null;
   // Closed eyes are one dark pixel instead of two, on plumage.
   const head = mood === 'sleep' ? HEAD.map(([y, row]): Art[number] => [y, y === 4 ? row.replace('E', 'b') : row]) : HEAD;
   return (

@@ -95,6 +95,18 @@ body {
 .kiwin-walk .kiwin-leg { animation: kiwin-step 320ms steps(2, jump-none) infinite alternate; }
 .kiwin-walk .kiwin-leg:nth-of-type(2) { animation-direction: alternate-reverse; }
 .kiwin-walk .kiwin-body { animation: kiwin-waddle 320ms ease-in-out infinite alternate; }
+.kiwin-run .kiwin-leg { animation: kiwin-step 110ms steps(2, jump-none) infinite alternate; }
+.kiwin-run .kiwin-leg:nth-of-type(2) { animation-direction: alternate-reverse; }
+.kiwin-run .kiwin-body { animation: kiwin-waddle 130ms ease-in-out infinite alternate; }
+.kiwin-carried .kiwin-leg { animation: kiwin-kick 140ms ease-in-out infinite alternate; transform-box: fill-box; transform-origin: top; }
+.kiwin-carried .kiwin-leg:nth-of-type(2) { animation-direction: alternate-reverse; }
+.kiwin-dance { animation: kiwin-spin 750ms steps(4, jump-none) infinite alternate; }
+.kiwin-dance .kiwin-body { animation: kiwin-hop 375ms ease-out infinite; }
+.kiwin-outline * { fill: currentColor; stroke: currentColor; animation: none !important; }
+.kiwin-heart { opacity: 0; animation: kiwin-heart 1.1s ease-out; }
+@keyframes kiwin-kick { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes kiwin-spin { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
+@keyframes kiwin-heart { 0% { opacity: 0; transform: translateY(8px) scale(0.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-46px) scale(1.2); } }
 .kiwin-think .kiwin-head { animation: kiwin-peck 900ms ease-in-out infinite; }
 .kiwin-happy .kiwin-body { animation: kiwin-hop 600ms ease-out infinite; }
 .kiwin-lost .kiwin-head { transform: rotate(-14deg); }

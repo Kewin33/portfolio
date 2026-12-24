@@ -11,6 +11,10 @@ export type NavNode = {
   draft?: boolean;
   /** Planned but still empty: only the admin sees it. */
   soon?: boolean;
+  /** A folder that is only a section of the page above it, like /projects#ai. */
+  group?: boolean;
+  /** Entrances and tools that belong to no branch. The explorer shows them without a line. */
+  apart?: boolean;
   children?: NavNode[];
 };
 
@@ -21,18 +25,23 @@ const soon = (href: string, de: string, en: string): NavNode => ({
 
 /** The one description of the site, also read by scripts/export-content.mjs. Sidebar, breadcrumbs, search and page titles read it. */
 export const buildNav = (projects: NavNode[]): NavNode[] => [
-  { label: { de: 'Über mich', en: 'About me' }, hint: { de: 'Wer ich bin, auf einen Blick', en: 'Who I am, at a glance' }, href: '/' },
-  { label: same('Home'), hint: { de: 'Die ganze Seite als Schachpartie', en: 'The whole site as a game of chess' }, href: '/home' },
-  { label: { de: 'Projekte', en: 'Projects' }, hint: { de: 'Was ich gebaut und erforscht habe', en: 'What I have built and researched' }, href: '/projects', children: projects },
+  { label: { de: 'Über mich', en: 'About me' }, hint: { de: 'Wer ich bin, auf einen Blick', en: 'Who I am, at a glance' }, href: '/', apart: true },
+  { label: same('Home'), hint: { de: 'Die ganze Seite als Schachpartie', en: 'The whole site as a game of chess' }, href: '/home', apart: true },
   { label: { de: 'Lebenslauf', en: 'CV' }, hint: { de: 'Studium, Arbeit und Preise, auch als PDF', en: 'Studies, work and awards, also as a PDF' }, href: '/cv' },
+  { label: { de: 'Projekte', en: 'Projects' }, hint: { de: 'Was ich gebaut und erforscht habe', en: 'What I have built and researched' }, href: '/projects', children: projects },
   {
-    label: { de: 'Schach', en: 'Chess' }, hint: { de: 'Partien analysieren und Puzzles lösen', en: 'Analyse games and solve puzzles' }, href: '/chess',
+    label: { de: 'Spielwiese', en: 'Playground' }, hint: { de: 'Alles zum Ausprobieren und Benutzen', en: 'Everything to try and use' }, href: '/play',
     children: [
-      { label: { de: 'Analysebrett', en: 'Analysis board' }, hint: { de: 'Stellung prüfen, Stockfish rechnet mit', en: 'Check a position with Stockfish' }, href: '/chess/analysis' },
-      { label: same('Puzzles'), hint: { de: 'Meine Aufgaben, Zug für Zug', en: 'My puzzles, move by move' }, href: '/chess/puzzles' },
-      { label: { de: 'Matt in einem Zug', en: 'Mate in one' }, hint: { de: 'Jeden Tag eine andere Stellung', en: 'A different position every day' }, href: '/chess/mate' },
       {
-        label: { de: 'Schachfreizeit', en: 'Chess camp' }, hint: { de: 'Werkzeuge für unsere Jugendfreizeiten', en: 'Tools for our youth camps' }, href: '/chess/kjem',
+        label: { de: 'Schach', en: 'Chess' }, hint: { de: 'Partien analysieren und Puzzles lösen', en: 'Analyse games and solve puzzles' }, href: '/play#chess', group: true,
+        children: [
+          { label: { de: 'Analysebrett', en: 'Analysis board' }, hint: { de: 'Stellung prüfen, Stockfish rechnet mit', en: 'Check a position with Stockfish' }, href: '/chess/analysis' },
+          { label: same('Puzzles'), hint: { de: 'Meine Aufgaben, Zug für Zug', en: 'My puzzles, move by move' }, href: '/chess/puzzles' },
+          { label: { de: 'Matt in einem Zug', en: 'Mate in one' }, hint: { de: 'Jeden Tag eine andere Stellung', en: 'A different position every day' }, href: '/chess/mate' },
+        ],
+      },
+      {
+        label: { de: 'Schachfreizeit', en: 'Chess camp' }, hint: { de: 'Werkzeuge für unsere Jugendfreizeiten', en: 'Tools for our youth camps' }, href: '/play#camp', group: true,
         children: [
           { label: { de: 'Bingo-Karten', en: 'Bingo cards' }, hint: { de: 'Bingokarten zum Kennenlernen drucken', en: 'Print get-to-know bingo cards' }, href: '/chess/kjem/bingo-generator' },
           {
@@ -46,13 +55,10 @@ export const buildNav = (projects: NavNode[]): NavNode[] => [
           { label: { de: 'Foto-Film', en: 'Photo film' }, hint: { de: 'Fotoordner wird Film, noch im Bau', en: 'Photo folder becomes a film, in progress' }, href: '/chess/kjem/slideshowmaker', access: 'admin', draft: true },
         ],
       },
+      { ...soon('/play#hobbies', 'Hobbys', 'Hobbies'), group: true, children: [soon('/music', 'Musik', 'Music'), soon('/sports', 'Sport', 'Sports')] },
     ],
   },
-  { label: { de: 'Verwaltung', en: 'Administration' }, hint: { de: 'Projekte, Lebenslauf und Rollen', en: 'Projects, CV and roles' }, href: '/admin', access: 'admin', draft: true },
-  soon('/music', 'Musik', 'Music'),
-  soon('/studies', 'Studium', 'Studies'),
-  soon('/hobbies', 'Hobbys', 'Hobbies'),
-  soon('/sports', 'Sport', 'Sports'),
+  { label: { de: 'Verwaltung', en: 'Administration' }, hint: { de: 'Projekte, Lebenslauf und Rollen', en: 'Projects, CV and roles' }, href: '/admin', access: 'admin', draft: true, apart: true },
 ];
 
 /** Without drafts and empty areas, unless the visitor is the admin. */
@@ -61,13 +67,19 @@ export const visibleNav = (nodes: NavNode[], role?: string | null): NavNode[] =>
     .filter((n) => !(n.draft || n.soon) || hasAccess(role, 'admin'))
     .map((n) => (n.children ? { ...n, children: visibleNav(n.children, role) } : n));
 
-/** All nodes from the top level down to the given page. */
+/** All nodes from the top level down to the given page, or to the closest page above it. */
 export function trailTo(path: string, nodes: NavNode[]): NavNode[] {
-  for (const node of nodes) {
-    if (node.href === path) return [node];
-    if (node.children && path.startsWith(`${node.href}/`)) return [node, ...trailTo(path, node.children)];
-  }
-  return [];
+  let best: NavNode[] = [];
+  const reach = (href?: string) => (href === path ? Infinity : href && href !== '/' && path.startsWith(`${href}/`) ? href.length : 0);
+  const walk = (list: NavNode[], above: NavNode[]) => {
+    for (const node of list) {
+      const trail = [...above, node];
+      if (reach(node.href) > reach(best.at(-1)?.href)) best = trail;
+      walk(node.children ?? [], trail);
+    }
+  };
+  walk(nodes, []);
+  return best;
 }
 
 export const flatten = (nodes: NavNode[]): NavNode[] => nodes.flatMap((n) => [n, ...flatten(n.children ?? [])]);

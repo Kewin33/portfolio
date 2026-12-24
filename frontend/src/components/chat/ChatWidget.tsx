@@ -7,7 +7,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { api } from '@/lib/api';
 import { ask, TooManyQuestions, type ChatMessage, type Source } from '@/lib/chat';
-import { listen } from '@/lib/signals';
+import { togglePage } from '@/lib/encrypt';
+import { listen, send as signal } from '@/lib/signals';
 import Kiwin, { type Mood } from '@/components/kiwin/Kiwin';
 import KiwinBubble from '@/components/kiwin/KiwinBubble';
 import KiwinWalker from '@/components/kiwin/KiwinWalker';
@@ -77,6 +78,12 @@ export default function ChatWidget() {
     }
   }
 
+  const openTool = (name: string) => {
+    setOpen(false);
+    // After the chat has closed: the page underneath is what gets encrypted.
+    setTimeout(() => (name === 'encrypt' ? togglePage() : signal(name as 'terminal' | 'hotkeys' | 'palette' | 'explorer')), 250);
+  };
+
   // Questions from the search arrive here.
   const receive = useEffectEvent((question?: string) => {
     setOpen(true);
@@ -87,7 +94,7 @@ export default function ChatWidget() {
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       {!open && <KiwinBubble onOpen={() => setOpen(true)} onTalk={setTalking} />}
-      {!open && <KiwinWalker stay={talking} onClick={() => setOpen(true)} />}
+      {!open && <KiwinWalker stay={talking} />}
       <Popover.Trigger data-plain className="group fixed bottom-3 right-4 z-40 inline-flex h-12 items-center rounded-full border border-slate-200 bg-white px-5 font-medium text-slate-900 shadow-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:border-teal-300">
         <span>{t(open ? 'close' : 'button')}</span>
       </Popover.Trigger>
@@ -131,10 +138,17 @@ export default function ChatWidget() {
                   <ul className="flex flex-col items-start gap-1">
                     {turn.sources.map((source) => (
                       <li key={source.href}>
-                        <Link href={source.href} className="group inline-flex min-h-11 items-center gap-2 font-medium text-blue-700 dark:text-blue-300">
-                          {source.title}
-                          <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-                        </Link>
+                        {/* "#terminal" is no page: Kiwin opens it right here. */}
+                        {source.href.startsWith('#') ? (
+                          <button type="button" onClick={() => openTool(source.href.slice(1))} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-blue-600 px-4 font-medium text-white transition-colors hover:bg-blue-700">
+                            {t('openTool', { name: source.title })}
+                          </button>
+                        ) : (
+                          <Link href={source.href} className="group inline-flex min-h-11 items-center gap-2 font-medium text-blue-700 dark:text-blue-300">
+                            {source.title}
+                            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                          </Link>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -165,6 +179,7 @@ export default function ChatWidget() {
                 <Send size={18} />
               </button>
             </div>
+            <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">{t('honest')}</p>
             <LocalModel active={local} onChange={setLocal} />
           </form>
         </Popover.Content>

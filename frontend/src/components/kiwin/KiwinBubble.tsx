@@ -8,7 +8,7 @@ import { usePathname } from '@/i18n/routing';
 const QUIET = 'kiwin-quiet';
 const DELAY = 7000;
 const READING = 10000;
-const PLACES = ['projects', 'cv', 'chess'] as const;
+const PLACES = ['projects', 'cv', 'chess', 'play'] as const;
 
 /** One sentence for a few seconds, once per visit. Closing it means never again. */
 export default function KiwinBubble({ onOpen, onTalk }: { onOpen: () => void; onTalk: (talking: boolean) => void }) {

@@ -25,7 +25,7 @@ export default function TopBar() {
     <header className={`sticky top-0 z-40 h-14 border-b border-slate-200/70 bg-white/80 px-2 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80 md:px-4`}>
       <div className="flex h-full items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1">
-          <Explorer trigger={<button type="button" aria-label={nav('open')} title={nav('open')} className={icon}><Folder size={22} /></button>} />
+          <Explorer trigger={<button type="button" aria-label={nav('open')} title={`${nav('open')} (O)`} className={icon}><Folder size={22} /></button>} />
           <Hint label={t('terminalKey')}>
             <button type="button" onClick={() => send('terminal')} aria-label={t('commands.terminal.label')} className={`${icon} mr-1`}><SquareTerminal size={22} /></button>
           </Hint>

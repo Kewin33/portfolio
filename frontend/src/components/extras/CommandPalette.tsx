@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from 'radix-ui';
-import { CornerDownLeft, Download, Languages, Lock, Mail, MessageCircle, Moon, Search, Footprints, SquareTerminal, type LucideIcon } from 'lucide-react';
+import { CornerDownLeft, Download, Languages, Lock, Mail, MessageCircle, Moon, Search, Footprints, Keyboard, SquareTerminal, type LucideIcon } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/routing';
 import { useNav } from '@/components/core/SiteContext';
@@ -12,10 +12,11 @@ import { CV_FILES } from '@/lib/cv';
 import { togglePage } from '@/lib/encrypt';
 import { flatten } from '@/lib/navigation';
 import { STILL } from '@/components/kiwin/KiwinWalker';
+import { keyFor } from '@/lib/hotkeys';
 import { listen, send } from '@/lib/signals';
 import { toggleTheme } from '@/lib/theme';
 
-type Entry = { id: string; label: string; hint: string; icon?: LucideIcon; run: () => void };
+type Entry = { id: string; label: string; hint: string; hotkey?: string; icon?: LucideIcon; run: () => void };
 
 const plain = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
@@ -56,7 +57,7 @@ export default function CommandPalette() {
 
   const pages: Entry[] = flatten(nav)
     .filter((n) => hasAccess(role, n.access))
-    .map((n) => ({ id: n.href, label: n.label[locale], hint: n.hint[locale], run: () => router.push(n.href) }));
+    .map((n) => ({ id: n.href, label: n.label[locale], hint: n.hint[locale], hotkey: keyFor(n.href, locale), run: () => router.push(n.href) }));
   const commands: Entry[] = [
     { id: 'pdf', icon: Download, run: () => window.open(`/cv/${CV_FILES[locale]}`, '_blank') },
     { id: 'mail', icon: Mail, run: () => window.location.assign('mailto:qingzhi1002@gmail.com') },
@@ -66,7 +67,8 @@ export default function CommandPalette() {
     { id: 'encrypt', icon: Lock, run: () => setTimeout(togglePage, 250) },
     { id: 'kiwin', icon: Footprints, run: () => (localStorage.getItem(STILL) ? localStorage.removeItem(STILL) : localStorage.setItem(STILL, '1')) },
     { id: 'terminal', icon: SquareTerminal, run: () => send('terminal') },
-  ].map((c) => ({ ...c, label: t(`commands.${c.id}.label`), hint: t(`commands.${c.id}.hint`) }));
+    { id: 'hotkeys', icon: Keyboard, run: () => setTimeout(() => send('hotkeys'), 250) },
+  ].map((c) => ({ ...c, label: t(`commands.${c.id}.label`), hint: t(`commands.${c.id}.hint`), hotkey: keyFor(c.id, locale) }));
 
   const words = plain(query).split(/\s+/).filter(Boolean);
   const matches = [...pages, ...commands]
@@ -138,6 +140,7 @@ export default function CommandPalette() {
                     <span className="block font-medium">{entry.label}</span>
                     <span className="block truncate text-sm text-slate-600 dark:text-slate-300">{entry.hint}</span>
                   </span>
+                  {entry.hotkey && <kbd className="hidden rounded-md border border-slate-300 px-2 py-0.5 font-mono text-xs dark:border-slate-600 sm:inline">{entry.hotkey}</kbd>}
                   {i === selected && <CornerDownLeft size={16} className="shrink-0 text-slate-500 dark:text-slate-400" />}
                 </li>
               );

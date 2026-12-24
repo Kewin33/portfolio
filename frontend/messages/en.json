@@ -70,12 +70,6 @@
     "christmas": "Merry Christmas!",
     "newYear": "Happy New Year!"
   },
-  "Hubs": {
-    "chessTitle": "Chess",
-    "chessText": "Pick a piece and start.",
-    "campTitle": "Chess camp",
-    "campText": "Small helpers for our youth camps. Bingo is open to everyone."
-  },
   "Problems": {
     "errorTitle": "The server is still asleep",
     "errorText": "It is waking up. Try again in about a minute.",
@@ -90,9 +84,9 @@
     "key": "Ctrl K",
     "placeholder": "Where to?",
     "results": "Results",
-    "nothing": "Nothing found. Type a little more and you can ask the AI.",
-    "ask": "Ask the AI: “{query}”",
-    "askHint": "Answers with what is written on this site",
+    "nothing": "Nothing found. Keep typing and you can ask Kiwin.",
+    "ask": "Ask Kiwin: “{query}”",
+    "askHint": "He knows every corner here",
     "commands": {
       "pdf": {
         "label": "CV as a PDF",
@@ -121,9 +115,13 @@
       "kiwin": {
         "label": "Stop Kiwin or let him walk",
         "hint": "He then stays beside his button"
+      },
+      "hotkeys": {
+        "label": "Show keyboard shortcuts",
+        "hint": "One letter takes you anywhere"
       }
     },
-    "terminalKey": "Terminal (Ctrl and `)"
+    "terminalKey": "Terminal (T)"
   },
   "Terminal": {
     "welcome": "Welcome. Type help if you are lost.",
@@ -192,7 +190,7 @@
     "demo": "See it live",
     "code": "Code on GitHub",
     "next": "Next project:",
-    "more": "And there is more"
+    "alsoHere": "Also in this group:"
   },
   "Navigation": {
     "label": "Main navigation",
@@ -366,18 +364,18 @@
     "button": "Ask Kiwin",
     "close": "Close",
     "title": "Kiwin",
-    "subtitle": "I am an AI and only answer with what is written on this site. I can be wrong.",
-    "input": "Your question",
+    "subtitle": "Small kiwi, big fan of Alex. I know every corner here, just ask.",
+    "input": "Write to Kiwin",
     "send": "Send",
-    "thinking": "Looking it up …",
+    "thinking": "One moment, let me look …",
     "limit": "That was a lot of questions. Try again in a few minutes.",
     "unavailable": "I cannot reach my memory right now. Please try again later.",
-    "unavailableWithPages": "The AI is not available right now, but these pages match:",
+    "unavailableWithPages": "My mind is blank right now, but have a look here:",
     "examples": {
       "one": "What is Alex building right now?",
-      "two": "What does he study and where does he work?",
-      "three": "How does an LLM work on encrypted data?",
-      "four": "Where can I analyse chess positions?"
+      "two": "Which project is the wildest?",
+      "three": "How do I open the terminal?",
+      "four": "What is there to discover here?"
     },
     "local": {
       "offer": "Run it on my device instead",
@@ -390,8 +388,10 @@
       "impossible": "Your browser does not support this.",
       "failed": "The download did not work."
     },
-    "writing": "These pages match. I am still writing the answer, which can take half a minute …",
-    "waking": "The server was asleep and is waking up. This takes up to a minute …"
+    "writing": "Found something, writing it down …",
+    "waking": "Yawn … I just woke up. Give me a minute …",
+    "honest": "Kiwin is an AI and can be wrong now and then.",
+    "openTool": "Open {name}"
   },
   "Timeline": {
     "timelineEmpty": "Nothing here yet.",
@@ -400,11 +400,33 @@
   "Kiwin": {
     "quiet": "Kiwin should stop talking on his own",
     "says": {
-      "other": "Hi, I am Kiwin. I cannot fly, but I can find things. What are you looking for?",
-      "projects": "Shall I explain a project in one sentence?",
+      "other": "Psst: press the ? key and one letter takes you anywhere on this site.",
+      "projects": "Curious? I can give you the short version of any project.",
       "cv": "Click a colour above and only that area lights up.",
-      "chess": "Stuck? Ask me where to find things."
-    }
+      "chess": "Stuck? I know every corner here.",
+      "play": "You can play with me, too. Stroke me, chase me, pick me up, all allowed."
+    },
+    "pet": {
+      "0": "Mmm, right there.",
+      "1": "More of that!",
+      "2": "You are nice."
+    },
+    "poke": {
+      "0": "Peep! Catch me!",
+      "1": "Hihi, that tickles!",
+      "2": "Too slow!",
+      "3": "Hey, I was busy!",
+      "4": "Who was that?"
+    },
+    "again": "Caught {count}×! Again!",
+    "caught": "Caught {count}×, you are good!",
+    "carry": {
+      "0": "I am flying! I AM FLYING!",
+      "1": "Wheee!",
+      "2": "Do not let go!"
+    },
+    "landed": "Soft landing. Almost.",
+    "bed": "Bed at last. Zzz …"
   },
   "HomeBoard": {
     "title": "All areas as a game of chess",
@@ -423,5 +445,15 @@
     "homeHint": "Back to the first level",
     "backHint": "One level up",
     "reset": "Set up again"
+  },
+  "Play": {
+    "title": "Playground",
+    "text": "For using, not reading. Everything runs right in your browser."
+  },
+  "Hotkeys": {
+    "title": "One key is enough",
+    "text": "Nearly always the first letter. The keys sleep while you type.",
+    "close": "Close",
+    "on": "Keys are on"
   }
 }

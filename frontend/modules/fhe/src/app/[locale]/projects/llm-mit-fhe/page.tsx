@@ -89,6 +89,19 @@ export default function FhePage() {
       </section>
 
       <section>
+        <h2 className="text-3xl font-bold text-blue-700 dark:text-teal-200">{t('stackTitle')}</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {(['heat', 'perseus'] as const).map((name) => (
+            <div key={name} className="rounded-3xl bg-gradient-to-br from-white to-blue-50 p-6 dark:from-slate-900 dark:to-blue-950">
+              <h3 className="text-2xl font-semibold">{t(`${name}Title`)}</h3>
+              <p className="mt-2 text-lg leading-relaxed text-slate-700 dark:text-slate-200">{t(name)}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 max-w-3xl text-slate-600 dark:text-slate-300">{t('credit')}</p>
+      </section>
+
+      <section>
         <h2 className="text-3xl font-bold text-blue-700 dark:text-teal-200">{t('resultTitle')}</h2>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-700 dark:text-slate-200">{t('result')}</p>
         <dl className="mt-6 grid gap-6 sm:grid-cols-3">
@@ -99,9 +112,15 @@ export default function FhePage() {
             </div>
           ))}
         </dl>
-        <a href="https://github.com/Kewin33/cipherchat" target="_blank" rel="noreferrer" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl border border-slate-300 px-5 font-medium transition-colors hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800">
-          {t('code')} <ExternalLink size={18} />
-        </a>
+        <h3 className="mt-10 text-2xl font-semibold">{t('goalTitle')}</h3>
+        <p className="mt-2 max-w-3xl text-lg leading-relaxed text-slate-700 dark:text-slate-200">{t('goal')}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          {([['code', 'https://github.com/Kewin33/perseus'], ['code2', 'https://github.com/gladia-research-group/heat']] as const).map(([key, href]) => (
+            <a key={key} href={href} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-slate-300 px-5 font-medium transition-colors hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800">
+              {t(key)} <ExternalLink size={18} />
+            </a>
+          ))}
+        </div>
       </section>
     </PageLayout>
   );

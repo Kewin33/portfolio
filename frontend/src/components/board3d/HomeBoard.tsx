@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowLeft, Box, ExternalLink, Home, Lock, RotateCcw, Square } from 'lucide-react';
+import { ArrowLeft, Box, ExternalLink, Home, Lock, RotateCcw, Square, UserRound } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useRouter } from '@/i18n/routing';
+import { Link, useRouter } from '@/i18n/routing';
 import { useNav } from '@/components/core/SiteContext';
 import Kiwin from '@/components/kiwin/Kiwin';
 import { hasAccess } from '@/lib/access';
@@ -27,7 +27,7 @@ export type ViewProps = {
 };
 
 /** The first level in the order of the pieces that carry it, see FIRST in the rules. */
-const ORDER = ['/cv', '/projects', '/chess', '/', '/studies', '/hobbies', '/music', '/sports'];
+const ORDER = ['/cv', '/projects', '/play'];
 
 /** The home page: every move with a sign leads one level deeper. */
 export default function HomeBoard() {
@@ -45,7 +45,7 @@ export default function HomeBoard() {
 
   const places = useMemo(() => {
     // Nobody needs a sign that he may not use. Empty areas are in the site map for the admin only.
-    const place = (n: NavNode): Place => ({ id: n.href, page: true, locked: !!n.soon, children: (n.children ?? []).filter((c) => hasAccess(role, c.access)).map(place) });
+    const place = (n: NavNode): Place => ({ id: n.href, page: !n.group, locked: !!n.soon, children: (n.children ?? []).filter((c) => hasAccess(role, c.access)).map(place) });
     return ORDER.flatMap((href) => nav.filter((n) => n.href === href)).map(place);
   }, [nav, role]);
   useEffect(() => openGame(places), [places]);
@@ -120,6 +120,7 @@ export default function HomeBoard() {
         <View signs={signs} targets={targets} selected={selected} onPick={pick} onDrop={go} />
 
         <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap items-center gap-2 sm:inset-x-5 sm:top-5">
+          <Link href="/" className={button}><UserRound size={18} />{names.get('/')?.label[locale]}</Link>
           <button type="button" onClick={reset} disabled={index === 0} className={button}><RotateCcw size={18} />{t('reset')}</button>
           <p aria-live="polite" className={position.path.length ? 'order-last rounded-xl bg-white/70 px-3 py-2 text-sm dark:bg-slate-950/60 sm:order-none sm:text-base' : 'sr-only'}>
             {[t('home'), ...position.path.map((id) => names.get(id)?.label[locale] ?? id)].join(' / ')}

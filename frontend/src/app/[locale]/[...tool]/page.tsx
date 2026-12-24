@@ -15,7 +15,7 @@ type Props = { params: Promise<{ locale: Locale; tool: string[] }> };
 /** Known in advance, so these pages do not depend on the backend being awake. */
 export const generateStaticParams = () =>
   flatten(buildNav([]))
-    .filter((n) => n.soon || moduleForPath(MODULES, n.href))
+    .filter((n) => (n.soon && !n.group) || moduleForPath(MODULES, n.href))
     .map((n) => ({ tool: n.href.slice(1).split('/') }));
 
 const pathOf = async (params: Props['params']) => `/${(await params).tool.join('/')}`;

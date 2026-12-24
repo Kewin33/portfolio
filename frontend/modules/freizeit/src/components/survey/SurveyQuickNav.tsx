@@ -12,7 +12,7 @@ const ITEMS = [
   { href: '/chess/kjem/umfrage/auswertung', key: 'analysis', Icon: BarChart3, access: 'public' },
   { href: '/chess/kjem/umfrage/eingeben', key: 'data', Icon: PencilLine, access: 'admin' },
   { href: '/chess/kjem/umfrage/schema', key: 'schema', Icon: Workflow, access: 'admin' },
-  { href: '/chess/kjem', key: 'backToKjem', Icon: Compass, access: 'public' },
+  { href: '/play#camp', key: 'backToKjem', Icon: Compass, access: 'public' },
 ] as const;
 
 export default function SurveyQuickNav() {

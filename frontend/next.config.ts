@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
       '/analysis': '/chess/analysis',
       '/puzzles': '/chess/puzzles',
       '/lebenslauf': '/de/cv',
+      '/projekte': '/de/projects',
+      '/spielwiese': '/de/play',
+      '/:locale(de|en)/chess': '/:locale/play#chess',
+      '/:locale(de|en)/chess/kjem': '/:locale/play#camp',
+      '/:locale(de|en)/hobbies': '/:locale/play',
+      '/:locale(de|en)/studies': '/:locale/cv',
       '/:locale(de|en)/about': '/:locale#about',
     }).map(([source, destination]) => ({ source, destination, permanent: false }));
   },

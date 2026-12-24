@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import CommandPalette from './CommandPalette';
+import Hotkeys from './Hotkeys';
 import EncryptBar from './EncryptBar';
 import Knights from './Knights';
 import SeasonDecoration from './SeasonDecoration';
@@ -18,6 +19,7 @@ export default function Extras() {
     <>
       <CommandPalette />
       <Terminal />
+      <Hotkeys />
       <EncryptBar />
       <Knights />
       <SeasonDecoration />

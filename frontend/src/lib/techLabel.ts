@@ -22,7 +22,11 @@ const techLabelMap: Record<string, string> = {
   java: "Java",
 };
 
+/** Tools with a logo are paths, all others are simply their name. */
+export const isLogo = (skill: string) => skill.startsWith('/');
+
 export function techLabel(src: string) {
+  if (!isLogo(src)) return src;
   const baseName = src.split("/").pop()?.split(".")[0]?.toLowerCase() || "skill";
   return techLabelMap[baseName] || baseName.replace(/[-_]+/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
 }

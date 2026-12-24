@@ -10,6 +10,8 @@ type Props = {
   nodes: NavNode[];
   role: string | null;
   path: string;
+  /** Hrefs from the top level down to the current page. */
+  trail: string[];
   /** Hrefs of the opened branches, from the top level down. */
   open: string[];
   onToggle: (node: NavNode, level: number) => void;
@@ -27,7 +29,7 @@ const MAIN = 'text-blue-600 dark:text-blue-400';
  * The menu as a line with stops. An opened stop branches off below itself, and
  * every stop of the levels above stays where it was.
  */
-export default function NavLine({ nodes, role, path, open, onToggle, onNavigate, level = 0, branch = MAIN }: Props) {
+export default function NavLine({ nodes, role, path, trail, open, onToggle, onNavigate, level = 0, branch = MAIN }: Props) {
   const locale = useLocale() as 'de' | 'en';
   const t = useTranslations('Navigation');
 
@@ -38,7 +40,7 @@ export default function NavLine({ nodes, role, path, open, onToggle, onNavigate,
         const hint = <span className="block text-[13px] font-normal leading-snug text-slate-600 dark:text-slate-400">{node.hint[locale]}</span>;
         const locked = !hasAccess(role, node.access);
         const current = path === node.href;
-        const onWay = current || (node.href !== '/' && path.startsWith(`${node.href}/`));
+        const onWay = trail.includes(node.href);
         const expanded = open[level] === node.href && !!node.children;
         const last = index === nodes.length - 1;
         const next = BRANCHES[(index + level) % BRANCHES.length];
@@ -90,7 +92,7 @@ export default function NavLine({ nodes, role, path, open, onToggle, onNavigate,
                 <svg aria-hidden width="28" height="38" viewBox="0 0 28 38" fill="none" className={`absolute left-[9px] top-[-14px] ${next}`}>
                   <path d="M2 0 C2 24 26 12 26 38" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
                 </svg>
-                <NavLine nodes={node.children} role={role} path={path} open={open} onToggle={onToggle} onNavigate={onNavigate} level={level + 1} branch={next} />
+                <NavLine nodes={node.children} role={role} path={path} trail={trail} open={open} onToggle={onToggle} onNavigate={onNavigate} level={level + 1} branch={next} />
               </div>
             )}
           </li>

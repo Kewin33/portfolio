@@ -70,12 +70,6 @@
     "christmas": "Frohe Weihnachten!",
     "newYear": "Frohes neues Jahr!"
   },
-  "Hubs": {
-    "chessTitle": "Schach",
-    "chessText": "Nimm eine Figur und leg los.",
-    "campTitle": "Schachfreizeit",
-    "campText": "Kleine Helfer für unsere Jugendfreizeiten. Bingo kann jeder benutzen."
-  },
   "Problems": {
     "errorTitle": "Der Server schläft noch",
     "errorText": "Er wacht gerade auf. In etwa einer Minute klappt es.",
@@ -90,9 +84,9 @@
     "key": "Strg K",
     "placeholder": "Wohin willst du?",
     "results": "Treffer",
-    "nothing": "Nichts gefunden. Tipp noch etwas weiter, dann kannst du die KI fragen.",
-    "ask": "Die KI fragen: „{query}“",
-    "askHint": "Antwortet mit dem, was auf dieser Seite steht",
+    "nothing": "Nichts gefunden. Tipp noch etwas weiter, dann kannst du Kiwin fragen.",
+    "ask": "Kiwin fragen: „{query}“",
+    "askHint": "Er kennt hier jede Ecke",
     "commands": {
       "pdf": {
         "label": "Lebenslauf als PDF",
@@ -121,9 +115,13 @@
       "kiwin": {
         "label": "Kiwin anhalten oder loslaufen lassen",
         "hint": "Er bleibt dann neben seinem Knopf"
+      },
+      "hotkeys": {
+        "label": "Tastenkürzel zeigen",
+        "hint": "Mit einem Buchstaben überallhin"
       }
     },
-    "terminalKey": "Terminal (Strg und ^)"
+    "terminalKey": "Terminal (T)"
   },
   "Terminal": {
     "welcome": "Willkommen. Tipp help, wenn du nicht weiterweißt.",
@@ -192,7 +190,7 @@
     "demo": "Selbst ansehen",
     "code": "Code auf GitHub",
     "next": "Nächstes Projekt:",
-    "more": "Und außerdem"
+    "alsoHere": "Auch in dieser Gruppe:"
   },
   "Navigation": {
     "label": "Hauptnavigation",
@@ -366,18 +364,18 @@
     "button": "Frag Kiwin",
     "close": "Schließen",
     "title": "Kiwin",
-    "subtitle": "Ich bin eine KI und antworte nur mit dem, was auf dieser Seite steht. Ich kann mich irren.",
-    "input": "Deine Frage",
+    "subtitle": "Kleiner Kiwi, großer Alex-Fan. Ich kenne hier jede Ecke, frag einfach drauflos.",
+    "input": "Schreib Kiwin",
     "send": "Senden",
-    "thinking": "Ich schaue nach …",
+    "thinking": "Moment, ich schau kurz nach …",
     "limit": "Das waren viele Fragen. Versuch es in ein paar Minuten noch einmal.",
     "unavailable": "Ich komme gerade nicht an mein Gedächtnis. Versuch es später noch einmal.",
-    "unavailableWithPages": "Die KI ist gerade nicht erreichbar, aber diese Seiten passen:",
+    "unavailableWithPages": "Mir fällt gerade nichts ein, aber schau mal hier:",
     "examples": {
       "one": "Was baut Alex gerade?",
-      "two": "Was studiert er und wo arbeitet er?",
-      "three": "Wie funktioniert ein LLM auf verschlüsselten Daten?",
-      "four": "Wo kann ich Schach analysieren?"
+      "two": "Welches Projekt ist am krassesten?",
+      "three": "Wie öffne ich das Terminal?",
+      "four": "Was kann man hier alles entdecken?"
     },
     "local": {
       "offer": "Lieber auf meinem Gerät rechnen",
@@ -390,8 +388,10 @@
       "impossible": "Dein Browser unterstützt das leider nicht.",
       "failed": "Der Download hat nicht geklappt."
     },
-    "writing": "Diese Seiten passen. Die Antwort schreibe ich noch, das kann eine halbe Minute dauern …",
-    "waking": "Der Server hat geschlafen und wacht gerade auf. Das dauert bis zu einer Minute …"
+    "writing": "Hab was gefunden, ich schreib dir gleich …",
+    "waking": "Gähn … ich bin gerade erst aufgewacht. Gib mir eine Minute …",
+    "honest": "Kiwin ist eine KI und kann sich mal irren.",
+    "openTool": "{name} öffnen"
   },
   "Timeline": {
     "timelineEmpty": "Hier gibt es noch keine Einträge.",
@@ -400,11 +400,33 @@
   "Kiwin": {
     "quiet": "Kiwin soll nicht mehr von selbst reden",
     "says": {
-      "other": "Hi, ich bin Kiwin. Fliegen kann ich nicht, aber finden. Was suchst du?",
-      "projects": "Soll ich dir ein Projekt in einem Satz erklären?",
+      "other": "Psst: Drück die Taste ? und du kommst hier überall mit einem Buchstaben hin.",
+      "projects": "Neugierig? Ich erzähl dir zu jedem Projekt die Kurzfassung.",
       "cv": "Klick oben auf eine Farbe, dann leuchtet nur dieser Bereich.",
-      "chess": "Steckst du fest? Frag mich, wo was ist."
-    }
+      "chess": "Steckst du fest? Ich kenne hier jede Ecke.",
+      "play": "Du kannst auch mit mir spielen. Streicheln, fangen, hochheben, alles erlaubt."
+    },
+    "pet": {
+      "0": "Mmmh, genau da.",
+      "1": "Mehr davon!",
+      "2": "Du bist nett."
+    },
+    "poke": {
+      "0": "Piep! Fang mich!",
+      "1": "Hihi, das kitzelt!",
+      "2": "Zu langsam!",
+      "3": "Hey, ich war beschäftigt!",
+      "4": "Wer war das?"
+    },
+    "again": "{count}× erwischt! Noch mal!",
+    "caught": "{count}× gefangen, du bist gut!",
+    "carry": {
+      "0": "Ich fliege! ICH FLIEGE!",
+      "1": "Huiii!",
+      "2": "Nicht loslassen!"
+    },
+    "landed": "Sanfte Landung. Fast.",
+    "bed": "Endlich Bett. Zzz …"
   },
   "HomeBoard": {
     "title": "Alle Bereiche als Schachpartie",
@@ -423,5 +445,15 @@
     "homeHint": "Zurück zur ersten Ebene",
     "backHint": "Eine Ebene höher",
     "reset": "Neu aufstellen"
+  },
+  "Play": {
+    "title": "Spielwiese",
+    "text": "Hier wird benutzt statt gelesen. Alles läuft direkt im Browser."
+  },
+  "Hotkeys": {
+    "title": "Eine Taste genügt",
+    "text": "Fast immer der erste Buchstabe. Beim Tippen schlafen die Tasten.",
+    "close": "Schließen",
+    "on": "Tasten sind an"
   }
 }

@@ -14,11 +14,11 @@ Die anderen Entwürfe (Matti, Hopp, Chiffi, Turmi) bleiben im Ordner `docs/masko
 
 ## Charakter
 
-- Neugierig, freundlich, etwas übermütig. Redet in kurzen Sätzen.
-- Sagt offen, dass er eine KI ist und sich irren kann. Er ist nicht Alex und verspricht nichts für ihn.
-- Begeistert von Alex, aber nur mit Fakten von der Seite. Die Regeln des heutigen Chats gelten weiter.
-
-> „Hi, ich bin Kiwin. Fliegen kann ich nicht, aber finden. Was suchst du?“
+- **Ein Freund, kein Assistent.** Er duzt, redet kurz und fragt auch mal zurück.
+- Von KI redet er nicht von selbst. Fragt jemand danach, sagt er es ehrlich. Unter dem Chat steht es klein.
+- Er kennt jede Ecke der Seite. Das Wissen steht in `frontend/src/content/guide.ts`: Neue Funktion, neuer Eintrag, dann `node scripts/export-content.mjs`.
+- Bei Fragen wie „Wo ist das Terminal?“ zeigt er einen Knopf, der es gleich öffnet.
+- Er lobt Alex nur mit Fakten von der Seite und verspricht nichts für ihn.
 
 ## Was er tut
 
@@ -31,16 +31,21 @@ Die anderen Entwürfe (Matti, Hopp, Chiffi, Turmi) bleiben im Ordner `docs/masko
 | freut sich | Matt, gelöstes Puzzle | hüpft, trägt kurz eine Krone |
 | ist ratlos | nichts gefunden, Fehlerseite | legt den Kopf schief |
 
-## Wann er auftaucht
+## Wo er wohnt
 
-Er **läuft unten am Bildrand herum**, bleibt stehen, pickt, hüpft oder macht ein Nickerchen. Ein Klick auf ihn oder auf „Frag Kiwin“ öffnet den Chat.
+Neben „Frag Kiwin“ liegt sein **Nest**. Ist er unterwegs, sieht man dort seinen Umriss. Ab und zu geht er heim und schläft.
 
-- Wer tippt, wird nicht gestört: Dann bleibt er stehen.
-- Auf dem Handy gehen Tipper durch ihn hindurch, damit er keine Knöpfe blockiert.
-- Über die Suche (`Strg K`) lässt er sich anhalten.
-- **Höchstens einmal pro Besuch** meldet er sich von selbst, mit einem Satz zur aktuellen Seite.
-- Wegklicken gilt für immer, gespeichert im Browser.
-- Bei `prefers-reduced-motion` steht er still. Screenreader lesen nur „Kiwin, frag nach Alex“.
+| Du | Er |
+|---|---|
+| fährst mit der Maus hin | bleibt stehen |
+| streichelst ihn | Herzen |
+| klickst ihn an | rennt weg, beim fünften Mal tanzt er mit Krone |
+| hebst ihn hoch und lässt los | strampelt, fällt, landet |
+| setzt ihn ins Nest | schläft ein |
+
+- Mit dem Handy kann man ihn antippen. Steht er vor einem Knopf, zählt der Knopf.
+- Wer tippt, wird nicht gestört. Bei `prefers-reduced-motion` bleibt er im Nest.
+- Höchstens einmal pro Besuch sagt er von selbst einen Satz.
 
 ## Technik
 

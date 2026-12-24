@@ -9,13 +9,38 @@ Vier Wege führen überall hin. Alle lesen dieselbe Datei, `frontend/src/lib/nav
 | **Suche** mit Strg K oder dem Knopf oben | wer weiß, was er will |
 | **Kurze Adressen** wie `/bingo` | wer einen Link bekommt |
 
+## Aufbau
+
+```
+Über mich, Home            Eingänge, ohne Linie
+├─ Lebenslauf
+├─ Projekte
+│  ├─ KI & Forschung
+│  ├─ Robotik
+│  └─ Web-Apps
+└─ Spielwiese              eine Seite zum Benutzen
+   ├─ Schach
+   ├─ Schachfreizeit
+   └─ Hobbys               nur Admin, noch leer
+```
+
+- Gruppen sind Abschnitte einer Seite (`/projects#ai`, `/play#chess`), keine eigenen Seiten.
+- Welches Projekt in welche Gruppe gehört, steht in `lib/projectGroups.ts`. Neue Projekte landen erst einmal bei Web-Apps.
+- Alte Adressen wie `/chess` leiten weiter.
+
 ## Explorer
 
-- Unter jedem Eintrag steht in einer Zeile, was dort wartet.
 - Der Pfeil öffnet die Unterseiten. Sie zweigen in einer eigenen Farbe ab.
 - **Alle höheren Ebenen bleiben stehen**, auch die Einträge daneben.
 - Die aktuelle Seite trägt die Marke `HEAD`.
-- Noch leere Bereiche sieht nur der Admin.
+
+## Tastenkürzel
+
+Eine Taste genügt, meist der erste Buchstabe: `L` Lebenslauf, `P` Projekte, `S` Spielwiese, `H` Home, `U` Über mich, `K` Kiwin, `T` Terminal, `O` Ordner, `/` Suche, `D` Farben, `E` Sprache, `X` Verschlüsseln.
+
+- `?` zeigt alle und schaltet sie auf Wunsch aus.
+- Beim Tippen und in offenen Fenstern sind sie still.
+- Die Liste steht in `lib/hotkeys.ts`.
 
 ## Suche und Extras
 

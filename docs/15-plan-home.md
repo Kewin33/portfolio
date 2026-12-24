@@ -27,8 +27,8 @@ Ein Klick auf eine Figur zieht sie von selbst. Wer mag, zieht sie auf ein Feld s
 
 | Schritt | Du | Danach auf den Figuren |
 |---|---|---|
-| 1 | ziehst „Schach“ (Springer) | Analysebrett, Puzzles, Matt in einem Zug, Schachfreizeit |
-| 2 | ziehst „Schachfreizeit“ | Bingo-Karten, Umfrage |
+| 1 | ziehst „Spielwiese“ (Springer) | Schach, Schachfreizeit |
+| 2 | ziehst „Schachfreizeit“ | Bingo-Karten |
 | 3 | ziehst „Bingo-Karten“ | **Öffnen** |
 | 4 | klickst „Öffnen“ | Brett schrumpft, die Seite ist da |
 
@@ -36,20 +36,13 @@ Bereiche mit eigener Seite zeigen „Öffnen“ zusätzlich zu ihren Unterseiten
 
 ## Erste Ebene
 
-Am Anfang können nur Bauern und Springer ziehen, zusammen zehn Figuren. Für höchstens acht Bereiche reicht das.
-
 | Figur | Bereich | Darunter |
 |---|---|---|
-| Springer b1 | Schach | Analysebrett, Puzzles, Matt in einem Zug, Schachfreizeit |
 | Bauer c2 | Lebenslauf | – |
-| Bauer d2 | Projekte | alle Projekte |
-| Bauer e2 | Über mich | führt zur Hero-Seite |
-| Bauer f2 | Studium | noch leer, mit Schloss |
-| Springer g1 | Hobbys | noch leer, mit Schloss |
-| Bauer a2 | Musik | noch leer, mit Schloss |
-| Bauer h2 | Sport | noch leer, mit Schloss |
+| Bauer d2 | Projekte | KI & Forschung, Robotik, Web-Apps |
+| Springer b1 | Spielwiese | Schach, Schachfreizeit, als Admin auch Hobbys |
 
-Studium, Hobbys, Musik und Sport siehst **nur du** als angemeldeter Admin. Alle anderen sehen kein Label, das sie nicht benutzen können.
+„Über mich“ ist ein normaler Link oben links, denn es ist ein Eingang und kein Bereich.
 
 ## Regeln für die Labels
 

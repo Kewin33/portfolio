@@ -36,7 +36,8 @@ def events(response):
     ("Was baut Alex gerade?", "de", "/projects"), ("Why should I hire Alex?", "en", "/cv"), ("Which projects has he built?", "en", "/projects"),
     ("What does Alex study?", "en", "/cv"), ("Where does he work?", "en", "/cv"), ("Which awards has he won?", "en", "/cv"),
     ("encrypted language model", "en", "/projects/llm-mit-fhe"), ("places in Munich", "en", "/projects/sidequest"),
-    ("chess puzzles", "en", "/chess/puzzles"), ("bingo cards", "en", "/chess/kjem/bingo-generator"),
+    ("Wie sehe ich das Terminal?", "de", "#terminal"), ("Welche Tastenkürzel gibt es?", "de", "#hotkeys"), ("How do I open the terminal?", "en", "#terminal"),
+    ("Wie drehe ich das Schachbrett?", "de", "/home"), ("chess puzzles", "en", "/chess/puzzles"), ("bingo cards", "en", "/chess/kjem/bingo-generator"),
 ])
 def test_search_finds_the_right_page(db, question, locale, expected):
     assert expected in [h["href"] for h in search.search(db, question, locale)][:3]
@@ -51,6 +52,15 @@ def test_private_things_stay_out(db):
     everything = json.dumps(search.documents(db), ensure_ascii=False)
     assert "Geheim" not in everything and "Entwurf" not in everything and "Foto-Film" not in everything
     assert "/umfrage" not in everything
+
+
+def test_old_database_does_not_make_kiwin_forget(db):
+    """The live database may still hold the texts from before the relaunch. The website then shows the file, so Kiwin reads it, too."""
+    db.run(("UPDATE projects SET slug = ''", []))
+    search._index = None
+    facts = search.fact_sheet(db, "de")
+    assert "Perseus" in facts and "Raspberry Pi 5" in facts and "Entwurf" not in facts
+    assert "pgvector" in facts  # labels without a logo
 
 
 def test_search_survives_odd_input(client):
