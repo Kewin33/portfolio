@@ -732,8 +732,8 @@
    "title": "Working student, backend development",
    "titleDe": "Werkstudent Backend-Entwicklung",
    "place": "Swiss Life",
-   "description": "Backend systems and services in C++ and C",
-   "descriptionDe": "Backend-Systeme und Dienste in C++ und C",
+   "description": "Backend systems and services in C++ and Python",
+   "descriptionDe": "Backend-Systeme und Dienste in C++ und Python",
    "start": "2026-05-13",
    "end": "",
    "tags": [

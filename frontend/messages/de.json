@@ -169,7 +169,7 @@
     "skillsTitle": "Kenntnisse und Interessen",
     "skills": {
       "programming": { "label": "Programmieren", "text": "Python, C/C++, TypeScript, JavaScript, Java, SQL" },
-      "ai": { "label": "KI und Daten", "text": "PyTorch, scikit-learn, pandas, KI-Agenten und Multi-Agenten-Workflows (OpenCode, GitHub Copilot)" },
+      "ai": { "label": "KI und Daten", "text": "PyTorch, scikit-learn, pandas, KI-Agenten und Multi-Agenten-Workflows (Claude, OpenCode, GitHub Copilot)" },
       "web": { "label": "Web", "text": "Next.js, Node.js, Angular, Tailwind CSS, FastAPI" },
       "tools": { "label": "Werkzeuge", "text": "Git, GitLab, Docker, LaTeX, ROS 2" },
       "languages": { "label": "Sprachen", "text": "Deutsch und Chinesisch (Muttersprachen), Englisch (B2), Latein (B1)" },
