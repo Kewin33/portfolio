@@ -1,65 +1,63 @@
 import { Document, Link, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
-import type { CvEntry } from '@/lib/cv';
+import type { CvSheet } from '@/lib/cvSheet';
 
-const BLUE = '#1d4ed8';
+const INK = '#111827';
+const BLUE = '#1e3a8a';
 const styles = StyleSheet.create({
-  page: { padding: '34 44 30', fontFamily: 'Helvetica', fontSize: 9, lineHeight: 1.35, color: '#0f172a' },
-  name: { fontFamily: 'Helvetica-Bold', fontSize: 23, lineHeight: 1.15 },
-  profile: { marginTop: 5, color: '#334155', fontSize: 9.5 },
-  contact: { marginTop: 7, flexDirection: 'row', gap: 14 },
+  page: { padding: '28 46 26', fontFamily: 'Times-Roman', fontSize: 9.7, lineHeight: 1.2, color: INK },
+  name: { fontFamily: 'Times-Bold', fontSize: 21, lineHeight: 1.2, textAlign: 'center' },
+  contact: { marginTop: 3, flexDirection: 'row', justifyContent: 'center' },
+  divider: { marginHorizontal: 6, color: '#6b7280' },
   link: { color: BLUE, textDecoration: 'none' },
-  section: { marginTop: 11 },
-  heading: { fontFamily: 'Helvetica-Bold', fontSize: 11.5, color: BLUE, borderBottom: '0.75 solid #cbd5e1', paddingBottom: 2, marginBottom: 5 },
-  row: { flexDirection: 'row', marginBottom: 4.5 },
-  dates: { width: 104, color: '#475569' },
-  body: { flex: 1 },
-  bold: { fontFamily: 'Helvetica-Bold' },
-  muted: { color: '#475569' },
+  heading: { marginTop: 7, marginBottom: 2.5, paddingBottom: 1, borderBottom: `0.75 solid ${INK}`, fontFamily: 'Times-Bold', fontSize: 11.5, textTransform: 'uppercase' },
+  entry: { marginBottom: 2 },
+  row: { flexDirection: 'row', justifyContent: 'space-between' },
+  title: { flex: 1, paddingRight: 12 },
+  bold: { fontFamily: 'Times-Bold' },
+  italic: { fontFamily: 'Times-Italic' },
+  bullet: { width: 9, marginLeft: 5 },
+  text: { flex: 1 },
+  foot: { position: 'absolute', bottom: 11, left: 46, right: 46, textAlign: 'right', fontSize: 8, color: '#6b7280' },
 });
 
-type Props = {
-  title: string;
-  profile: string;
-  sections: { title: string; entries: CvEntry[] }[];
-  extras: [string, string][];
-  site: string;
-};
-
-/** Without a phone number on purpose: the file is public. */
-export default function CvDocument({ title, profile, sections, extras, site }: Props) {
+/** The CV as a PDF. CvPrint shows the same sheet when the page itself is printed. */
+export default function CvDocument({ sheet, locale }: { sheet: CvSheet; locale: string }) {
   return (
-    <Document title={title} author="Alexander Chen">
+    <Document title={`${sheet.name}, ${sheet.title}`} author={sheet.name} language={locale}>
       <Page size="A4" style={styles.page}>
-        <Text style={styles.name}>Alexander (Qingzhi) Chen</Text>
-        <Text style={styles.profile}>{profile}</Text>
+        <Text style={styles.name}>{sheet.name}</Text>
         <View style={styles.contact}>
-          <Link style={styles.link} src="mailto:qingzhi1002@gmail.com">qingzhi1002@gmail.com</Link>
-          <Link style={styles.link} src="https://github.com/kewin33">github.com/kewin33</Link>
-          <Link style={styles.link} src="https://www.linkedin.com/in/alexander-chen-021562372/">LinkedIn</Link>
-          <Link style={styles.link} src={site}>{site.replace('https://', '').replace(/\/(de|en)$/, '')}</Link>
+          {sheet.contact.map(({ label, href }, i) => (
+            <View key={href} style={styles.row}>
+              {i > 0 && <Text style={styles.divider}>|</Text>}
+              <Link style={styles.link} src={href}>{label}</Link>
+            </View>
+          ))}
         </View>
-        {sections.map((section) => (
-          <View key={section.title} style={styles.section}>
+        {sheet.sections.map((section) => (
+          <View key={section.title}>
+            {/* A heading never stays behind alone, an entry is never cut in two. */}
             <Text style={styles.heading} minPresenceAhead={40}>{section.title}</Text>
             {section.entries.map((e) => (
-              <View key={e.id} style={styles.row} wrap={false}>
-                <Text style={styles.dates}>{e.dates}</Text>
-                <View style={styles.body}>
-                  <Text><Text style={styles.bold}>{e.title}</Text>{e.place ? `, ${e.place}` : ''}</Text>
-                  {e.description ? <Text style={styles.muted}>{e.description}</Text> : null}
+              <View key={e.id} style={styles.entry} wrap={false}>
+                <View style={styles.row}>
+                  <Text style={styles.title}>
+                    {e.href ? <Link style={[styles.link, styles.bold]} src={e.href}>{e.title}</Link> : <Text style={styles.bold}>{e.title}</Text>}
+                    {e.place ? <Text style={styles.italic}>{`, ${e.place}`}</Text> : null}
+                    {section.short && e.description ? `: ${e.description}` : null}
+                  </Text>
+                  <Text style={styles.bold}>{e.dates}</Text>
                 </View>
+                {e.description && !section.short ? <View style={styles.row}><Text style={styles.bullet}>•</Text><Text style={styles.text}>{e.description}</Text></View> : null}
               </View>
             ))}
           </View>
         ))}
-        <View style={styles.section} wrap={false}>
-          {extras.map(([label, text]) => (
-            <View key={label} style={styles.row}>
-              <Text style={[styles.dates, styles.bold]}>{label}</Text>
-              <Text style={styles.body}>{text}</Text>
-            </View>
-          ))}
+        <View wrap={false}>
+          <Text style={styles.heading}>{sheet.skillsTitle}</Text>
+          {sheet.skills.map(({ label, text }) => <Text key={label}><Text style={styles.bold}>{label}: </Text>{text}</Text>)}
         </View>
+        <Text style={styles.foot} fixed render={({ pageNumber, totalPages }) => (totalPages > 1 ? `${pageNumber} / ${totalPages}` : '')} />
       </Page>
     </Document>
   );

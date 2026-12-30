@@ -31,7 +31,7 @@ In `frontend/.env.local` steht `NEXT_PUBLIC_BACKEND_URL=http://localhost:8000`, 
 ## Prüfen
 
 ```bash
-cd frontend && npx tsc --noEmit && npm run lint && npm run build
+cd frontend && npx tsc --noEmit && npm run lint && node --test tests/*.test.mts && npm run build
 cd backend && pip install pytest httpx && pytest
 ```
 

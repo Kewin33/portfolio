@@ -18,7 +18,7 @@
   "locale": "de",
   "href": "/cv",
   "title": "Lebenslauf",
-  "body": "Studium, Arbeit und Preise, auch als PDF. Informatik-Masterstudent an der TU München. Schwerpunkte: Machine Learning, Sprachmodelle auf verschlüsselten Daten und Webentwicklung. Technik: Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git. Sprachen: Deutsch und Chinesisch (Muttersprachen), Englisch (B2), Latein (B1)."
+  "body": "Studium, Arbeit und Preise, auch als PDF. Informatik-Masterstudent an der TU München. Schwerpunkte: Machine Learning, Sprachmodelle auf verschlüsselten Daten und Webentwicklung. Programmieren: Python, C/C++, TypeScript, JavaScript, Java, SQL. KI und Daten: PyTorch, scikit-learn, pandas, KI-Agenten und Multi-Agenten-Workflows (OpenCode, GitHub Copilot). Web: Next.js, Node.js, Angular, Tailwind CSS, FastAPI. Werkzeuge: Git, GitLab, Docker, LaTeX, ROS 2. Sprachen: Deutsch und Chinesisch (Muttersprachen), Englisch (B2), Latein (B1). Interessen: Turnierschach (Meisterniveau), Basketball, Volleyball, Klavier."
  },
  {
   "kind": "page",
@@ -158,7 +158,7 @@
   "locale": "en",
   "href": "/cv",
   "title": "CV",
-  "body": "Studies, work and awards, also as a PDF. Master's student in informatics at TU Munich. Focus: machine learning, language models on encrypted data and web development. Skills: Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git. Languages: German and Chinese (native), English (B2), Latin (B1)."
+  "body": "Studies, work and awards, also as a PDF. Master's student in informatics at TU Munich. Focus: machine learning, language models on encrypted data and web development. Programming: Python, C/C++, TypeScript, JavaScript, Java, SQL. AI and data: PyTorch, scikit-learn, pandas, AI agents and multi-agent workflows (OpenCode, GitHub Copilot). Web: Next.js, Node.js, Angular, Tailwind CSS, FastAPI. Tools: Git, GitLab, Docker, LaTeX, ROS 2. Languages: German and Chinese (native), English (B2), Latin (B1). Interests: Competitive chess (master level), basketball, volleyball, piano."
  },
  {
   "kind": "page",

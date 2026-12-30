@@ -428,12 +428,13 @@
    "title": "Mentor of the robotics club",
    "titleDe": "Mentor der Robotik-AG",
    "place": "Hegel-Gymnasium, Stuttgart",
-   "description": "",
-   "descriptionDe": "",
+   "description": "Mentored junior LEGO robotics teams",
+   "descriptionDe": "LEGO-Robotik-Teams der Jüngeren betreut",
    "start": "2021-09-15",
    "end": "2023-09-15",
    "tags": [
-    "Soft Skills"
+    "Soft Skills",
+    "CV"
    ],
    "deletedAt": null,
    "placeDe": ""
@@ -522,8 +523,8 @@
    "title": "B.Sc. Informatics",
    "titleDe": "B.Sc. Informatik",
    "place": "Technical University of Munich",
-   "description": "Grade 1.8. Courses include deep learning, artificial intelligence, business analytics and machine learning, and a seminar on decision-making algorithms",
-   "descriptionDe": "Note 1,8. Unter anderem Deep Learning, Künstliche Intelligenz, Business Analytics und Machine Learning, Seminar zu Entscheidungsalgorithmen",
+   "description": "Grade 1.8. Focus on mathematics and machine learning. Courses include deep learning, artificial intelligence, business analytics and machine learning, and a seminar on decision-making algorithms",
+   "descriptionDe": "Note 1,8. Schwerpunkte Mathematik und Machine Learning. Unter anderem Deep Learning, Künstliche Intelligenz, Business Analytics und Machine Learning, Seminar zu Entscheidungsalgorithmen",
    "start": "2023-10-15",
    "end": "2026-10-14",
    "tags": [
@@ -539,13 +540,14 @@
    "title": "Micromouse",
    "titleDe": "Micromouse",
    "place": "TUM, course \"advisor\"",
-   "description": "Built a maze-solving robot from scratch",
-   "descriptionDe": "Einen Labyrinth-Roboter von Grund auf gebaut",
+   "description": "Built a maze-solving robot from scratch: ESP32 hardware, firmware in C++",
+   "descriptionDe": "Einen Labyrinth-Roboter von Grund auf gebaut: ESP32-Hardware, Firmware in C++",
    "start": "2023-10-15",
    "end": "2024-10-15",
    "tags": [
     "Project",
-    "Robotics"
+    "Robotics",
+    "CV"
    ],
    "deletedAt": null,
    "placeDe": "TUM, Kurs „advisor“"
@@ -572,8 +574,8 @@
    "title": "Organiser of chess camps",
    "titleDe": "Betreuer von Schachfreizeiten",
    "place": "Stuttgart district",
-   "description": "Team member with a youth leader card (Juleica)",
-   "descriptionDe": "Im Eventteam, mit Jugendleiterkarte (Juleica)",
+   "description": "Chess tournaments and training camps, as a team member with a youth leader card (Juleica)",
+   "descriptionDe": "Schachturniere und Trainingsfreizeiten, im Eventteam mit Jugendleiterkarte (Juleica)",
    "start": "2023-10-31",
    "end": "",
    "tags": [
@@ -589,8 +591,8 @@
    "title": "GenDev scholarship",
    "titleDe": "GenDev-Stipendium",
    "place": "CHECK24",
-   "description": "",
-   "descriptionDe": "",
+   "description": "Awarded for solving a technical comparison problem",
+   "descriptionDe": "Für die Lösung einer technischen Vergleichsaufgabe",
    "start": "2025-02-01",
    "end": "2026-02-01",
    "tags": [
@@ -620,12 +622,13 @@
    "title": "Ultimate Tic-Tac-Toe",
    "titleDe": "Ultimate TicTacToe",
    "place": "GenDev hackathon, Vienna",
-   "description": "Game agent with reinforcement learning and tree search",
-   "descriptionDe": "Spielagent mit Reinforcement Learning und Baumsuche",
+   "description": "Game agent with reinforcement learning and Monte Carlo tree search",
+   "descriptionDe": "Spielagent mit Reinforcement Learning und Monte Carlo Tree Search",
    "start": "2025-05-01",
    "end": "2025-05-03",
    "tags": [
-    "Project"
+    "Project",
+    "CV"
    ],
    "deletedAt": null,
    "placeDe": "GenDev-Hackathon, Wien"
@@ -635,8 +638,8 @@
    "title": "Internship in web development",
    "titleDe": "Praktikum Webentwicklung",
    "place": "Siemens, through the TUM/CSEE course",
-   "description": "Practical project with Angular as part of my studies",
-   "descriptionDe": "Praxisprojekt mit Angular im Rahmen des Studiums",
+   "description": "Practical project as part of my studies: frontend in Angular for an internal AI-supported resource manager, with GitLab and GitHub Copilot",
+   "descriptionDe": "Praxisprojekt im Rahmen des Studiums: Frontend in Angular für einen internen, KI-gestützten Ressourcenmanager, mit GitLab und GitHub Copilot",
    "start": "2025-10-15",
    "end": "2026-02-15",
    "tags": [
@@ -651,12 +654,13 @@
    "title": "nanoGPT",
    "titleDe": "nanoGPT",
    "place": "",
-   "description": "Trained a small transformer of my own in PyTorch",
-   "descriptionDe": "Einen eigenen kleinen Transformer in PyTorch trainiert",
+   "description": "Trained a small transformer of my own on personal chat data in PyTorch",
+   "descriptionDe": "Einen eigenen kleinen Transformer mit persönlichen Chatdaten in PyTorch trainiert",
    "start": "2025-12-26",
    "end": "2025-12-30",
    "tags": [
-    "Project"
+    "Project",
+    "CV"
    ],
    "deletedAt": null,
    "placeDe": ""
@@ -728,8 +732,8 @@
    "title": "Working student, backend development",
    "titleDe": "Werkstudent Backend-Entwicklung",
    "place": "Swiss Life",
-   "description": "",
-   "descriptionDe": "",
+   "description": "Backend systems and services in C and Python",
+   "descriptionDe": "Backend-Systeme und Dienste in C und Python",
    "start": "2026-05-13",
    "end": "",
    "tags": [

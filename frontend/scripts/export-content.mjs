@@ -19,7 +19,7 @@ for (const locale of ['de', 'en']) {
   const { Fhe } = await json(`modules/fhe/messages/${locale}.json`);
   const more = {
     '/': [Home.lead, Home.about1, Home.about2, CONTACT[locale]],
-    '/cv': [CV.profile, `${CV.skillsTitle}: ${CV.skills}.`, `${CV.languagesTitle}: ${CV.languages}.`],
+    '/cv': [CV.profile, ...Object.values(CV.skills).map(({ label, text }) => `${label}: ${text}.`)],
   };
   for (const { href, label, hint } of pages) {
     entries.push({ kind: 'page', locale, href, title: label[locale], body: [`${hint[locale]}.`, ...(more[href] ?? [])].join(' ') });

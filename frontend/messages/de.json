@@ -166,10 +166,15 @@
       "engagement": "Engagement und Schach"
     },
     "profile": "Informatik-Masterstudent an der TU München. Schwerpunkte: Machine Learning, Sprachmodelle auf verschlüsselten Daten und Webentwicklung.",
-    "skillsTitle": "Technik",
-    "skills": "Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git",
-    "languagesTitle": "Sprachen",
-    "languages": "Deutsch und Chinesisch (Muttersprachen), Englisch (B2), Latein (B1)",
+    "skillsTitle": "Kenntnisse und Interessen",
+    "skills": {
+      "programming": { "label": "Programmieren", "text": "Python, C/C++, TypeScript, JavaScript, Java, SQL" },
+      "ai": { "label": "KI und Daten", "text": "PyTorch, scikit-learn, pandas, KI-Agenten und Multi-Agenten-Workflows (OpenCode, GitHub Copilot)" },
+      "web": { "label": "Web", "text": "Next.js, Node.js, Angular, Tailwind CSS, FastAPI" },
+      "tools": { "label": "Werkzeuge", "text": "Git, GitLab, Docker, LaTeX, ROS 2" },
+      "languages": { "label": "Sprachen", "text": "Deutsch und Chinesisch (Muttersprachen), Englisch (B2), Latein (B1)" },
+      "interests": { "label": "Interessen", "text": "Turnierschach (Meisterniveau), Basketball, Volleyball, Klavier" }
+    },
     "today": "heute",
     "tags": {
       "Work": "Arbeit",

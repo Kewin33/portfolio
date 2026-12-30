@@ -153,3 +153,22 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Printing the CV page gives a plain sheet like the PDF, without menu, chat and colours of the site. */
+.cv-print { display: none; }
+@media print {
+  @page cv { size: A4; margin: 9mm 16mm; }
+  body:has(.cv-print) > :not(:has(.cv-print)),
+  body:has(.cv-print) :is(header, footer, .cv-screen) { display: none !important; }
+  :root:has(.cv-print) { color-scheme: light; }
+  :root:has(.cv-print), body:has(.cv-print) { background: #fff !important; }
+  .cv-print { display: block; page: cv; color: #111827; font: 9.7pt/1.2 'Times New Roman', Times, serif; }
+  .cv-print a { color: #1e3a8a; }
+  .cv-print-name { text-align: center; font-size: 21pt; font-weight: 700; }
+  .cv-print-center { margin-top: 3pt; text-align: center; }
+  .cv-print h2 { margin: 7pt 0 2.5pt; border-bottom: 0.75pt solid #111827; font-size: 11.5pt; font-weight: 700; text-transform: uppercase; break-after: avoid; }
+  .cv-print-entry { margin-bottom: 2pt; break-inside: avoid; }
+  .cv-print-row { display: flex; justify-content: space-between; gap: 12pt; }
+  .cv-print-row > b { white-space: nowrap; }
+  .cv-print ul { padding-left: 14pt; list-style: disc; }
+}

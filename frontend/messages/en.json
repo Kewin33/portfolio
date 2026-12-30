@@ -166,10 +166,15 @@
       "engagement": "Volunteering and chess"
     },
     "profile": "Master's student in informatics at TU Munich. Focus: machine learning, language models on encrypted data and web development.",
-    "skillsTitle": "Skills",
-    "skills": "Python, PyTorch, C++, TypeScript, Next.js, FastAPI, ROS 2, SQL, Git",
-    "languagesTitle": "Languages",
-    "languages": "German and Chinese (native), English (B2), Latin (B1)",
+    "skillsTitle": "Skills and interests",
+    "skills": {
+      "programming": { "label": "Programming", "text": "Python, C/C++, TypeScript, JavaScript, Java, SQL" },
+      "ai": { "label": "AI and data", "text": "PyTorch, scikit-learn, pandas, AI agents and multi-agent workflows (OpenCode, GitHub Copilot)" },
+      "web": { "label": "Web", "text": "Next.js, Node.js, Angular, Tailwind CSS, FastAPI" },
+      "tools": { "label": "Tools", "text": "Git, GitLab, Docker, LaTeX, ROS 2" },
+      "languages": { "label": "Languages", "text": "German and Chinese (native), English (B2), Latin (B1)" },
+      "interests": { "label": "Interests", "text": "Competitive chess (master level), basketball, volleyball, piano" }
+    },
     "today": "today",
     "tags": {
       "Work": "Work",

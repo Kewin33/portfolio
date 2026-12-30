@@ -57,7 +57,8 @@ erDiagram
 
 - Felder mit `_de` am Ende sind deutsch, die anderen englisch. Fehlt der deutsche Text, erscheint der englische.
 - `kind`: `link` (Projektseite), `embed` (fremde Seite), `module` (eigenes Modul). `status`: `draft` sieht nur der Admin.
-- Das Tag `CV` holt einen Eintrag in die Kurzfassung und ins PDF.
+- Das Tag `CV` holt einen Eintrag in die Kurzfassung, ins PDF und in den Ausdruck der Seite (Strg P). Beide zeigen dasselbe Blatt aus `frontend/src/lib/cvSheet.ts`, ohne Telefonnummer und Adresse.
+- Welcher Eintrag im PDF auf eine Projektseite verlinkt, steht in `frontend/src/content/cvLinks.ts`. Kenntnisse und Interessen stehen in `frontend/messages/`.
 - Ein leeres `end_date` heißt „läuft noch“.
 - `tags` und `skills` sind JSON-Listen.
 - `puzzle_id` kann auch ein Lichess-Puzzle sein, deshalb gibt es keinen Fremdschlüssel.
