@@ -41,7 +41,7 @@ export async function cvSheet(locale: Locale): Promise<CvSheet> {
     title: t('title'),
     contact: [
       { label: 'qingzhi1002@gmail.com', href: 'mailto:qingzhi1002@gmail.com' },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alexander-chen-021562372/' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alexanderchen20/' },
       { label: 'github.com/kewin33', href: 'https://github.com/kewin33' },
       { label: SITE_URL.replace('https://', ''), href: home },
     ],

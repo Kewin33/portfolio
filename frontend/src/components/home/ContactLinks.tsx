@@ -2,7 +2,7 @@ import { Github, Linkedin, Mail } from 'lucide-react';
 
 const CONTACT = [
   ['https://github.com/kewin33', 'GitHub', Github],
-  ['https://www.linkedin.com/in/alexander-chen-021562372/', 'LinkedIn', Linkedin],
+  ['https://www.linkedin.com/in/alexanderchen20/', 'LinkedIn', Linkedin],
   ['mailto:qingzhi1002@gmail.com', 'E-Mail', Mail],
 ] as const;
 

@@ -9,7 +9,7 @@ import { moduleForPath } from '@/modules/types';
 const LINKS = [
   ['mailto:qingzhi1002@gmail.com', 'mail'],
   ['https://github.com/kewin33', 'GitHub'],
-  ['https://www.linkedin.com/in/alexander-chen-021562372/', 'LinkedIn'],
+  ['https://www.linkedin.com/in/alexanderchen20/', 'LinkedIn'],
   ['https://www.paypal.com/donate/?hosted_button_id=58GRMUE3NWYAG', 'donate'],
 ] as const;
 
